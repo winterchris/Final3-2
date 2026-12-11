@@ -1,0 +1,1195 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>산과 플래시카드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+/* Layout: one centered card, tap to flip, controls underneath — tuned for tablet */
+:root{
+  --bg:#f3f1ee; --surface:#ffffff; --surface-2:#f7f4f1; --fg:#24201d; --muted:#6f665f;
+  --line:#e2dbd4; --accent:#a8324a; --accent-soft:#f6e6ea; --back:#2b2f3a; --back-fg:#f4efe9; --back-muted:#b9b2aa; --gold:#e7c38b; --hl:#fff07a; --blue:#1d5fc4; --blue-back:#9cc2ff;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --serif:"Noto Serif KR","Apple Myungjo",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17181c; --surface:#22242a; --surface-2:#1c1e23; --fg:#ece7e1; --muted:#a39b93;
+  --line:#34363d; --accent:#e07a8f; --accent-soft:#3a2229; --back:#30283a; --back-fg:#f4efe9; --back-muted:#c2b8c9; --gold:#e7c38b; --hl:rgba(255,226,60,.32); --blue:#8fb8ff; --blue-back:#9cc2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17181c; --surface:#22242a; --surface-2:#1c1e23; --fg:#ece7e1; --muted:#a39b93;
+  --line:#34363d; --accent:#e07a8f; --accent-soft:#3a2229; --back:#30283a; --back-fg:#f4efe9; --back-muted:#c2b8c9; --gold:#e7c38b; --hl:rgba(255,226,60,.32); --blue:#8fb8ff; --blue-back:#9cc2ff; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+h1{font-family:var(--serif);font-size:1.35rem;margin:0;text-wrap:balance}
+.count{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.scene{perspective:1600px}
+.card{position:relative;width:100%;min-height:420px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1);border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;display:grid}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;min-height:420px;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(40,25,20,.07)}
+.back{background:var(--back);color:var(--back-fg);transform:rotateY(180deg)}
+.back mark{background:rgba(255,226,60,.3)}
+.cc{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
+.complaint{font-family:var(--serif);font-size:1.9rem;color:var(--accent);margin:0}
+.complaint small{font-size:1rem;color:var(--muted);font-family:var(--sans);font-weight:400;margin-left:6px}
+.label{font-size:.78rem;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.sx{font-size:1.08rem;line-height:1.85;margin:0}
+.tongue{background:var(--surface-2);border-radius:10px;padding:10px 14px;font-size:1rem;line-height:1.7}
+.hint{margin-top:auto;font-size:.82rem;color:var(--muted)}
+.back .label{color:var(--back-muted)}
+.type{font-size:1rem;color:var(--back-muted)}
+.rx{display:flex;flex-direction:column;gap:14px}
+.rx-item{display:flex;flex-direction:column;gap:2px}
+.rx-han{font-family:var(--serif);font-size:2rem;line-height:1.3;color:var(--gold)}
+.rx-kor{font-size:1.05rem;color:var(--back-fg)}
+.rx-or{font-size:.85rem;color:var(--back-muted)}
+.extra{border-top:1px solid rgba(255,255,255,.15);padding-top:14px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;line-height:1.65;color:var(--back-muted)}
+.extra b{color:var(--back-fg);font-weight:500}
+.tagpill{align-self:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:500}
+.q{font-family:var(--serif);font-size:1.4rem;line-height:1.75;margin:0;text-wrap:pretty}
+.bl{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--accent);margin:0 2px}
+.back>:first-child{margin-top:auto}.back>:last-child{margin-bottom:auto}
+.rx.many{gap:8px}.rx.many .rx-han{font-size:1.45rem}.rx.many .rx-kor{font-size:.95rem}
+.row .ra .ans-s{color:inherit;font-size:1rem;font-family:var(--sans)}
+.ans-s{font-family:var(--sans);font-size:1.15rem;line-height:1.9;color:var(--back-fg)}
+ruby{ruby-position:under;-webkit-ruby-position:after;ruby-align:center}
+rt{font-size:.5em;font-family:var(--sans);font-weight:400;color:var(--muted);letter-spacing:0}
+.back rt{color:var(--back-muted)}
+.row .ra rt{color:var(--muted)}
+.row .ra.hid rt{color:transparent}
+.tongue,.q,.extra{line-height:2.1}
+.mrev{display:none;align-self:flex-start;border:1px dashed var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+body.memo-tap .mbox:not(.open) .mrev{display:block}
+body.memo-tap .mbox:not(.open) textarea,body.memo-tap .mbox:not(.open) .memo-state{display:none}
+.scene{position:relative}
+.star{position:absolute;top:10px;right:12px;z-index:5;border:0;background:none;font-size:1.7rem;line-height:1;color:var(--gold);cursor:pointer;padding:6px}
+.star[aria-pressed="false"]{color:var(--muted)}
+.rstar{display:block;border:0;background:none;font-size:1.3rem;line-height:1;color:var(--gold);cursor:pointer;padding:6px 0 0}
+.rstar[aria-pressed="false"]{color:var(--muted)}
+.chip.starf[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2b2f3a}
+.empty{color:var(--muted);text-align:center;padding:40px 10px;margin:0;list-style:none}
+.export-wrap{display:flex;flex-direction:column;gap:6px}
+#export-box{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:10px;font:12px/1.5 ui-monospace,monospace}
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.sync.bad{color:var(--accent)}
+.sync-btn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.stickybar{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;gap:6px;padding:8px 0 0;margin:0 -4px;padding-left:4px;padding-right:4px}
+.stickybar .weeks .chip{padding:7px 16px}
+.qz,.tblock{scroll-margin-top:120px}
+.rw{white-space:nowrap}
+body.tmode .wk-only{display:none}
+.t-opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:.92rem;color:var(--muted);margin:10px 0}
+#t-jump{font:inherit;font-size:.92rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:100%}
+.tblock{margin:0 0 26px;scroll-margin-top:12px}
+.tblock h3{font-family:var(--serif);font-size:1.15rem;margin:0 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tblock h3 .wk{font-family:var(--sans);font-size:.75rem;font-weight:500;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.tnote{font-size:.85rem;color:var(--muted);margin:0 0 8px;line-height:1.6}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ctable{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem;line-height:1.75}
+.ctable th,.ctable td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+.ctable thead th{background:var(--surface-2);font-size:.8rem;color:var(--muted);font-weight:500;white-space:nowrap;position:sticky;top:0}
+.ctable tbody th{font-family:var(--serif);color:var(--accent);font-weight:600;min-width:6.5em;max-width:10em;background:var(--surface)}
+.ctable tr:last-child>*{border-bottom:0}
+.ctable td.hid{color:transparent;background:var(--surface-2);cursor:pointer}
+.ctable td.hid rt{color:transparent}
+.ctable td.hid mark,.row .ra.hid mark{background:transparent}
+.hiding-cells .ctable td{cursor:pointer}
+.memo{display:flex;flex-direction:column;gap:6px}
+.memo textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;line-height:1.6;resize:vertical}
+.memo textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.memo-state{font-size:.8rem;color:var(--muted);min-height:1em}
+.weeks{display:flex;gap:8px;flex-wrap:wrap}
+.weeks .chip{font-size:1.02rem;padding:10px 20px;font-weight:500}
+.viewtabs{display:flex;border-bottom:1px solid var(--line);gap:4px;overflow-x:auto}
+.vt{border:0;background:none;color:var(--muted);font:inherit;font-size:.98rem;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.vt[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--accent);font-weight:500}
+.vt:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.blue{color:var(--blue)}
+.red{color:var(--accent);font-weight:500}
+.back .blue{color:var(--blue-back)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip.mode[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.list-opts{font-size:.92rem;color:var(--muted);margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:2.2em 1fr;gap:4px 10px}
+#hide-ans:checked~* .ra,.list.hiding .ra{cursor:pointer}
+.row .n{grid-row:span 4;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem;padding-top:2px}
+.row .meta{font-size:.78rem;color:var(--muted)}
+.row .rq{font-size:.98rem;line-height:1.7;min-width:0}
+.row .ra{font-family:var(--serif);font-size:1.1rem;color:var(--accent);line-height:1.6}
+.row .ra.hid{color:transparent;background:var(--surface-2);border-radius:6px}
+.rm-wrap{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rm-in{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--accent-soft);color:var(--fg);border-radius:8px;padding:8px 10px;font:inherit;font-size:.92rem;line-height:1.55;resize:vertical;cursor:text}
+.rm-in:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row .rm{font-size:.9rem;color:var(--fg);background:var(--accent-soft);border-radius:8px;padding:6px 10px;white-space:pre-wrap}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:14px 10px;font:inherit;font-size:1rem;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:focus-visible,.chip:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sub{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sub .btn{padding:10px 16px;font-size:.92rem}
+@media (max-width:480px){.face{padding:20px}.complaint{font-size:1.55rem}.rx-han{font-size:1.6rem}.card{min-height:480px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0}
+.qbar .prog{font-size:.9rem;color:var(--muted)}
+.qbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.qz{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin:0 0 14px;scroll-margin-top:12px}
+.qz.flash{outline:3px solid var(--gold);outline-offset:2px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.qh .qn{font-family:var(--serif);font-size:1.15rem;color:var(--fg);font-weight:600;margin-right:4px}
+.qh .qs{background:var(--surface-2);border-radius:999px;padding:2px 10px}
+.badge{border-radius:999px;padding:2px 9px;font-weight:500}
+.badge.gi{background:var(--gold);color:#2b2f3a}
+.badge.rd{background:var(--accent-soft);color:var(--accent)}
+.badge.mu{border:1px solid var(--line)}
+.qh .qstar{margin-left:auto;border:0;background:none;font-size:1.45rem;line-height:1;color:var(--gold);cursor:pointer;padding:2px 4px}
+.qh .qstar[aria-pressed="false"]{color:var(--muted)}
+.qcase{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:.95rem;line-height:2;margin:0 0 8px}
+.qcase b{font-family:var(--sans);font-size:.78rem;color:var(--accent);margin-right:6px}
+.qq{font-size:1.02rem;line-height:2;margin:0 0 8px;font-weight:500}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:9px 12px;font:inherit;font-size:.96rem;line-height:1.95;cursor:pointer}
+.opt .on{flex:none;font-family:var(--serif);color:var(--muted);min-width:1.2em}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .on{color:var(--accent);font-weight:700}
+.graded .opt{cursor:default}
+.opt.ok{border-color:#2f8f5b;background:rgba(47,143,91,.12)}
+.opt.ok .on{color:#2f8f5b;font-weight:700}
+.opt.bad{border-color:var(--accent);background:var(--accent-soft)}
+.opt .ex{display:block;font-size:.84rem;color:var(--muted);line-height:1.8;margin-top:2px}
+.opt .ex .ox{font-weight:700;margin-right:4px}
+.opt .ex .ox.o{color:#2f8f5b}.opt .ex .ox.x{color:var(--accent)}
+.qres{font-size:.92rem;font-weight:600;margin:8px 0 0}
+.qres.right{color:#2f8f5b}.qres.wrong{color:var(--accent)}
+.qact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.qact .btn{padding:9px 18px;font-size:.92rem}
+.qmemo{margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.qmemo textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--accent-soft);color:var(--fg);border-radius:8px;padding:8px 10px;font:inherit;font-size:.9rem;line-height:1.55;resize:vertical}
+.ans-line{font-size:.92rem;margin:4px 0 8px;color:#2f8f5b;font-weight:600}
+.ctable tr.gold>*{background:rgba(214,170,60,.18)}
+.tq{display:inline-block;margin:4px 4px 0 0;border:1px solid var(--gold);background:var(--gold);color:#2b2f3a;border-radius:999px;padding:1px 8px;font:inherit;font-size:.72rem;cursor:pointer;white-space:nowrap}
+.tblock h3 .rbadge{font-family:var(--sans);font-size:.72rem;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px}
+.hrt{color:#e0245e;font-size:.82em;letter-spacing:-1px;margin:0 2px;white-space:nowrap}
+.tblock h3 .rbadge.hb{color:#e0245e;border-color:#e0245e;margin-left:4px}
+.hiding-cells td.hid .hrt{color:transparent}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>산과 플래시카드</h1>
+    <span class="count" id="count"></span>
+  </header>
+  <div class="sync" id="sync"><span id="sync-msg">계정과 연결 중…</span><button class="sync-btn" id="sync-retry" type="button" hidden>다시 연결</button></div>
+  <header hidden>
+  </header>
+  <div class="stickybar">
+  <nav class="weeks" role="tablist" aria-label="주차">
+    <button class="chip wkc" id="f-w9" data-f="9" aria-pressed="true">9주차</button>
+    <button class="chip wkc" id="f-w10" data-f="10" aria-pressed="false">10주차</button>
+    <button class="chip wkc" id="f-w11" data-f="11" aria-pressed="false">11주차</button>
+    <button class="chip wkc" id="f-w12" data-f="12" aria-pressed="false">12주차</button>
+    <button class="chip wkc" id="f-w13" data-f="13" aria-pressed="false">13주차</button>
+  </nav>
+  <div class="viewtabs" role="group" aria-label="보기 방식">
+    <button class="vt mode" id="m-card" aria-pressed="true">카드</button>
+    <button class="vt mode" id="m-list" aria-pressed="false">한눈에 보기</button>
+    <button class="vt mode" id="m-table" aria-pressed="false">비교표</button>
+    <button class="vt mode" id="m-quiz" aria-pressed="false">문제</button>
+    <button class="vt mode" id="m-expl" aria-pressed="false">해설</button>
+  </div>
+  </div>
+  <div class="filters wk-only" role="group" aria-label="카드 옵션">
+    <button class="chip mode starf" id="f-star" aria-pressed="false">★ 별표만</button>
+    <span class="label" style="align-self:center;margin-left:6px">암기법</span>
+    <button class="chip mode" id="v-show" aria-pressed="true">항상 보이기</button>
+    <button class="chip mode" id="v-tap" aria-pressed="false">눌러서 보기</button>
+  </div>
+  <div id="cardview" style="display:flex;flex-direction:column;gap:16px">
+  <div class="scene"><button class="star" id="star" type="button" aria-pressed="false" aria-label="별표">☆</button>
+  <p class="empty" id="empty" hidden>별표한 카드가 없습니다. 카드 오른쪽 위 ☆를 눌러 별표하세요.</p>
+    <button class="card" id="card" aria-label="카드 뒤집기">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </button>
+  </div>
+  <div class="memo mbox">
+    <label for="memo" class="label">암기법 메모</label>
+    <button class="mrev" type="button">암기법 보기</button>
+    <textarea id="memo" rows="3" placeholder="이 카드 외우는 방법을 적어 두세요"></textarea>
+    <span class="memo-state" id="memo-state"></span>
+  </div>
+  <div class="controls">
+    <button class="btn" id="prev">← 이전</button>
+    <button class="btn primary" id="flip">뒤집기</button>
+    <button class="btn" id="next">다음 →</button>
+  </div>
+  <div class="sub">
+    <button class="btn" id="shuffle">섞기</button>
+    <button class="btn" id="reset">순서대로</button>
+    <button class="btn" id="export">메모·별표 복사</button>
+  </div>
+  </div>
+  <div class="export-wrap" id="export-wrap" hidden><span class="memo-state" id="export-msg"></span><textarea id="export-box" rows="4" readonly></textarea></div>
+  <div id="tableview" hidden>
+    <div class="t-opts"><label><input type="checkbox" id="hide-cells"> 칸 가리기 (칸을 탭하면 보이고, 다시 탭하면 가려짐)</label><label><input type="checkbox" id="red-only"> 빨간 글씨 표만</label><label><input type="checkbox" id="heart-only"> ♥ 기출 표만</label>
+      <select id="t-jump" aria-label="표 바로가기"></select></div>
+    <div id="tables"></div>
+  </div>
+  <div id="quizview" hidden>
+    <div class="qbar"><span class="prog" id="q-prog"></span><div class="acts"><button class="chip mode starf" id="q-star" aria-pressed="false">★ 별표만</button><button class="chip" id="q-reset" type="button">이 주차 초기화</button></div></div>
+    <div id="quiz"></div>
+  </div>
+  <div id="explview" hidden>
+    <div class="qbar"><span class="prog" id="e-prog"></span><div class="acts"><button class="chip mode starf" id="e-star" aria-pressed="false">★ 별표만</button></div></div>
+    <div id="expl"></div>
+  </div>
+  <div id="listview" hidden>
+    <div class="list-opts"><label><input type="checkbox" id="hide-ans"> 답 가리기 (답을 탭하면 보이고, 다시 탭하면 가려짐)</label></div>
+    <ol class="list" id="list"></ol>
+  </div>
+</div>
+
+<script>
+const CARDS=[
+ {k:"w9a",qa:1,cc:"자궁근종과 임신",tag:"형광펜",q:"임신 후, 그리고 분만 후 자궁근종에는 어떤 변화가 생기나?",a:"<span class=\"ans-s\"><mark>임신 후: 크기가 빠르게 증가하고 변성의 변화도 쉽게 보임</mark><br><mark>분만 후: 혈액의 운행이 급격히 감소 → 변성이 쉽게 나타남</mark></span>",note:"자궁근종은 위치가 가장 중요 · 임신기 성장은 절대적인 예측이 어려움"},
+ {k:"w9b",qa:1,cc:"난산",tag:"작년 강조",q:"‘難産’은 분만 시 어떤 경우를 말하나?",a:"<span class=\"ans-s\"><span class=\"blue\">태아가 오랫동안 만출되지 않고 분만 시에 허리와 배가 아프며 아랫배가 무겁고 빠지는 감이 있으며 양수와 피가 함께 흐르는 경우</span></span>",note:"임신 28주 이후 분만 과정 중 태아와 부속물이 순조롭게 만출되지 않는 것 · 최초 《肘後備急方》"},
+ {hl:1,cc:"난산",han:"難産",type:"氣虛型 (기허형)",
+  sx:"분만 시 자궁의 수축이 비록 규칙적이나 연약하고 무력하며 수축시간이 짧고 간헐시간이 길어 분만 과정이 지나치게 지연되어 기력을 소모하면 난산을 초래한다.",
+  tg:"舌 淡胖 · 苔 薄 · 脈 虛軟無力",
+  rx:[["獨蔘湯","독삼탕"],["崔生如意散","최생여의산"]],join:", ",
+  tx:"大補元氣",
+  note:"독삼탕 – 인삼 37.5g으로만 구성<br>최생여의산 – 인삼·유향 각 4g, 진사 2g + 계자청(계란 흰자)에 섞어 복용"},
+ {hl:1,cc:"난산",han:"難産",type:"血虛型 (혈허형)",
+  sx:"태막이 먼저 파열되거나 분만 전에 출혈이 있고 자궁수축력이 미약하면 난산이 발생한다. 어지럽고 눈앞이 아찔하며 심장 박동이 급격하게 뛰고 나른하여 기운이 없다.",
+  tg:"舌 淡 · 苔 薄 · 脈 細數無力",
+  rx:[["蔡松汀難産方","채송정난산방"],["保産無憂散","보산무우산"]],join:", ",
+  tx:"養血補氣",
+  note:"채송정난산방 – 황기 당귀 복신 당삼 귀판 백작약 구기자 천궁"},
+ {hl:1,cc:"난산",han:"難産",type:"氣滯型 (기체형)",
+  sx:"정신적인 억울과 긴장이 있고 가슴이 답답하고 배가 팽창되어 있다가 분만 시 허리가 아프고 복부의 팽창이 비교적 심하고 손을 대지 못하게 한다. <mark>자궁수축이 비록 강해도 극성, 대칭성 및 규칙성이 결여되어 있다.</mark>(=부조화성 자궁수축)",
+  tg:"舌苔 薄 · 脈 弦",
+  rx:[["舒氣散 合 崔生飮","서기산 합 최생음"],["崔生順氣飮","최생순기음"]],
+  tx:"理氣活血, 行滯崔生",
+  note:"서기산 – 인삼 당귀 천궁 백작약 자소경 우슬 진피 시호 총백<br>최생음 – 백지 활석 복룡간 백초상<br>최생순기음 – 당귀 천궁 육계 목향 오약 진피 지각 홍화 동규자 차전자 생지마"},
+ {k:"w9c",qa:1,cc:"난산",tag:"작년 강조",q:"난산 기체형 침구요법에서 灸法을 쓰는 혈은?",a:"<span class=\"blue\">獨陰</span>",ak:"독음 (경외기혈)",note:"合谷(수양명대장경)은 보법, 三陰交(족태음비경)는 사법, 獨陰(경외기혈)은 구법 · 獨陰은 여성질환 특화 혈<br>교수님은 이 상황에 침치료는 어려울 것 같다며 넘어가심"},
+ {k:"w9d",qa:1,cc:"난산",tag:"작년 강조",q:"분만 과정이 24시간을 초과하는 것을 무엇이라 하나?",a:"<mark><span class=\"blue\">滯産</span></mark>",ak:"체산",note:"‘체산’의 의미만 보고 넘어가라고 하심"},
+ {k:"w9e",qa:1,cc:"포의불하",tag:"작년 강조",q:"‘胞衣不下’의 정의는?",a:"<span class=\"ans-s\"><span class=\"blue\">태아가 만출된 후 30분이 경과되어도 태반이 배출되지 않는 것</span></span>",note:"= 胎衣不下, 息胞 · 의과의 태반체류"},
+ {hl:1,cc:"포의불하",han:"胞衣不下",type:"氣虛不運型 (기허불운형)",
+  sx:"산후에 태반이 배출되지 않고 복부가 팽창되어 아픈 증상이 없으며 오로가 아주 많은데 묽고 색이 연하다. 어지럽고 눈앞이 아찔하며 피곤하고 기운이 없으며 얼굴에 화색이 없다.",
+  tg:"舌 淡不華 · 苔 薄白 · 脈 細軟無力",
+  rx:[["補中益氣湯 合 生化湯","보중익기탕 합 생화탕"],["加蔘生化湯","가삼생화탕"]],
+  tx:"補中益氣, 行瘀下胞",
+  note:"생화탕 – 출산 2주 이내, 어혈징후 많은 산모 / 산후 오로배출 목적으로 다용<br>가삼생화탕(특히 흑강) – 보기+지혈"},
+ {hl:1,cc:"포의불하",han:"胞衣不下",type:"寒凝血滯型 (한응혈체형)",
+  sx:"태아 만출 후 태반이 배출되지 않고 배가 아파 손을 대지 못하게 하며 오로의 양이 아주 적거나 많고 덩어리가 있으며 암홍색이다.",
+  tg:"舌 黯 · 苔 薄白 · 脈 弦緊",
+  rx:[["黑神散 合 桃紅四物湯","흑신산 합 도홍사물탕"]],
+  tx:"溫經散寒, 活血化瘀",
+  note:"黑神散 = 黑大豆, 熟地黃, 當歸, 肉桂, 乾薑, 甘草, 芍藥, 蒲黃"},
+ {hl:1,cc:"포의불하",han:"胞衣不下",type:"敗血壅滯型 (패혈옹체형)",
+  sx:"태아 만출 후 태반이 배출되지 않고 아랫배가 팽창되어 단단하게 느껴지며 아파서 손을 대지 못하게 하고 심하면 가슴과 옆구리가 그득하고 답답하며 얼굴색이 푸른 자색을 띤다.",
+  tg:"舌 黯滯 · 苔 薄 · 脈 弦澁",
+  rx:[["奪命散 合 生化湯","탈명산 합 생화탕"]],
+  tx:"活血祛瘀",
+  note:"탈명산 – 몰약, 혈갈 / 골반감염 시 敗醬草 다용"},
+ /* ===== 산후병 (형광펜·출제 언급 위주, 야마 순서) ===== */
+ {qa:1,cc:"산후병",tag:"개념",q:"‘<mark>新産後</mark>’는 최근에는 분만 후 언제까지를 가리키나?",a:"분만 후 7일 이내",note:"한의학 고전에서는 산후 1개월 이내"},
+ {qa:1,cc:"산후병",tag:"개념",q:"‘<mark>産褥期</mark>’에 소요되는 기간은?",a:"대략 6~8주",note:"생식기관이 비임신 상태로 회복되는 데 필요한 기간 (일반적으로 6주 정도로 생각)"},
+ {qa:1,cc:"산후병",tag:"용어",q:"산후 100일 이내를 이르는 말은?",a:"<mark>百日爲度</mark>",ak:"백일위도"},
+ {qa:1,cc:"산후병",tag:"용어",q:"산후 1개월, 산후 2개월을 각각 이르는 말은?",a:"<mark>小滿月 / 大滿月</mark>",ak:"소만월 / 대만월"},
+ {qa:1,cc:"산후병",tag:"기말 출제 예정",q:"역대 의가가 산후의 위중한 병증을 개괄한 세 가지는?",a:"<mark>三衝, 三急, 三病</mark>",ak:"삼충, 삼급, 삼병",note:"<mark>기본적인 한의학적 용어를 묻는 문제</mark> 출제 가능 (국시에도 출제 가능)"},
+ {qa:1,cc:"산후병",tag:"産後三病",q:"産後三病의 출전과 구성 세 가지는?",a:"<mark>痙, 鬱冒, 大便難</mark>",ak:"경, 울모, 대변난",note:"출전: 《金匱要略》"},
+ {qa:1,cc:"산후병",tag:"産後三病",q:"産後三病이 발생하는 공통 상황(근본 병기)은?",a:"<mark>亡血傷津</mark>",ak:"망혈상진",note:"체액량 감소, 과도한 출혈 등과 관련"},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"“新産後有三病, 一者病<span class=\"bl\">　　</span>, 二者病<span class=\"bl\">　　</span>, 三者<span class=\"bl\">　　</span>”",a:"痙 / 鬱冒 / 大便難",note:"신산후에는 3가지 병이 있는데, 痙, 鬱冒, 大便難이다."},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"“新産血虛, 多汗出喜中風, 故令<span class=\"bl\">　　</span> / 亡血復汗, 汗多, 故令<span class=\"bl\">　　</span> / 亡津液胃燥 故<span class=\"bl\">　　</span>”",a:"病痙 / 鬱冒 / 大便難",note:"血虛한 상황에서 다한출 → 중풍 → 痙<br>출혈 많은 상황에서 땀이 많으면 → 울모<br>亡津液 → 胃燥 → 대변난"},
+ {qa:1,cc:"산후병",tag:"産後三病",q:"痙, 鬱冒, 大便難은 각각 어떤 병인가?",a:"筋病 / 神病 / 液病",ak:"근병 / 신병 / 액병",note:"모두 亡血傷津의 상황 하에서 발생"},
+ {qa:1,cc:"산후병",tag:"産後三衝",q:"産後三衝의 출전과 정의는?",a:"敗血이 上衝한<br><mark>衝心, 衝肺, 衝胃</mark>",note:"출전: 《張氏醫通》"},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"“或歌舞談笑, 或怒驚坐臥, 甚者踰墻上房, 口咬拳打, 山腔野調, 號佛名神, 此敗血<span class=\"bl\">　　</span>”",a:"衝心",ak:"충심",note:"춤추고 노래하고 웃고 화내고 놀래고 담 넘고 깨물고 치는 등의 정신적인 착란 증상"},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"“若飽悶嘔惡, 腹滿脹痛者, 曰<span class=\"bl\">　　</span>”",a:"衝胃",ak:"충위",note:"더부룩하고 소화도 잘 안되면서 구역질하고 배가 빵빵하면서 아픈 것"},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"“若面赤嘔逆欲死, 曰<span class=\"bl\">　　</span>”",a:"衝肺",ak:"충폐",note:"얼굴이 빨개지면서 구역하면서 죽을 것 같은 느낌이 드는 것"},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"예후: “大抵衝心者<span class=\"bl\">　　</span>. 衝胃者<span class=\"bl\">　　</span>. 衝肺者<span class=\"bl\">　　</span>”",a:"十難救一 / 五死五生 / 十全一二",note:"충심은 10명 중 1명도 구하기 힘들고, 충위는 반은 살고 반은 죽으며, 충폐는 10명 중 1~2명 산다"},
+ {qa:1,cc:"산후병",tag:"産後三衝",q:"三衝은 무엇이 어떻게 하여 발생하는 위급증인가?",a:"<mark>瘀血이 上衝</mark>",ak:"어혈이 상충",note:"현대의학적으로 혈전, 색전과 연관 지어 생각해볼 수 있음"},
+ {qa:1,cc:"산후병",tag:"産後三急",q:"産後三急의 출전과 구성 세 가지는?",a:"<mark>嘔吐, 盜汗, 泄瀉</mark>",ak:"구토, 도한, 설사",note:"출전: 《張氏醫通》"},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"“産後諸病, 惟<span class=\"bl\">　　</span>, <span class=\"bl\">　　</span>, <span class=\"bl\">　　</span>為急, 三者并見必危”",a:"嘔吐 / 盜汗 / 泄瀉",note:"津液의 손상이 가중되고 陰血이 暴傷하여 陽氣가 쉽게 虛脫"},
+ {qa:1,cc:"산후병",tag:"특징",q:"산후병의 특징 두 가지는?",a:"<mark>多虛, 多瘀</mark>",ak:"다허, 다어"},
+ {qa:1,cc:"산후병",tag:"진단 (중요)",q:"산후병 진단 시 四診八綱 외에 고려하는 것과 그 출전은?",a:"<mark>産後三審</mark>",ak:"산후삼심",note:"출전: 《張氏醫通》 · 세 가지 필수 문진 (병력진찰 시 꼭 물어봐야 함)"},
+ {qa:1,cc:"산후병",tag:"産後三審",q:"産後三審의 세 가지 문진과 각각으로 판단하는 것은?",a:"<span class=\"ans-s\">① 소복통 여부 → 오로 배출 상태<br>② 대변 소통 여부 → 진액 성쇠<br>③ 유즙분비 여부·음식섭취량 → 위기의 허실</span>"},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"“凡診新産婦，先審<span class=\"bl\">　　</span>與不痛，以徵<span class=\"bl\">　　</span>之有無”",a:"少腹痛 / 惡露",ak:"소복통 → 오로 배출 상태 확인",note:"以徵 – 교과서는 徵, PPT는 征으로 표기"},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"“次審<span class=\"bl\">　　</span>通與不通，以徵<span class=\"bl\">　　</span>之盛衰”",a:"大便 / 津液",ak:"대변 소통 여부 → 진액 성쇠 확인"},
+ {qa:1,cc:"산후병",tag:"원문 빈칸",q:"“再審<span class=\"bl\">　　</span>行與不行有無及乎<span class=\"bl\">　　</span>多少, 以徵<span class=\"bl\">　　</span>之充餒”",a:"乳汁 / 飮食 / 胃氣",ak:"유즙분비 여부, 음식섭취량 → 위기의 허실 판단",note:"充餒 – PPT는 餧로 표기"},
+ {qa:1,cc:"산후병",tag:"産後三禁 · 작년 강조",q:"産後三禁의 출전과 구성은?",a:"<span class=\"blue\">禁汗, 禁下, 禁利小便</span>",ak:"금한, 금하, 금리소변",note:"출전: 《景岳全書·婦人規》<br>산후 섭생 원칙: 適寒溫, 愼起居, 調情志, 節飮食, 禁房事"},
+ /* ===== 10주차 ===== */
+ {wk:10,qa:1,cc:"산후 오로부절",tag:"꼭 알아두기 (20야마)",q:"현대 의학에서 산욕 만기 출혈, 오로가 멎지 않는 이유 4가지는?",a:"<span class=\"ans-s\">① 태반이나 태반편의 잔류 (40%)<br>② 회음 절개 부위의 혈종<br>③ 임신성 고혈압 및 팽창된 자궁 (다태아, 4kg 이상의 거대아 및 양수과다)<br>④ 골반강의 감염이나 산후에 자궁복구의 불량</span>"},
+ {wk:10,cc:"산후 오로부절",han:"惡露不絶",type:"氣虛型 (기허형)",
+  sx:"산후에 오로가 오랫동안 멎지 않고 양이 많으며 색이 연하고 묽으며 냄새가 많이 나지 않는다. 아랫배가 텅 비어 내려앉는 느낌이 들고 정신이 명료하지 않으며 숨이 가쁘고 얼굴은 창백하며 목소리에 힘이 없다.",
+  tg:"舌 淡胖 · 齒痕 · 苔 白 · 脈 緩弱",
+  rx:[["補中益氣湯 加 鹿角膠 艾葉(炭)","보중익기탕 가 녹각교 애엽(탄)"],["當歸生薑羊肉湯","당귀생강양육탕"],["擧元煎","거원전"]],
+  tx:"補氣攝血, 固攝衝任",note:"당귀생강양육탕 – 양고기가 들어간 처방<br>거원전 – 인삼, 황기, 자감초, 승마, 백출"},
+ {wk:10,cc:"산후 오로부절",han:"惡露不絶",type:"血熱型 (혈열형)",
+  sx:"산후에 오로가 오랫동안 멎지 않고 양이 비교적 많으며 자홍색이고 질이 끈끈하며 간혹 냄새가 난다. 얼굴이 붉고 몸에서 열이 나며 입안이 건조하여 차가운 물을 마시고 싶어 한다. 속이 타서 갑갑하고 불편하며 잘 화를 내며 대변이 건조하고 소변이 붉다. 밤이 되면 도한이 나기도 한다.",
+  tg:"舌 紅 · 苔 薄黃 · 脈 細數",
+  rx:[["保陰煎 去 黃芩 黃柏 加 阿膠 旱蓮草 烏賊骨","보음전 거 황금 황백 가 아교 한련초 오적골"],["兩地湯 合 二至丸","양지탕 합 이지환"]],
+  tx:"養陰, 淸熱, 止血",note:""},
+ {wk:10,cc:"산후 오로부절",han:"惡露不絶",type:"血瘀型 (혈어형)",
+  sx:"산후에 오로가 일정기간이 지나도 조금씩 흐르며 멎지 않고 양이 수시로 많거나 적어지며 자암색이고 혈괴가 있으며 아랫배가 아프고 손을 대지 못하게 하며 혈괴가 빠져나가면 복통이 점차 완화된다.",
+  tg:"舌 紫暗 또는 舌邊·舌尖에 瘀斑·瘀點 · 苔 白 · 脈 沈弦",
+  rx:[["生化湯 加 蒲黃(炒) 花蕊石 各4g, 益母草 8g, 三七根(冲服) 3g","생화탕 가 포황(초) 화예석, 익모초, 삼칠근(충복)"],["佛手散 合 失笑散 加 益母草 8g, 三七根(冲服) 3g","불수산 합 실소산 가 익모초, 삼칠근(충복)"]],
+  tx:"化瘀止血",note:""},
+ {wk:10,cc:"산후 오로불하",han:"惡露不下",type:"氣滯型 (기체형)",
+  sx:"산후에 오로가 나오지 않거나 양이 적고 아랫배가 그득한 느낌이 통증보다 심하며 가슴과 옆구리가 그득하고 정신적인 답답함이나 억압감이 느껴진다.",
+  tg:"舌質 정상 · 苔 薄白 · 脈 弦",
+  rx:[["香艾芎歸飮 加 烏藥 枳殼","향애궁귀음 가 오약 지각"]],
+  tx:"理氣解鬱, 佐以活血",note:"향애궁귀음은 기체를 해소할 수 있는 이기지제들이 포함"},
+ {wk:10,cc:"산후 오로불하",han:"惡露不下",type:"血瘀型 (혈어형)",
+  sx:"오로의 양이 적고 어두운 자색이며 아랫배가 아프고 손을 대지 못하게 하며 복진하면 덩어리가 촉지된다.",
+  tg:"舌 紫黯 · 脈 澁",
+  rx:[["生化湯 加 蒲黃 益母草","생화탕 가 포황 익모초"]],
+  tx:"活血行瘀",note:"생화탕 – 당귀, 천궁, 도인, 건강포, 감초"},
+ {wk:10,cc:"산후 오로불하",han:"惡露不下",type:"血虛型 (혈허형)",
+  sx:"오로가 나오지 않거나 양이 적고 색이 연하며 아랫배가 은은하게 아프고 얼굴이 창백하며 어지럽고 이명이 있으며 가슴이 두근거린다.",
+  tg:"舌 淡 · 苔 薄白 · 脈 虛細",
+  rx:[["聖愈湯","성유탕 (기본처방)"]],
+  tx:"養血益氣",note:"성유탕 – 생지황, 숙지황, 천궁, 인삼, 당귀신, 황기<br>산후나 수술 후에 지황이 요긴하게 쓰임"},
+ {wk:10,cc:"산후복통",han:"産後腹痛",type:"血虛型 (혈허형)",
+  sx:"산후에 아랫배가 은은히 아프며 촉진할 때 배가 무르고 문지르면 편안해하고 오로의 양이 적고 묽다. 머리가 아프며 가슴이 두근거리고 대변이 건조하다.",
+  tg:"舌 淡紅 · 苔 薄 · 脈 細弱",
+  rx:[["腸寧湯","장녕탕"],["聖愈湯","성유탕"],["十全大補湯","십전대보탕"],["當歸建中湯","당귀건중탕"]],
+  tx:"補血益氣",note:""},
+ {wk:10,cc:"산후복통",han:"産後腹痛",type:"血瘀型 (혈어형)",
+  sx:"산후에 아랫배가 아프고 손대는 것을 싫어하는데 따뜻하게 해주면 동통이 약간 감소한다. 오로의 양이 적으며 색이 거무스레하고 덩어리가 있으며 안색이 푸르스름하게 희고 사지에 온기가 부족하거나 가슴과 옆구리가 그득하며 아프다.",
+  tg:"舌 黯 · 苔 白滑 · 脈 沈弦",
+  rx:[["生化湯 加 益母草","생화탕 가 익모초"],["散結定疼湯","산결정동탕"],["香桂散 合 失笑散","향계산 합 실소산"]],
+  tx:"活血祛瘀",note:"산결정동탕 – 當歸 川芎 牧丹皮 益母草 黑芥穗 乳香 山査肉 桃仁"},
+ {wk:10,qa:1,cc:"산후발열",tag:"형광펜",q:"산욕기 감염과 함께 모성 사망의 3대 원인이었던 두 가지는?",a:"<mark>자간전증, 산과적 출혈</mark>",note:"산욕기 감염 – 분만 후 여성 생식기의 세균감염"},
+ {wk:10,qa:1,cc:"산후발열",tag:"형광펜",q:"분만 후 <mark>첫 24시간 이내에 발생한 39.0℃ 이상의 고열은</mark> 무엇과 관련 있을 수 있나?",a:"A군 또는 B군 사슬알균(streptococcus)에 의한 골반감염",note:"감염 이외의 요인: 호흡기 합병증, 신우신염, 유방울혈, 세균성 유방염, 혈전성정맥염"},
+ {wk:10,qa:1,cc:"산후발열",tag:"형광펜",q:"산후 3~4일 경의 유즙 분비기에 미열이나 열이 간혹 있는 것(<mark>생리적인 열</mark>)을 무엇이라 하나?",a:"<mark>蒸乳</mark>",ak:"증유"},
+ {wk:10,qa:1,cc:"산후발열",tag:"시험에 꼭 낸다고 하심",q:"<mark>산후 자궁감염의 진단에서, 다른 발열의 원인이 없다면 가장 중요한 진단의 기준은?</mark>",a:"<mark>발열 자체</mark>",note:"산후에는 반드시 체온을 잘 체크해야 함"},
+ {wk:10,cc:"산후발열",han:"産後發熱",type:"感染邪毒型 (감염사독형)",
+  sx:"흔히 산후 24시간에서 10일 이내에 고열과 함께 오한전율하고 발열이 완화되지 않아 체온이 38°C 이상이다. 아랫배가 아파 손을 대지 못하게 하며 오로가 많거나 혹은 적고 어두운 자색이며 나쁜 냄새가 난다. 속이 갑갑하여 불안정하며 갈증이 나서 냉수를 즐겨 마시고 소변의 양이 줄고 황색이나 적색을 나타내며 대변은 메마르고 굳어진다.",
+  tg:"舌 紅 · 苔 黃 또는 黃膩 또는 乾燥 · 脈 弦數有力",
+  rx:[["五味消毒飮 合 失笑散","오미소독음 합 실소산"],["淸營湯","청영탕"],["解毒活血湯","해독활혈탕"],["銀花解毒湯","은화해독탕"]],
+  tx:"淸熱解毒, 凉血化瘀",note:"實熱瘀血이 陽明에 內結 → 大黃牧丹皮湯에 敗醬草 등을 가미"},
+ {wk:10,cc:"산후발열",han:"産後發熱",type:"血瘀發熱型 (혈어발열형)",
+  sx:"산후 며칠 동안 잠깐씩 오한이 들었다가 열이 나며 오로가 간헐적으로 나오고 양이 적으며 혈괴가 있고 어두운 자색이며 아랫배가 아파 손을 대지 못하게 하고 혈괴가 배출되고 나면 통증이 감소한다. 입안이 건조하나 물을 마시고 싶지는 않고 변비가 있어 개운하게 배변하지 못한다.",
+  tg:"舌 尖邊 紫黯 또는 瘀點·瘀斑 · 脈 弦 또는 弦澁",
+  rx:[["桃紅消瘀湯","도홍소어탕"],["生化湯","생화탕"],["活絡效靈丹","활락효령단"]],
+  tx:"活血祛瘀, 佐以淸熱解毒",note:"太陽表證 합병 → 桂枝湯 합방<br>少陽半表半裏證 합병 → 小柴胡湯 합방"},
+ {wk:10,cc:"산후발열",han:"産後發熱",type:"外感風寒型 (외감풍한형)",
+  sx:"산후에 오한과 발열이 있고 땀이 나지 않거나 약간 나며 두통과 신체통이 있고 코가 막히고 콧물이 나며 기침을 하는데 오로는 정상이며 하복통이 없다.",
+  tg:"舌 薄白 · 脈 浮",
+  rx:[["荊防四物湯","형방사물탕"]],
+  tx:"養血祛風解表",note:"外感發熱型"},
+ {wk:10,cc:"산후발열",han:"産後發熱",type:"外感風熱型 (외감풍열형)",
+  sx:"산후에 열이 나고 땀을 조금 흘리거나 땀이 나면 바람을 쐬는 것을 싫어한다. 머리가 아프고 기침을 하는데 간혹 누런 가래가 나오며 목이 아프고 건조하며 갈증이 난다. 오로는 정상이고 하복통이 없다.",
+  tg:"舌 薄黃 · 脈 浮數",
+  rx:[["銀翹散","은교산"]],
+  tx:"辛凉解表, 疏風淸熱",note:"外感發熱型"},
+ {wk:10,cc:"산후발열",han:"産後發熱",type:"血虛發熱型 (혈허발열형)",
+  sx:"지속적으로 미열(고열X)이 있거나 오후에 발열이 현저하다. 일반적으로 땀이 나지만 오한이 없고 오로의 양이 적으며 색이 연하고 묽으며 아랫배가 지속적으로 가볍게 아프다. 얼굴이 창백하며 어지럽고 눈앞이 아찔하며 두근거리며 잠을 잘 이루지 못하고 사지의 감각이 둔한 증상이 나타난다.",
+  tg:"舌 淡紅 · 脈 虛·微數",
+  rx:[["加減一陰煎 加 黃芪 地骨皮 枸杞子","가감일음전 가 황기 지골피 구기자"],["地骨皮飮","지골피음"],["聖愈湯","성유탕"]],
+  tx:"補血益氣",note:"세 처방 모두 생지황 → 자음청열에 중점<br>가감일음전 – 생지황, 백작약, 맥문동, 숙지황, 자감초, 지골피, 지모<br>지골피음 – 당귀, 생지황, 백작약, 천궁, 목단피, 지골피<br>성유탕 – 생지황, 숙지황, 천궁, 인삼, 당귀신, 황기"},
+ /* ===== 11주차 ===== */
+ {k:"w11a",wk:11,qa:1,cc:"산후경증",tag:"형광펜",q:"産後痙症은 무엇 중의 하나인가?",a:"<mark>産後三病</mark>",ak:"산후삼병",note:"産後三病 – 痙, 鬱冒, 大便難 (9주차)"},
+ {k:"w11c",wk:11,qa:1,cc:"산후경증",tag:"병인병기",q:"産後痙證의 병인 2가지는?",a:"<span class=\"ans-s\">① 산후의 失血傷津으로 陰血이 소모된 것<br>② 邪毒의 감염으로 인한 것</span>",note:"亡血傷津 → 心肝 血虛 → 筋脈 失養<br>亡血汗出로 正氣 부족 + 분만 시 창상에 邪毒이 침입 → 筋脈 경련·강직"},
+ {wk:11,cc:"산후경증",han:"産後痙症",type:"陰血虧虛型 (음혈휴허형)",
+  sx:"산후에 실혈이 과다한데 다시금 대량의 발한으로 갑자기 경련이 일어나고 얼굴이 창백하다.",tg:"",
+  rx:[["三甲復脈湯","삼갑복맥탕"]],tx:"",note:""},
+ {wk:11,cc:"산후경증",han:"産後痙症",type:"感染邪毒型 (감염사독형)",
+  sx:"경련 발작을 일으키고 얼굴 표정이 비웃는듯하게 나타나며 뒷목이 강직되고 입을 굳게 다물며 角弓反張하고 오한과 발열이 있거나 국소에 창상 병소(감염 의심)가 나타난다.",tg:"",
+  rx:[["玉眞散","옥진산"],["撮風散","촬풍산"],["獨蔘湯","독삼탕"]],tx:"",note:"독삼탕 – 질병 후기에 많이 탈진하고 기력 없는 상태일 때 인삼 등으로 다시 補氣"},
+ {k:"w11d",wk:11,qa:1,cc:"산후탄탄",tag:"병인병기",q:"産後癱瘓(手足癱瘓)은 무엇으로 발생하나?",a:"血虛",ak:"혈허 – 분만 시 실혈과다 관련",note:"진단: 산후에 팔다리 감각이 없어지고 마비 → 중풍으로 인한 편마비와 감별 필요"},
+ {wk:11,cc:"산후탄탄",han:"産後癱瘓",type:"血虛型 (혈허형)",
+  sx:"산후에 반신불수, 手足麻木不仁, 拘擎, 통증을 느끼지 못하며, 頭暈心悖.",tg:"舌質 淡紅 · 少苔 · 脈 細緩無力",
+  rx:[["黃芪桂枝五物湯","황기계지오물탕"]],tx:"補氣養血, 佐以通絡",note:"생강 황기 계지 백작약 대조 등 – 약재 하나가 들어가고 안 들어가고가 큰 차이"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"형광펜 · 시험에 낼 수 있다고 하심",q:"임신 및 분만과 관련된 정신질환의 세 가지 형태는?",a:"<span class=\"ans-s\"><mark>① 출산 후의 약한 우울상태 (postpartum blue)</mark><br><mark>② 산후 우울증 (postpartum depression)</mark><br><mark>③ 산후 정신병 (postpartum psychosis)</mark></span>",note:"산후 우울증부터는 약물 치료(항우울제)를 반드시 해야 함"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"형광펜",q:"분만 후 3개월 이내에 우울증을 앓는 산모는 약 몇 %인가?",a:"<mark>약 10%</mark>"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"형광펜",q:"산후 정신병의 발병 양상과 시기, 재발 가능성은?",a:"<span class=\"ans-s\"><mark>예고 없이 갑자기 발병하는 경우가 흔함</mark><br><mark>출산 후 1개월 이내 발병</mark><br><mark>다음 임신 시 재발 가능성 50%</mark></span>",note:"<mark>가장 심한 상태</mark> · <mark>대부분 인지, 격려 등을 중심으로 한 치료에 잘 반응함</mark>"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"PPT · 전부 시험범위",q:"분만 후 산후 우울감 / 우울증 / 산후정신이상의 발생 비율은?",a:"<span class=\"ans-s\">산후 우울감 50~70%<br>우울증 8~20%<br>산후정신이상 0.14~0.26%</span>"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"PPT · 전부 시험범위",q:"산후우울기분장애(postpartum blues)의 원인과 발생·회복 시기는?",a:"<span class=\"ans-s\">출산 후 급격하게 변화하는 호르몬(특히 프로게스테론) 및 생화학적 상태<br>분만 후 일주일 이내 대부분 발생, 1~2주 안에 회복</span>",note:"증상: 우울감, 슬픔, 불면, 피곤, 안절부절 · 치료: 보조적인 치료와 안정"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"PPT · 전부 시험범위",q:"산후우울감(postpartum blues)의 증상과 관련 없는 것 세 가지는?",a:"산과력, 사회 경제력, 성격",note:"발생 26~84%로 산욕기의 정상적인 회복 과정으로 간주되기도 함 · 대개 분만 후 10일 이내에 호전"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"PPT · 전부 시험범위",q:"산후우울감(postpartum blues)의 치료와 관리는?",a:"<span class=\"ans-s\">특별한 치료가 필요 없음<br>휴식이 도움 (수면 감소로 증상이 심해질 수 있음)<br>가족 구성원들의 공감과 이해가 필수적</span>"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"PPT · 전부 시험범위",q:"산후우울증의 발생 시기는?",a:"<span class=\"ans-s\">분만 직후부터 1년 후까지 언제든지<br>증상은 대개 분만 후 4~6주에 시작</span>",note:"표: 대개 분만 후 4주 이내 발생, 분만 6개월이 되면 점진적인 회복 · 발생률 8~20%"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"PPT · 전부 시험범위",q:"산후우울증에서 우울증의 흔한 증상과 함께 나타나는 특징적인 것은?",a:"<span class=\"ans-s\">가족에 대한 사랑이 없어짐<br>신생아에 대한 양가감정</span>"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"PPT · 전부 시험범위",q:"산후우울증의 다음 임신 재발률과, 그래서 분만 전에 중요한 것은?",a:"<span class=\"ans-s\">재발률 70%<br>분만 전 정신과적 과거력에 대한 문진</span>",note:"산후우울증의 20~30%는 임신과 관계없이 우울증을 가지고 있음"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"PPT · 형광펜",q:"산후우울증의 치료 순서와 효과적인 약물은?",a:"<span class=\"ans-s\">가족과 치료진의 위로와 지지 정신요법을 우선 시행<br>중등도·중증: 정신치료와 함께 항우울제<br><mark>약물: 세로토닌 흡수저해제(SSRI)가 효과적</mark></span>",note:"치료받지 못하면 자살 위험 증가, 엄마-아기 애착형성 문제"},
+ {wk:11,qa:1,cc:"산후 정신이상",tag:"PPT · 전부 시험범위",q:"가장 심한 산욕기 정신 질환인 산후 정신병(puerperal psychosis)의 특징은?",a:"<span class=\"ans-s\">분만 2주 이내 발생, 보통 양극성정동장애 형태<br>망상, 환각, 심한 행동장애, 병식의 소실<br>대부분 입원치료 (항정신약물, 항우울제, 감정조절 약물)<br>다음 임신 시 재발 가능성 높고 대부분 만성 정신병으로 진행<br>자해 혹은 영아 살해 위험</span>",note:"가족력이나 기존 정신질환이 위험인자"},
+ {k:"w11e",wk:11,qa:1,cc:"산후 정신이상",tag:"병인병기",q:"산후 정신이상 4형은 각각 무엇 때문에 발생하나?",a:"<span class=\"ans-s\">心氣虛弱: 산후 실혈과 기력 소모<br>心陰虧損: 혈·음액 손상 → 營血 부족 → 心神 失養<br>瘀血乘心: 어혈이 배출되지 않고 敗血이 上衝<br>痰火上擾: 근심·걱정으로 傷脾 → 痰濁이 心竅를 요란</span>"},
+ {wk:11,cc:"산후 정신이상",han:"産後發狂",type:"心氣虛弱形 (심기허약형)",
+  sx:"산후에 잘 두근거리고 불안하며 정서가 억압되거나 속이 갑갑하고 열감이 나는 듯 불편하여 잠을 잘 이루지 못하고 마음이 슬퍼져 울고 싶어지고 어지럽고 잘 잊어버리며 피곤하고 기력이 없으며 식은땀이 나고 음식을 잘 먹지 못한다.",
+  tg:"舌 淡 · 苔 薄白 · 脈 細弱",rx:[["滋榮益氣茯神湯","자영익기복신탕"]],tx:"益氣補血, 養心安神",note:""},
+ {wk:11,cc:"산후 정신이상",han:"産後發狂",type:"心陰虧損形 (심음휴손형)",
+  sx:"산후에 속이 갑갑하고 근심걱정이 많거나 두려운 마음이 들며 정신이 맑지 않고 잘 잊어버리며 잠을 잘 이루지 못한다. 손발바닥이 뜨겁고 입안이 마르며 입술이 건조하고 광대뼈 주위가 붉으며 도한이 나고 대변이 굳어진다.",
+  tg:"舌 紅 · 少苔 · 脈 細數無力",rx:[["二陰煎 加 석창포, 용골, 모려","이음전 가 석창포, 용골, 모려"]],tx:"滋陰安神",note:"석창포, 용골, 모려 – 안신, 진정 작용"},
+ {wk:11,cc:"산후 정신이상",han:"産後發狂",type:"瘀血乘心形 (어혈승심형)",
+  sx:"산후에 瘀血이 배출되지 않거나 잘 나오지 않고 색이 어둡고 끈적끈적하다. 정신이 혼란스럽거나 광기로 불안정하고 웃거나 우는 것이 일정하지 않으며 아랫배가 부르면서 아프다.",
+  tg:"舌 暗 또는 瘀斑 · 脈 澁",rx:[["安神生化湯 加 울금 석창포","안신생화탕 가 울금 석창포"]],tx:"行氣活血, 寧心安神",note:"울금 석창포 – 기체를 풀어줌"},
+ {wk:11,cc:"산후 정신이상",han:"産後發狂",type:"痰火上擾形 (담화상요형)",
+  sx:"성격이 급해지고 화를 잘 내며 광기로 불안정하고 물건을 훼손하거나 사람에 위해를 가하기도 한다. 잠을 못자고 머리가 아프며 얼굴과 눈이 붉고 소변이 황색이며 대변이 굳어진다.",
+  tg:"舌 紅 · 苔 黃膩 · 脈 弦滑數",rx:[["生鐵落飮","생철락음"]],tx:"滌痰瀉火, 鎭心安神",note:"朱砂가 사용되는 처방이라 임상에서 잘 쓰이지 않음<br>산후 우울보다도 산후 정신병에 해당하는 병증"},
+ {k:"w11b",wk:11,qa:1,cc:"산후실면",tag:"병인병기",q:"産後失眠이 발생하는 원인 세 가지는?",a:"血虛, 痰熱, 肝鬱",ak:"혈허, 담열, 간울",note:"産後失眠 = 産後不寐 · 경증은 잠들기 곤란하거나 수시로 깨고, 중증은 밤새도록 못 잠"},
+ {wk:11,cc:"산후실면",han:"産後失眠",type:"血虛形 (혈허형)",
+  sx:"산후에 가슴이 두근거리고 잠을 이루지 못하고 꿈을 많이 꾸며 자주 깨고 피곤하며 사지가 나른하고 얼굴에 화색이 없으며 입맛도 없다.",
+  tg:"舌 淡 · 苔 薄 · 脈 細弱",rx:[["養心湯 加 야교등 진주모","양심탕 가 야교등 진주모"],["天王補心丹","천왕보심단 (心陰不足)"],["黃連阿膠湯","황련아교탕 (心腎不交)"]],tx:"益氣補血, 養心安神",note:"황련아교탕 – 황련 황금 작약 계자황 아교"},
+ {wk:11,cc:"산후실면",han:"産後失眠",type:"痰熱形 (담열형)",
+  sx:"산후에 잠을 이루지 못하거나 잠을 편히 자지 못하며 속이 불편하고 가슴이 답답하고 머리가 무거우며 속에 열감이 들고 입이 쓰며 어지럽고 눈앞이 아찔하다.",
+  tg:"舌 紅 · 苔 黃膩 · 脈 滑數",rx:[["溫膽湯","온담탕"]],tx:"化痰淸熱, 佐以安神",note:"많이 쓰는데 효과 괜찮은 처방"},
+ {wk:11,cc:"산후실면",han:"産後失眠",type:"肝鬱形 (간울형)",
+  sx:"산후에 감정을 잘 표현하지 못하고 밤에 잠을 이루지 못한다. 가슴과 옆구리가 그득하고 자주 한숨을 쉬며 마음이 불안정하고 겁이 나거나 잘 놀래며 입맛이 없다.",
+  tg:"舌 淡 · 苔 薄白 · 脈 弦",rx:[["逍遙散","소요산"]],tx:"舒肝解鬱, 寧心安神",note:"부인과 기본 처방"},
+ {k:"w11f",wk:11,qa:1,cc:"산후대변난",tag:"병인병기",q:"産後大便難의 병인병기 3가지는?",a:"<span class=\"ans-s\">血虛津虧: 營血 부족·진액 소모 → 腸管 滋潤 못 함 → 腸燥<br>氣虛失運: 혈·진액 부족 + 기허 → 대장 연동운동 무력<br>陽明腑實: 本虛表實로 대변 불통</span>",note:"산욕기에 너무 오래 누워 활동량이 적으면 복근·골반저근 이완, 연동운동 감소 → 변비<br>産後大便難 = 産後三病 중 하나"},
+ {wk:11,cc:"산후대변난",han:"産後大便難",type:"血虛津虧型 (혈허진휴형)",
+  sx:"산후에 대변이 건조하고 배변이 곤란하거나 수 일간 배변하지 못하지만, 일반적으로 복부에 창통이 없으며 식욕이나 소화 상태는 정상이다. 얼굴이 누렇고 피부에 윤기가 없으며, 어지럽고 가슴이 두근거린다.",
+  tg:"舌 淡紅 · 苔 薄 · 脈 細弱",rx:[["四物湯 加 肉蓗蓉 柏子仁 生何首烏 火麻仁","사물탕 가 육종용 백자인 생하수오 화마인"],["麻子仁丸 加 生何首烏 生地黃","마자인환 가 생하수오 생지황"],["滋腸五仁丸 加 當歸","자장오인환 가 당귀"],["養正通幽湯","양정통유탕"]],tx:"養血潤燥",note:"지방이 많은 씨앗류 약재가 많이 들어가 대변이 잘 통하도록 함"},
+ {wk:11,cc:"산후대변난",han:"産後大便難",type:"氣虛失運型 (기허실운형)",
+  sx:"산후에 수 일간 배변하지 못하거나 때로는 변의가 있어 화장실에 가지만 힘만 쓰고 보지 못하거나 단단하지 않은 대변을 보며, 숨이 가쁘고 식은땀이 나며 배변 후 피로가 더욱 심해진다.",
+  tg:"舌 淡 · 苔 薄白 · 脈 虛緩",rx:[["黃芪湯 加 郁李仁 杏仁 全瓜蔞","황기탕 가 욱리인 행인 전과루"],["潤燥湯","윤조탕"],["聖愈湯 加 杏仁 郁李仁","성유탕 가 행인 욱리인"]],tx:"益氣潤腸",note:"과루 – 보음하기 위해 사용"},
+ {wk:11,cc:"산후대변난",han:"産後大便難",type:"陽明腑實型 (양명부실형)",
+  sx:"산후에 대변이 단단히 굳어져서 수 일간 배변을 하지 못하며 몸에 미열이 있고 배가 그득하고 아프거나 방귀 냄새가 고약하고 구취가 있으며 입안이나 입술이 헐 수도 있다.",
+  tg:"舌 紅 · 苔 黃 또는 黃燥 · 脈 弦數",rx:[["玉燭散","옥촉산"]],tx:"通腑瀉熱, 兼以養血",note:"옥촉산 – 當歸 川芎 熟地黃 白芍藥 大黃 芒硝 甘草 (사물탕 베이스 + 대황 망초 감초)"},
+ {k:"w11g",wk:11,qa:1,cc:"산후설사",tag:"병인병기",q:"産後泄瀉의 주된 병인병기와 그 외 원인은?",a:"<span class=\"ans-s\">주된 병인: 脾虛濕盛 (脾虛하여 淸濁을 분리하지 못함)<br>그 외: 寒濕, 濕熱, 食傷, 腎虛</span>",note:"현대의학: 산욕기 장염, 분만 중 자극, 장관 혈액순환 장애, 미주신경 기능 문란 → 장관 연동운동 항진<br>産後泄瀉 = 産後三急 중 하나"},
+ {wk:11,cc:"산후설사",han:"産後泄瀉",type:"脾胃虛弱型 (비위허약형)",
+  sx:"산후에 배변횟수가 증가하고 간간이 묽은 변을 설사하며, 음식물이 소화되지 않고 입맛이 없으며 식후에 속이 답답하고 배가 그득하며 얼굴이 누렇고 피곤하며 사지가 나른하다.",
+  tg:"舌 淡 · 苔 白 · 脈 緩弱",rx:[["蔘苓白朮散","삼령백출산"]],tx:"建脾滲濕",note:""},
+ {wk:11,cc:"산후설사",han:"産後泄瀉",type:"寒濕內盛型 (한습내성형)",
+  sx:"산후에 배변횟수가 증가하고 묽은 설사를 하며 배가 꾸르륵거리고 아프다. 가슴이 답답하고 식사량이 줄어들며 오한과 발열이 있고 머리와 몸이 아프다.",
+  tg:"舌苔 白膩 · 脈 浮濡緩",rx:[["藿香正氣散","곽향정기산"]],tx:"散寒燥濕",note:""},
+ {wk:11,cc:"산후설사",han:"産後泄瀉",type:"濕熱下注型 (습열하주형)",
+  sx:"산후에 배변 횟수가 증가하고 배가 아프면 바로 설사를 한다. 대변이 묽고 노란색이며 냄새가 나쁘거나 쏟아져 나오기도 한다. 항문에 작열감이 느껴지며 속이 타는 듯하고 입안이 마르며 소변의 양이 줄고 붉은 색을 띤다.",
+  tg:"舌苔 黃厚膩 · 脈 數",rx:[["葛根芩連湯","갈근금련탕"]],tx:"淸熱利濕",note:""},
+ {wk:11,cc:"산후설사",han:"産後泄瀉",type:"食傷胃腸型 (식상위장형)",
+  sx:"산후에 배변 횟수가 증가하고 썩은 계란 같은 분변을 보며 배가 아프면 바로 설사를 하고 설사 후에는 통증이 완화된다. 속이 더부룩하고 그득하며 냄새가 나쁜 트림을 하고 식욕이 없다.",
+  tg:"舌苔 垢膩 · 脈 滑數 또는 沈弦",rx:[["保和丸","보화환"]],tx:"消食導滯",note:""},
+ {wk:11,cc:"산후설사",han:"産後泄瀉",type:"腎虛火衰型 (신허화쇠형)",
+  sx:"산후에 새벽이면 배가 아프고 꾸르륵거리면서 설사를 하고 설사 후에는 편해진다. 배가 시린 것을 싫어하고 때때로 배가 팽창되며 하지가 차게 느껴진다.",
+  tg:"舌 淡 · 苔 白 · 脈 沈遲하면서 細",rx:[["四神丸","사신환"]],tx:"溫腎暖土, 澁腸止瀉",note:"사신환 – 補骨脂 吳茱萸 肉荳蔲 五味子 (오수유는 맛이 써서 환자에게 말해줘야 함)"},
+ /* ===== 12주차 ===== */
+ {k:"w12a",wk:12,qa:1,cc:"산후소변임통",tag:"원문 빈칸 · 작년 강조",q:"《三因極一病方論》 産後淋 치료: “産前當<span class=\"bl\">　　</span>, 産後當<span class=\"bl\">　　</span>”",a:"<span class=\"blue\">安胎 / 去血</span>",note:"産後多瘀의 병리적 특징 · 어혈을 겸하면 益母草, 瞿麥, 蒲黃 가미<br>《諸病源候論》 “諸淋者, 由腎虛而膀胱熱故也” – 腎虛가 本, 방광병변이 標"},
+ {k:"w12b",wk:12,qa:1,cc:"산후소변임통",tag:"작년 강조 (4가지 중요)",q:"산욕기 요저류의 원인 4가지는?",a:"<span class=\"ans-s\">① 산욕기 방광이 방광내압에 예민하지 못함<br>② 분만 후 옥시토신(항이뇨작용) 투여 중단 → 방광이 갑자기 팽만<br>③ 전신마취에 의한 일시적인 방광 신경지배 장애<br>④ 생식기 손상에 의한 혈종</span>",note:"과도 팽창 시 도관 적어도 24시간 삽입 → 제거 4시간 후 배뇨 평가, 잔뇨 200ml 이상이면 방광 기능 이상"},
+ {k:"w12c",wk:12,qa:1,cc:"산후소변임통",tag:"병인병기 · 작년 강조",q:"산후 소변임통의 원인 세 가지는?",a:"<span class=\"blue\">濕熱蘊結, 腎陰虧虛, 肝鬱氣滯</span>",ak:"습열온결, 신음휴허, 간울기체",note:"병은 방광, 병성은 熱 · 기화 장애로 수도가 원활하지 못해 淋瀝澁痛 · 대부분 열이 원인"},
+ {k:"w12d",wk:12,qa:1,cc:"산후소변임통",tag:"형광펜",q:"산후 소변임통의 치료 원칙은?",a:"<mark>淸熱除濕 위주, 實하면 淸利하고 虛하면 補益</mark>",note:"열증과 실증이 많음"},
+ {k:"w12e",wk:12,cc:"산후소변임통",han:"産後小便淋痛",type:"濕熱蘊結型 (습열온결형)",bt:1,
+  sx:"산욕기간에 소변이 자주 깔깔하게 나오고 조금씩 방울지듯 배출되면서 작열감이나 찌르는 듯한 통증을 느낀다. 소변색은 적황색을 띠거나 혼탁하다. 입안이 건조하나 물을 많이 마시지 않으며 오한·발열을 동반하거나 얼굴이 붉고 속에서 열감이 느껴지고 갑갑하다.",
+  tg:"舌 紅 · 苔 黃膩 · 脈 滑數",rx:[["加味五淋散 加 益母草","가미오림산 가 익모초"],["八正散","팔정산"]],tx:"淸熱利濕通淋",note:"<span class=\"blue\">五淋散</span> – 작년 강조"},
+ {k:"w12f",wk:12,cc:"산후소변임통",han:"産後小便淋痛",type:"腎陰虧虛型 (신음휴허형)",bt:1,
+  sx:"산후에 소변이 자주 마렵고 조금씩 나와 시원하지 않고 찌르는 듯한 통증이 있으며 작열감이 느껴지기도 한다. 소변은 짙은 황색이다. 허리와 무릎이 시큰거리고 손발바닥이 뜨겁게 느껴지며 어지럽고 이명을 동반한다.",
+  tg:"舌 紅 · 少苔 · 脈 細數",rx:[["化陰煎","화음전"]],tx:"滋腎養陰通淋",note:"化陰煎 – <span class=\"blue\">生地黃</span> 熟地黃 牛膝 <span class=\"blue\">豬苓 澤瀉</span> 黃柏 知母 綠豆 龍膽草 <span class=\"blue\">車前子</span>"},
+ {k:"w12g",wk:12,cc:"산후소변임통",han:"産後小便淋痛",type:"肝鬱氣滯型 (간울기체형)",bt:1,
+  sx:"산후에 소변을 보기 어렵고 깔깔하고 아프며 소변이 조금씩 방울져 나와 잔뇨감이 있다. 아랫배가 그득하고 정신적인 우울이나 긴장이 있고 심하면 양쪽 옆구리가 그득하면서 아프고 속이 갑갑하고 불편하며 자주 한숨을 쉰다. 대변이 굳고 소변은 붉으며 입이 쓰고 건조하다.",
+  tg:"舌 紅 · 苔 黃 · 脈 弦數",rx:[["沈香散","침향산"]],tx:"疏肝解鬱通淋",note:"沈香散 – <span class=\"blue\">沈香 石葦 滑石</span> 등"},
+ {k:"w12h",wk:12,qa:1,cc:"산후소변임통",tag:"침구 · 작년 강조",q:"산후 소변임통 침구요법에 쓰는 혈은?",a:"<span class=\"blue\">百會 · 次髎</span>",ak:"백회(독맥) · 차료(족태양방광경)",note:"약침도 도움이 됨"},
+ {k:"w12i",wk:12,qa:1,cc:"산후소변불통",tag:"작년 강조",q:"산후 소변불통의 기본 원인과 치료 원칙은?",a:"<span class=\"blue\">방광 내 尿貯留 / 通利小便</span>",note:"허실에 상관없이 복령, 택사, 차전자, 목통 등 化氣行水 약물을 가미<br>산후 3일 내 흔함, 초산부 호발, 滯産(난산)·수술 분만에서 잘 생김"},
+ {k:"w12j",wk:12,cc:"산후소변불통",han:"産後小便不通",type:"氣虛型 (기허형)",bt:1,
+  sx:"산후에 소변불통하거나 소변을 보려고 해도 잘 나오지 않고 아랫배가 팽창되어 아프다. 피곤하고 기운이 없으며 숨이 차고 말소리에 힘이 없으며 얼굴에 화색이 적다.",
+  tg:"舌 淡 또는 舌體 부음·齒痕 · 脈 緩弱",rx:[["補中益氣湯 加減","보중익기탕 가감"]],tx:"補氣升淸, 化氣行水",note:"肺脾氣虛가 主<br><span class=\"blue\">산후소변불통에 사용할 때는 升麻를 빼고</span>"},
+ {k:"w12k",wk:12,cc:"산후소변불통",han:"産後小便不通",type:"腎虛型 (신허형)",bt:1,
+  sx:"산후에 소변불통하고 아랫배가 팽창되어 아프다. 얼굴이 윤기 없이 검고 허리와 무릎이 시큰거리고 힘이 없다.",
+  tg:"舌 淡 · 苔 薄白 · 脈 沈遲",rx:[["濟生腎氣丸","제생신기환"]],tx:"補腎溫陽, 化氣行水",note:"腎陽 부족 → 방광이 溫煦를 잃어 기화 부족"},
+ {k:"w12l",wk:12,cc:"산후소변불통",han:"産後小便不通",type:"肝鬱型 (간울형)",bt:1,
+  sx:"산후에 소변불통이 생기고 아랫배가 팽창되어 아프다. 정신적 긴장이 심하면 양쪽 옆구리가 그득하면서 아프고 속이 갑갑하며 불편하다.",
+  tg:"舌 특이 소견 없음 · 脈 弦",rx:[["木通散","목통산"]],tx:"疏肝理氣, 利尿行滯",note:""},
+ {k:"w12m",wk:12,cc:"산후소변불통",han:"産後小便不通",type:"熱瘀型 (열어형)",bt:1,
+  sx:"산욕기 중이나 산후 오래되지 않아 소변이 불통하고 아랫배가 불러 팽팽하거나 소변이 깔깔하여 잘 나오지 않고 화끈거리며 방울져 나오기도 한다. 소변이 황적색이거나 혼탁하며 갈증이 나고 속에서 열감이 느껴지면서 갑갑하다.",
+  tg:"舌 紅 · 苔 薄黃 · 脈 數",rx:[["化陰煎","화음전"]],tx:"淸熱瀉火, 化瘀利水",note:"化陰煎 – 生地黃 熟地黃 牛膝 豬苓 澤瀉 黃柏 知母 綠豆 龍膽草 車前子 (腎陰虧虛型 소변임통과 같은 처방)"},
+ {k:"w12n",wk:12,qa:1,cc:"산후소변빈삭·실금",tag:"형광펜 · 병인병기",q:"산후 소변빈삭·실금의 병인과, 그중 많은 것은?",a:"<span class=\"ans-s\">腎虛, 氣虛, 産傷<br><mark>이 중에서 氣虛와 腎虛로 발생하는 경우가 많다</mark></span>",note:"소변빈삭과 실금은 임상증상은 다르지만 병인병기가 동일<br>질식분만이 제왕절개보다 스트레스요실금 발생률이 높음"},
+ {k:"w12o",wk:12,cc:"산후소변빈삭·실금",han:"産後小便頻數·失禁",type:"氣虛型 (기허형)",bt:1,
+  sx:"산후에 소변빈삭하거나 실금하고 아랫배가 그득하면서 내려앉는듯하며 피곤하고 힘이 없으며 목소리가 나른하고 얼굴에 화색이 없다.",
+  tg:"舌 淡 · 苔 薄白 · 脈 虛弱",rx:[["補中益氣湯 加 益智仁 金櫻子","보중익기탕 가 익지인 금앵자"]],tx:"益氣升提, 擧陷固澁",note:""},
+ {k:"w12p",wk:12,cc:"산후소변빈삭·실금",han:"産後小便頻數·失禁",type:"腎虛型 (신허형)",bt:1,
+  sx:"산후에 소변빈삭하거나 실금을 하며 허리가 시큰하고 다리에 힘이 없으며 몸과 사지가 차갑고 어지럼증과 이명이 있다.",
+  tg:"舌 淡 · 苔 薄白 · 脈 沈細無力",rx:[["鞏提丸","공제환"],["桑螵蛸散","상표초산"],["腎氣丸 加減","신기환 가감"]],tx:"補腎固澁",note:""},
+ {k:"w12q",wk:12,cc:"산후소변빈삭·실금",han:"産後小便頻數·失禁",type:"産傷型 (산상형)",bt:1,
+  sx:"분만 시 방광을 손상하여 소변이 조금씩 그치지 않고 새어나온다.",
+  tg:"舌 정상 · 脈 緩滑 또는 緩弱",rx:[["黃芪當歸散 加 白芨","황기당귀산 가 백급"]],tx:"補氣益血固脬",note:"약물치료로도 효과가 없으면 수술"},
+ {k:"w12r",wk:12,qa:1,cc:"산후소변빈삭·실금",tag:"교수님 케이스 (잘 기억해서 감별)",q:"산후 소변줄을 뺀 뒤 소변이 저절로 새는데 소변검사는 깨끗하다면 의심해야 할 것은?",a:"누공 (fistula)",note:"방광-질 또는 요도-질 사이에 통로가 생겨 질로 소변이 샘 · 제왕절개·수술적 분만·난산에서 생길 수 있음, 놓치기 쉬움"},
+ {k:"w12s",wk:12,qa:1,cc:"산후소변빈삭·실금",tag:"작년 강조",q:"배뇨에 영향을 주는 약물은 각각 어떻게 작용하나?",a:"<span class=\"ans-s\"><span class=\"blue\">감기약·혈압강하제 → 요도의 압력 변화<br>이뇨제 → 소변량 증가<br>항히스타민제·항우울제 → 방광 수축 억제</span></span>",note:"환자가 먹고 있는 약(medication) 확인 · 출산 직후부터 골반근육 운동, 배뇨일기·케겔운동"},
+ {k:"w12t",wk:12,qa:1,cc:"산후풍",tag:"작년 강조",q:"산후풍의 협의와 광의는?",a:"<span class=\"ans-s\"><span class=\"blue\">협의: 산후조리를 잘못하여 나타나는 관절질환 및 근육통<br>광의: 心肝氣鬱 자율신경장애증후군과 腎虛로 인한 관절질환을 포함시킨 증후군</span></span>",note:"정의: 출산이나 <span class=\"blue\">유산 후에</span> 국소·전신 통증과 시리거나 저린 감각장애를 주 증상으로 하면서 피로, 발한, 현훈 등 부수적 전신증상 · 문화 관련 증후군"},
+ {k:"w12u",wk:12,qa:1,cc:"산후풍",tag:"형광펜 · 전문의 시험에 나올 정도로 중요",q:"산후풍 증상의 3가지 계통은?",a:"<span class=\"ans-s\"><mark>① 동통 관련 증상</mark> – 전신·편측동통, 견항배부 견인통, 요통, 천미관절통, 상·하지 관절통, 손발저림, 치골부통, 서혜부통, 소복통<br><mark>② 정신신경계 증상</mark> – 두통, 현훈, 심계정충, 건망, 흉민, 불면, 불안, 다몽, 우울<br><mark>③ 전신 및 기타 증상</mark> – 무기력, 발한, 오한, 발열, 부종, 안혼이명, 호흡곤란, 오심구역, 식욕부진, 소화불량, 대소변 이상, 대하, 월경이상, 수족냉감·둔마감</span>",note:"어떤 계통에서 어떤 증상이 발생하는지 알아둘 것"},
+ {k:"w12v",wk:12,qa:1,cc:"산후풍",tag:"형광펜 · 진단 기준",q:"산후풍 진단의 기본증상과 부수증상은?",a:"<span class=\"ans-s\"><mark>기본증상</mark>: 통증형(국소·전신 근육통, 관절통) / 감각장애형(국소·전신 냉감, 마목감)<br><mark>부수증상</mark>: 피로, 발한, 현훈</span>",note:"기본증상 1개 이상 → 산후풍 진단 · 부수증상은 진단에 필수 아님<br>출산·유산 후 6개월 이내 발생 + 다른 질환으로 분류되지 않아야 함"},
+ {k:"w12w",wk:12,qa:1,cc:"산후풍",tag:"PPT",q:"설문조사에서 산후에 경험한 가장 흔한 증상은?",a:"관절 통증",note:"그 다음: 비만, 부종, 피로, 사지감각장애, 바람이 들어오는 느낌, 치아·잇몸 시림, 무기력, 목·등 통증, 정서장애, 추위가 싫음, 땀"},
+ {k:"w12x",wk:12,qa:1,cc:"산후풍",tag:"PPT · 감별",q:"피로·무기력·외한(畏寒)을 호소할 때 산후풍과 감별할 질환과 방법은?",a:"<span class=\"ans-s\">산후우울증 – EPDS(에든버러 산후우울증 평가)<br>갑상샘저하증 – 갑상샘 기능 관련 혈액검사로 배제<br>뇌하수체 기능부전 – 혈액검사로 배제</span>",note:"가족력이 있으면 산후 갑상샘염 발병률 10배 · 뇌하수체 기능부전: 과다 출혈·모유수유 장애 주목"},
+ {k:"w12y",wk:12,qa:1,cc:"산후풍",tag:"약물요법 · 작년 강조",q:"산후풍 약물요법의 기본 변증은?",a:"<span class=\"ans-s\">허증: 血虛, 脾胃虛, 腎虛<br>실증: 血瘀, 風濕</span>",note:"本虛標實이 많으므로 標本, 兼證, 모유수유 여부 고려"},
+ {k:"w12z",wk:12,qa:1,cc:"산후풍",tag:"약물요법",q:"모유 수유 중 사용을 제한하는 약재와, 유즙 생성에 영향 줄 수 있는 약재는?",a:"<span class=\"ans-s\">제한(중독 우려): 附子, 天南星, 川烏, 草烏, 半夏<br>유즙 생성 영향 고려: 麻黃, 白芍藥, 人蔘, 甘草</span>"},
+ {k:"w12za",wk:12,qa:1,cc:"산후풍",tag:"추나 · 작년 강조",q:"출산 후 추나요법 적용 시기는?",a:"<span class=\"ans-s\"><span class=\"blue\">출산 후 4~12주: 근막추나요법<br>출산 후 6개월까지: 근막추나기법 + 근육강화운동</span></span>",note:"과가동성 관절·약화된 근육에 관절교정·신연·가동 위주 추나는 주의 (강한 thrust 피함)"},
+ /* ===== 13주차 ===== */
+ {k:"w13b",wk:13,cc:"산후신통",han:"産後身痛",type:"血虛型 (혈허형)",
+  sx:"산욕기 중에 전신관절에 동통이 생기며 사지와 체간이 시큰거리고 마비감이 들며 어지럽고 두근거린다. 얼굴이 누렇다.",
+  tg:"舌 淡紅 · 苔 少 · 脈 細弱",rx:[["黃芪桂枝五物湯 加 當歸 牛膝 防風 鷄血藤 秦艽","황기계지오물탕 가 당귀 우슬 방풍 계혈등 진교"],["四物湯 加 乾薑 人蔘 白朮","사물탕 가 건강 인삼 백출"],["八珍湯","팔진탕"]],tx:"養血益氣, 溫經通絡",note:"허증, 혈허의 증상들"},
+ {k:"w13c",wk:13,cc:"산후신통",han:"産後身痛",type:"外感型 (외감형)",
+  sx:"산욕기에 사지와 체간, 관절이 아프며 굴신이 원활하지 못하거나, 통증 부위가 이동하고 일정하지 않거나, 동통이 극렬하여 침으로 찌르는 것 같거나, 사지와 관절이 붓거나 저리며 무겁고 뻣뻣하다. 차가운 것과 바람에 노출되는 것을 싫어한다. 초기에는 오한, 발열, 두통이 나타날 수 있다.",
+  tg:"舌 淡 · 苔 白 · 脈 浮緊 또는 細緩",rx:[["五積散","오적산"],["趁痛散","진통산"],["獨活寄生湯","독활기생탕"]],tx:"養血祛風, 散寒除濕",note:"옮겨다니는 통증 위주 · 산후 활용 시 麻黃을 빼고 전체 용량 증량 (수유부 마황 주의)"},
+ {k:"w13d",wk:13,cc:"산후신통",han:"産後身痛",type:"腎虛型 (신허형)",
+  sx:"산후신통의 양상은 주로 허리와 무릎의 시큰거리는 통증으로 나타난다. 간혹 발뒤꿈치가 아프기도 하고, 어지럼, 이명, 야뇨 등을 동반한다.",
+  tg:"舌 淡黯 · 苔 薄白 · 脈 沈細",rx:[["養榮壯腎湯 加 秦艽 熟地黃","양영장신탕 가 진교 숙지황"]],tx:"補腎, 强腰, 壯筋骨",note:"腰 이하 증상들 · 腰膝痛, 身痛, 足跟痛"},
+ {k:"w13e",wk:13,cc:"산후신통",han:"産後身痛",type:"血瘀型 (혈어형)",
+  sx:"산후에 몸이 쑤시고 사지관절의 굴신이 불편하며 만지면 통증이 심해지거나 사지와 체간의 피부가 어두운 자색을 띠거나 아랫배의 통증을 동반하기도 한다. 오로의 배출이 원활하지 않거나 오로가 멎지 않고 지속되며 자색의 血塊가 있다.",
+  tg:"舌 黯紅 · 苔 白 · 脈 細弦 또는 澁",rx:[["四物湯 加 乾薑(炮) 紅花 桃仁 澤蘭","사물탕 가 건강(포) 홍화 도인 택란"],["生化湯","생화탕"],["身痛逐瘀湯","신통축어탕"]],tx:"養血活血, 化瘀通絡",note:"혈전성 정맥염, 치골결합 분리가 있으면 血瘀證으로 변증되는 경우가 많음"},
+ {k:"w13g",wk:13,qa:1,cc:"산후요통",tag:"병인병기",q:"산후요통의 병인 4가지와 치료 원칙은?",a:"<span class=\"ans-s\">肝腎虛損, 血滯經絡, 氣血虛弱, 風寒侵襲<br>虛證이 많으므로 養肝腎 위주</span>",note:"多虛多瘀 → 滋補하되 위장장애 없게, 疏風하되 發散으로 陰液을 소모하지 않게<br>임신 중 약 45%, 분만 후 약 25%에서 요통·골반통"},
+ {k:"w13h",wk:13,cc:"산후요통",han:"産後腰痛",type:"肝腎虛損型 (간신허손형)",
+  sx:"산후에 허리와 등이 시큰거리며 발뒤꿈치가 아프고 어지러워하면서 눈앞이 아찔하고 이명과 건망이 있으며 손발바닥이 뜨겁고 입과 목이 건조하다.",
+  tg:"舌 紅 · 無苔 · 脈 細數",rx:[["左歸丸","좌귀환"],["六味地黃湯 加 龜板 牛膝 白芍藥","육미지황탕 가 귀판 우슬 백작약"]],tx:"滋補肝腎",note:"육미지황탕 – 대표적인 補肝腎 처방"},
+ {k:"w13i",wk:13,cc:"산후요통",han:"産後腰痛",type:"血滯經絡型 (혈체경락형)",
+  sx:"산후에 찌르는 것 같은 요통이 생기고 옆으로 돌아눕기 어려우며 낮보다 밤에 더 심하다. 오로가 잘 배출되지 않으며 색이 어두운 자색이다. 얼굴과 입술의 색 역시 자색을 나타낸다.",
+  tg:"舌 暗紅 · 苔 薄白 · 脈 弦澁",rx:[["桃仁湯","도인탕"]],tx:"活血通絡",note:"도인탕 – 도인, 당귀, 우슬, 택란, 소목"},
+ {k:"w13j",wk:13,cc:"산후요통",han:"産後腰痛",type:"氣血虛弱型 (기혈허약형)",
+  sx:"산후에 요통이 있고 온몸이 시큰거리고 아프며 두근거리고 숨이 가쁘며 활동하면 땀이 난다. 얼굴에는 화색이 없고 오로는 적으며 연하고 묽다.",
+  tg:"舌 淡潤 · 苔 薄白 · 脈 沈細無力",rx:[["八珍湯 加 玄胡索 羌活 防風 獨活","팔진탕 가 현호색 강활 방풍 독활"],["十全大補湯","십전대보탕"]],tx:"補氣養血",note:"현호색 – 통증 제어에 많이 쓰는 약재"},
+ {k:"w13k",wk:13,cc:"산후요통",han:"産後腰痛",type:"風寒侵襲型 (풍한침습형)",
+  sx:"산후에 허리와 무릎이 시리고 아프며 차가운 기운에 노출되면 더 심해지고 사지가 따뜻하지 않다. 얼굴은 창백하고 몸이 차며 차가운 것을 싫어한다.",
+  tg:"舌 紅 · 苔 白滑 · 脈 沈緊",rx:[["五積散","오적산"]],tx:"溫經散寒通絡",note:"마황, 인삼, 백작약은 수유부 주의 약재"},
+ {k:"w13l",wk:13,qa:1,cc:"산후요통",tag:"형광펜 · 시험에 낼 것 (추나)",q:"출산 후 추나요법 적용 시기는?",a:"<mark><span class=\"ans-s\">4~12주: 근막추나요법<br>6개월까지: 근육 강화 운동과 함께 근막 긴장 완화, 약화된 근육·인대 강화</span></mark>",note:"이번에 추가된 내용 · 관절·근육의 과가동성에는 관절 교정·신연을 신중히"},
+ {k:"w13m",wk:13,qa:1,cc:"산후요통",tag:"형광펜 · 시험에 낼 것 (추나)",q:"추나의 주요 기법 3가지와, 산후에 시술할 때 주의점은?",a:"<mark><span class=\"ans-s\">관절신연추나 (Joint Distraction) / 관절교정추나 (Thrust) / 근막추나<br>시술 전 병력 청취·신체검사로 금기 확인, 근육·인대를 충분히 풀고 통증 시 즉시 중지</span></mark>",note:"에스트로겐·릴랙신으로 연화된 관절이 회복되지 않았을 수 있음"},
+ {k:"w13n",wk:13,qa:1,cc:"산후혈훈",tag:"병인병기",q:"산후혈훈의 발병 기전 2가지와 더 많은 쪽은?",a:"<span class=\"ans-s\">虛脫 vs 實閉<br>대부분 失血 과다로 陰血이 暴亡한 虛脫</span>",note:"분만 후 수 시간 내 잘 생기는 산후 위중증 · 유발 질환: 산후출혈(가장 많음), 양수색전, DIC"},
+ {k:"w13o",wk:13,qa:1,cc:"산후혈훈",tag:"형광펜",q:"가장 흔한 산후출혈의 원인은?",a:"<mark>자궁이완증</mark> (이완성 자궁출혈 90%)",note:"그 외 자궁목·질·회음부 열상 6%, 태반·태반편 잔류 3~4% · 자궁 수축이 잘 되는데도 선홍색 출혈이 계속되면 열상 의심"},
+ {k:"w13p",wk:13,qa:1,cc:"산후혈훈",tag:"개념",q:"산후출혈의 정의와 조기·만기 산후출혈의 구분은?",a:"<span class=\"ans-s\">출산 후 처음 24시간 동안 500ml 이상 출혈<br>조기(즉시): 분만 후 24시간 내 – <span class=\"red\">産後血暈에 해당</span><br>만기(지연): 24시간 이후 ~ 6주</span>",note:"지연 산후출혈은 주로 분만 후 6~10일, 흔한 원인은 자궁 퇴축부전과 잔류 태반"},
+ {k:"w13r",wk:13,cc:"산후혈훈",han:"産後血暈",type:"血虛氣脫型 (혈허기탈형)",
+  sx:"분만 직후 자궁출혈량이 많고 돌연히 정신이 흐려지고 눈앞이 아찔하며 얼굴이 창백하고 두근거리며 답답해하다 차츰 의식을 잃게 되어 눈을 감고 입을 벌리며 심하면 손을 늘어뜨리고 싸늘해지면서 땀을 흘리게 된다.",
+  tg:"舌 淡 · 無苔 · 脈 微欲絶 또는 浮大虛",rx:[["獨蔘湯","독삼탕"],["補氣解暈湯","보기해훈탕"],["補中益氣湯","보중익기탕"]],tx:"益氣固脫",note:"허증의 현훈<br>陰虧陽盛(출혈 많고 얼굴 붉고 식은땀, 현훈·이명, 갈증) → 生脈散 加 龍骨 牡蠣 龜板 阿膠"},
+ {k:"w13s",wk:13,cc:"산후혈훈",han:"産後血暈",type:"瘀阻氣閉型 (어조기폐형)",
+  sx:"산모가 분만 직후에 오로가 나오지 않거나 양이 아주 적으며 아랫배에 짧은 간격의 주기적 통증이 생겨 손을 대지 못하게 한다. 가슴이 답답하고 숨을 헐떡거리며 얼굴은 암자색을 띤다. 정신이 흐려지면서 입을 다물고 의식을 잃으며 두 손을 움켜쥐고 턱을 굳게 다문다.",
+  tg:"脣舌 紫暗 · 苔 적음 · 脈 細澁",rx:[["奪命散 合 佛手散","탈명산 합 불수산"],["加味生化湯 加 五靈脂 益母草 牛膝","가미생화탕 가 오령지 익모초 우슬"]],tx:"活血化瘀",note:"위급한 병증 – 虛實을 막론하고 응급처치, 救脫開閉하며 의과와 협진"},
+ {k:"w13t",wk:13,qa:1,cc:"산후혈훈",tag:"합병증",q:"산후출혈 후 유즙 분비가 되지 않으면 의심할 질환과 기전은?",a:"Sheehan 증후군",note:"shock로 인한 이차적인 뇌하수체 전엽의 허혈성 괴사 → 프로락틴 분비세포가 가장 먼저 파괴(결유)<br>합병증: 산후 감염, 빈혈, 수혈 간염, Sheehan, Asherman 증후군"},
+ {k:"w13u",wk:13,qa:1,cc:"산후허로·욕로",tag:"r/o 중요",q:"욕로의 미열, 해수, 천식, 쇠약, 도한, 식욕·체중감소와 같은 증상을 보여 r/o 해야 하는 질환은?",a:"폐결핵, 결핵성 흉막염, 골반결핵",note:"결핵 의심 시 결핵균검사, X-선 검사 · 치료는 養氣血, 培補元氣, 補脾胃 위주"},
+ {k:"w13v",wk:13,cc:"산후허로·욕로",han:"産後虛勞",type:"氣虛型 (기허형)",
+  sx:"산욕기에 얼굴이 창백하며 몸이 피곤하고 목소리가 나른하며 활동하면 숨이 차다. 심한 경우 천식이 생기고 기침을 앓아 무기력해지며 風寒에 잘 감촉된다. 오한과 발열이 교대로 나타나고 간간이 식은땀이 나며, 식욕부진과 함께 식후에 배가 그득하다. 간혹 얼굴과 손발이 붓기도 하고 대변이 묽어지기도 한다.",
+  tg:"舌 淡 · 苔 白 · 脈 虛弱",rx:[["補肺湯","보폐탕"],["蔘苓白朮散","삼령백출산"],["六君子湯","육군자탕"]],tx:"健脾補肺益氣",note:"肺脾氣虛"},
+ {k:"w13w",wk:13,cc:"산후허로·욕로",han:"産後虛勞",type:"血虛型 (혈허형)",
+  sx:"산욕기에 가슴이 두근거리고 잘 놀라며 잠을 못 이루고 꿈을 많이 꾸며 어지럽고 건망이 생긴다. 눈앞이 아찔하며 이명이 나타나거나 근육이 잘 긴장되고 쥐가 잘 나기도 하며 얼굴이 윤기 없이 누렇고 입술과 손톱이 창백하다.",
+  tg:"舌 淡白 · 脈 細弱",rx:[["補肝湯","보간탕"],["歸脾湯","귀비탕"],["加味逍遙散","가미소요산"],["芎歸調血飮","궁귀조혈음"]],tx:"補血養肝, 寧心安神",note:""},
+ {k:"w13x",wk:13,cc:"산후허로·욕로",han:"産後虛勞",type:"氣血兩虛型 (기혈양허형)",
+  sx:"얼굴이 창백하거나 누렇게 뜨고 어지럽고 눈앞이 아찔하며 기운이 없고 목소리에 기운이 없으며 식은땀이 나고 두근거려 잠이 잘 오지 않는다.",
+  tg:"脣舌 淡 · 脈 細弱",rx:[["八珍湯","팔진탕"],["人蔘養營湯","인삼양영탕"],["十全大補湯","십전대보탕"]],tx:"補氣養血",note:""},
+ {k:"w13y",wk:13,cc:"산후허로·욕로",han:"産後虛勞",type:"陰虛型 (음허형)",
+  sx:"산욕기에 眩暈, 耳鳴, 頭痛이 있으며, 입과 목이 건조하고 광대뼈 부위가 붉으며, 도한과 규칙적으로 나타나는 미열이 있다. 허리와 무릎이 시큰거리고 마른 기침을 하거나 소량의 끈끈한 가래가 나오며 간간이 가래에 피가 섞이거나 객혈을 한다. 성격이 조급해지고 화를 잘 내며 잠을 잘 못 이루고 꿈을 많이 꾼다. 소변량은 적고 노랗고 대변이 마르고 굳어진다.",
+  tg:"舌 紅 · 苔 적음 · 脈 細數",rx:[["百合固金湯","백합고금탕"],["淸離滋坎湯","청리자감탕"],["滋陰降火湯","자음강화탕"],["大造丸","대조환"]],tx:"補益肺腎, 滋陰降火, 滋腎柔肝",note:"肺腎陰虛 / 肝腎陰虛"},
+ {k:"w13z",wk:13,cc:"산후허로·욕로",han:"産後虛勞",type:"陽虛型 (양허형)",
+  sx:"산욕기 중에 심신이 피곤하면서 기운이 없고 목소리가 나른하며 한기를 느끼고 사지가 차며 음식을 잘 먹지 못하고 허리와 무릎이 시리고 아프다. 대변은 무르고 뱃속이 차갑게 느껴지기도 하며, 소화가 안 된 설사를 하기도 한다. 소변은 잦거나 실금하기도 하고 양이 줄어 부종이 생기기도 한다. 맑고 차가운 대하가 많이 나오기도 한다.",
+  tg:"舌 淡白胖嫩 · 苔 白滑 · 脈 沈遲弱",rx:[["拯陽理勞湯","증양이로탕"],["腎氣丸","신기환"]],tx:"溫補脾腎",note:""},
+ {k:"w13za",wk:13,qa:1,cc:"산후자한·도한",tag:"개념",q:"산후에 땀을 과다하게 흘리는 것은 무엇 중의 하나이며, 치료 원칙은?",a:"<span class=\"ans-s\">産後三急 중 하나<br>補虛斂汗 (益氣, 養血, 斂汗)</span>",note:"분만 직후 발한이 약간 증가하는 것은 생리적 · 내과 자한·도한과 달리 氣血의 調治를 강조<br>汗出 과다 → 痙病, 亡陽으로 전변 주의"},
+ {k:"w13zb",wk:13,qa:1,cc:"산후자한·도한",tag:"진단",q:"산후자한과 산후도한은 각각 어떤 것인가?",a:"<span class=\"ans-s\">자한: 움직이지 않아도 땀이 나고 움직이면 더 심함 (氣虛 → 衛陽 부족, 表虛)<br>도한: 잠을 자면 전신에 땀이 나고 깨면 저절로 멎음 (傷血 → 陰虛內熱)</span>",note:"생리적 발한은 외부 기온과 관계 · 산후 기온과 무관하게 발한량이 과다하고 오래 지속되면 진단"},
+ {k:"w13zc",wk:13,cc:"산후자한·도한",han:"産後自汗",type:"氣虛型 (기허형)",
+  sx:"산후에 땀이 비 오듯이 흐르는데 이것이 지속되고 그치지 않으며 움직이면 더욱 심해진다. 또한 머리에서 땀이 나며 때로는 惡風하고 몸이 차고 얼굴이 창백하고 숨이 가쁘며 말소리가 나른하고 피곤하며 기운이 없고 목소리가 낮고 힘이 없다.",
+  tg:"舌 淡 · 苔 薄白 · 脈 虛弱",rx:[["黃芪湯","황기탕"],["麻黃根湯","마황근탕"]],tx:"補氣固表, 和營止汗, 佐以養血",note:"固澁 약물 가미: 麻黃根, 浮小麥, 糯稻根, 五味子, 烏梅, 牡蠣"},
+ {k:"w13zd",wk:13,cc:"산후자한·도한",han:"産後盜汗",type:"陰虛型 (음허형)",
+  sx:"산후 수면 중에 땀이 나고 심하면 목욕한 듯 옷이 젖으며 깨면 저절로 멎는다. 얼굴이 주기적으로 붉어지며 어지럽고 이명이 있으며 입과 목안이 건조하다. 혹은 五心煩熱이나 허리와 무릎이 시큰거리고 힘이 없는 증상을 수반한다.",
+  tg:"舌 紅 · 少苔 · 脈 細數",rx:[["生脈散 加 牡蠣 浮小麥","생맥산 가 모려 부소맥"],["玉屛風散 합방 加 山茱萸 龍骨 牡蠣","옥병풍산 합방 가 산수유 용골 모려"]],tx:"益氣養陰, 生津斂汗",note:""},
+ {k:"w13ze",wk:13,qa:1,cc:"산후부종",tag:"형광펜",q:"현대의학에서 보는 산후부종의 원인은?",a:"<mark><span class=\"ans-s\">영양부족, 빈혈, 임신 고혈압증, 혈전성 정맥 폐색, 수술로 인한 림프 폐색, 염증반응, 심장질환(울혈성심부전·심낭염), 신증후군 등 저알부민 상태, 간경화, 갑상샘 병변, 약물</span></mark>",note:"한의학 고전: 산후 瘀血과 氣血虛弱 · 산후부종은 반드시 大補氣血 위주"},
+ {k:"w13zf",wk:13,qa:1,cc:"산후부종",tag:"병인병기 · 진단",q:"산후부종의 병인 4가지와 기본 치법, 진단 기준은?",a:"<span class=\"ans-s\">脾虛, 腎虛, 血虛氣滯, 敗血流注<br>기본 치법: 利水行水<br>부종지수(Edema Index) 0.35 이상</span>",note:"분만 후 생리적 이뇨는 2~5일 후 · 감별: 산후 小便不通(소변은 안 나오지만 전신 부종 없음)"},
+ {k:"w13zg",wk:13,cc:"산후부종",han:"産後浮腫",type:"脾虛型 (비허형)",
+  sx:"산후 사지에 부종이 있고 피부가 팽창되어 얇아지고 광택이 나며 누르면 함몰하고 음식을 잘 먹지 못하고 피곤하며 소변이 적게 나온다.",
+  tg:"舌 淡 · 苔 白膩 · 脈 細緩",rx:[["四君子湯 加 蒼朮","사군자탕 가 창출"],["利水益氣湯","이수익기탕"],["補中利水湯","보중이수탕"]],tx:"健脾利水",note:""},
+ {k:"w13zh",wk:13,cc:"산후부종",han:"産後浮腫",type:"腎虛型 (신허형)",
+  sx:"사지와 전신에 부종이 있고 특히 다리에 부종이 현저하며 누르면 진흙에 빠진 듯이 느껴지고 함몰되어 올라오지 않는다. 허리가 시큰거리고 다리에 힘이 없으며 소변이 잘 나오지 않는다. 간혹 기침을 하거나 숨을 헐떡거리는 증상이 함께 나타나는 경우도 있다.",
+  tg:"舌 淡 · 苔 薄 · 脈 沈遲",rx:[["腎氣丸","신기환"]],tx:"溫補腎陽, 化氣行水",note:""},
+ {k:"w13zi",wk:13,cc:"산후부종",han:"産後浮腫",type:"血虛氣滯型 (혈허기체형)",
+  sx:"부종의 상태가 심하지 않으며 어지럽고 눈앞이 아른거리며 面色淡黃하며 식욕이 감소하고 胸脘脹滿하다. 오로의 양이 적고 색이 淡하거나 暗하다.",
+  tg:"舌 淡 · 苔 薄白 · 脈 細弦",rx:[["<mark>小調中湯</mark> 加 枳殼 益母草","소조중탕 가 지각 익모초"]],tx:"益血理氣, 行滯利水",note:"益母草 – 산후 어혈 제거 + 부종 제거<br><mark>소조중탕(혈허기체) vs 소조경산(패혈유주) 발음이 비슷해서 말장난 칠 수 있으니 조심</mark>"},
+ {k:"w13zj",wk:13,cc:"산후부종",han:"産後浮腫",type:"敗血流注型 (패혈유주형)",
+  sx:"사지와 얼굴이나 눈꺼풀과 눈두덩에 부종이 있고 누르면 팽팽하고 아프며 얼굴이 윤기없이 누렇다. 오로가 잘 나오지 않아 양이 적거나 많은 등 일정하지 않고 어두운 붉은 색이며 끈끈하거나 덩어리가 있고 아랫배에 규칙적으로 반복되는 통증이 있어서 손을 대지 못하게 한다.",
+  tg:"舌 暗紅 · 苔 薄白 · 脈 細澁",rx:[["<mark>小調經散</mark> 加 益母草 枳殼 車前子","소조경산 가 익모초 지각 차전자"]],tx:"和血化瘀, 溫經通絡",note:"<mark>소조경산(패혈유주) vs 소조중탕(혈허기체) 헷갈리지 않기</mark>"},
+ {k:"w13zk",wk:13,qa:1,cc:"모유수유",tag:"형광펜",q:"모유가 감염 질환의 발생을 현저히 줄여주는 이유는?",a:"<mark>각종 면역물질과 항체를 포함</mark>",note:"항감염 효과는 3~4개월만 먹여도 나타나고 끊은 후에도 상당기간 지속 · 초유: 면역 성분·무기질·아미노산 풍부, 당·지방 적음, IgA"},
+ {k:"w13zl",wk:13,qa:1,cc:"결유",tag:"형광펜",q:"유방과 유두는 각각 어느 경락에 속하고, 유즙의 내원은?",a:"<mark><span class=\"ans-s\">유방: 陽明胃經 / 유두: 厥陰肝經<br>유즙의 내원: 中焦의 脾胃</span></mark>",note:"결유는 산후 2~3일부터 15일 이내 많이 발생"},
+ {k:"w13zm",wk:13,qa:1,cc:"결유",tag:"병인병기 · 변증 요점",q:"결유의 병인 2가지와 변증의 요점은?",a:"<span class=\"ans-s\">氣血의 化源 부족 → 虛證 (유즙 化生 부족)<br>肝氣鬱結로 유즙 운행 阻滯 → 實證 (유즙 배출 장애)<br>요점: 유방이 붓고 아픈지 여부 + 유즙의 점도</span>",note:"虛證: 유방이 유연, 팽창·통증 없고 짜면 방울져 나옴 / 實證: 유방 팽창, 결절, 압통, 잘 안 나옴"},
+ {k:"w13zn",wk:13,cc:"결유",han:"缺乳",type:"氣血虛弱型 (기혈허약형)",
+  sx:"산후에 유즙이 적거나 심하면 나오지 않는데 유즙이 묽고 유방은 부드럽게 촉지된다. 팽창된 느낌은 없고 얼굴에 화색이 적고 피곤하며 기력이 없고 식욕부진하며 간혹 두근거림이나 어지럼이 있다.",
+  tg:"",rx:[["通乳丹","통유단"],["猪蹄湯","저제탕"]],tx:"補氣養血, 增液通絡",note:"猪蹄 = 족발 · 通乳丹은 脾胃가 많이 허약하거나 痰氣壅滯하면 복용 X, 木通은 通草로 바꿔 사용"},
+ {k:"w13zo",wk:13,cc:"결유",han:"缺乳",type:"肝鬱氣滯型 (간울기체형)",
+  sx:"산후에 유즙이 매우 적거나 나오지 않고 진하며 유방은 불어서 단단하거나 동통이 있다. 정서적으로 우울하거나 억압되어 있으며 미열이나 식욕부진이 나타난다.",
+  tg:"",rx:[["下乳通泉散","하유통천산"],["通肝生乳湯","통간생유탕"],["逍遙散","소요산"]],tx:"疏肝解鬱, 通絡下乳",note:"치료 효과가 비교적 더 좋음 · 치료가 늦으면 乳積 → 熱 → 膿 → 乳癰"},
+ {k:"w13zp",wk:13,qa:1,cc:"결유",tag:"침구 · 시험에 낼 것",q:"결유 – 유즙이 적고 묽으며 유방이 부드럽고 팽창감 없음, 얼굴에 화색 적고 피곤 (氣血虛弱, 虛證)의 침구 취혈은?",a:"<mark><span class=\"ans-s\">膻中(임맥), 乳根(족양명위경), 脾兪(족태양방광경), 足三里(족양명위경)</span></mark>",note:"족양명경 위주로 취혈 · 다른 파트는 침 문제를 안 내지만 유방 파트는 낸다고 하심"},
+ {k:"w13zq",wk:13,qa:1,cc:"결유",tag:"침구 · 시험에 낼 것",q:"결유 (氣血虛弱) + 食少便溏일 때 배합하는 혈은?",a:"<mark>中脘(임맥), 天樞(족양명위경)</mark>"},
+ {k:"w13zr",wk:13,qa:1,cc:"결유",tag:"침구 · 시험에 낼 것",q:"결유 (氣血虛弱) + 失血過多일 때 배합하는 혈은?",a:"<mark>肝俞(족태양방광경), 膈俞(족태양방광경)</mark>"},
+ {k:"w13zs",wk:13,qa:1,cc:"결유",tag:"침구 · 시험에 낼 것",q:"결유 – 유즙이 적고 진하며 유방이 불어서 단단하거나 아픔, 정서적 우울·억압 (肝鬱氣滯, 實證)의 침구 취혈은?",a:"<mark><span class=\"ans-s\">膻中(임맥), 乳根(족양명위경), 少澤(수태양소장경), 內關(수궐음심포경), 太衝(족궐음간경)</span></mark>",note:"수족궐음경 위주로 취혈"},
+ {k:"w13zt",wk:13,qa:1,cc:"결유",tag:"침구 · 시험에 낼 것",q:"결유 (肝鬱氣滯) + 胸脇이 그득하고 답답할 때 배합하는 혈은?",a:"<mark>期門(족궐음간경)</mark>"},
+ {k:"w13zu",wk:13,qa:1,cc:"결유",tag:"침구 · 시험에 낼 것",q:"결유 (肝鬱氣滯) + 胃脘脹滿일 때 배합하는 혈은?",a:"<mark>中脘(임맥), 足三里(족양명위경)</mark>"},
+ {k:"w13zv",wk:13,qa:1,cc:"유즙자출",tag:"개념",q:"産後乳汁自出의 정의와, 해당하지 않는 생리적 경우 3가지는?",a:"<span class=\"ans-s\">산후·수유기 중 영아가 빨지 않아도 유즙이 저절로 유출 (= 乳汁自通, 乳汁自溢, 漏乳)<br>해당 X: ① 기혈이 충족해 유방이 가득 차서 유출 ② 아직 수유를 안 했는데 外溢 ③ 수유를 중단할 때인데 계속 유출</span>"},
+ {k:"w13zw",wk:13,qa:1,cc:"유즙자출",tag:"병인병기",q:"유즙자출의 병인 2가지와 《景岳全書》의 3분류는?",a:"<span class=\"ans-s\">氣血虛弱(氣虛로 固攝 못 함), 肝經鬱熱(肝火가 熾盛해 유방 핍박)<br>景岳全書: 陽明胃氣不固, 陽明血熱, 肝經怒火上衝 – 有火·無火 구별 강조</span>"},
+ {k:"w13zx",wk:13,cc:"유즙자출",han:"産後乳汁自出",type:"氣血虛弱型 (기혈허약형)",
+  sx:"산후에 묽은 유즙이 조금씩 저절로 나오는데 유방은 부드럽고 팽창된 느낌이 없다. 피곤하고 숨이 가쁘며 얼굴에 화색이 적은 증상이 동반된다.",
+  tg:"",rx:[["八珍湯 去 川芎 加 黃芪 五味子 芡實","팔진탕 거 천궁 가 황기 오미자 검인"],["人蔘養營湯 加 芡實","인삼양영탕 가 검인"],["補中益氣湯 加 五味子 芡實","보중익기탕 가 오미자 검인"]],tx:"補氣養血, 固攝斂乳",note:""},
+ {k:"w13zy",wk:13,cc:"유즙자출",han:"産後乳汁自出",type:"肝經鬱熱型 (간경울열형)",
+  sx:"산후에 소량의 진한 유즙이 저절로 나오고 유방이 팽팽하게 붓고 아프다. 정서가 우울하거나 억압되어 있고 속이 갑갑하고 열감이 느껴지며 화를 잘 내기도 한다. 변비가 있고 소변이 황색이다.",
+  tg:"",rx:[["丹梔逍遙散 去 生薑 薄荷 加 生地黃 夏枯草 牡蠣","단치소요산 거 생강 박하 가 생지황 하고초 모려"]],tx:"疏肝解鬱, 淸熱斂乳",note:"치료 못 하면 陰虛陽亢, 乳癰으로 진행 가능"},
+ {k:"w13zz",wk:13,qa:1,cc:"유즙자출",tag:"침구 · 외워주세요",q:"유즙자출 – 묽은 유즙이 조금씩 저절로 나오고 유방이 부드러우며 피곤하고 숨이 가쁨 (氣血虛弱)의 침구 主穴과 침법은?",a:"<mark><span class=\"ans-s\">脾兪(족태양방광경), 胃兪(족태양방광경), 膻中(임맥), 三陰交(족태음비경), 足三里(족양명위경)<br>補法 + 灸法 병용</span></mark>",note:"족양명경과 배수혈 위주로 취혈"},
+ {k:"w13zza",wk:13,qa:1,cc:"유즙자출",tag:"침구 · 외워주세요",q:"유즙자출 (氣血虛弱) + 食少便溏일 때 배합하는 혈은?",a:"<mark>中脘(임맥), 天樞(족양명위경)</mark>"},
+ {k:"w13zzb",wk:13,qa:1,cc:"유즙자출",tag:"침구 · 외워주세요",q:"유즙자출 (氣血虛弱) + 神疲氣短일 때 뜸을 뜨는 혈은?",a:"<mark>氣海(임맥), 關元(임맥) – 灸</mark>"},
+ {k:"w13zzc",wk:13,qa:1,cc:"유즙자출",tag:"침구 · 외워주세요",q:"유즙자출 – 진한 유즙이 조금씩 나오고 유방이 팽팽하게 붓고 아프며 우울·열감·화를 잘 냄 (肝經鬱熱)의 침구 主穴과 침법은?",a:"<mark><span class=\"ans-s\">肩井(족소양담경), 光明(족소양담경), 足臨泣(족소양담경), 太衝(족궐음간경), 內關(수궐음심포경)<br>瀉法</span></mark>",note:"수족궐음경, 족소양경 위주로 취혈"},
+ {k:"w13zzd",wk:13,qa:1,cc:"유즙자출",tag:"회유",q:"수유를 중단시키는 回乳의 약물·외부법·침구는?",a:"<span class=\"ans-s\">약물: 麥芽煎(炒麥芽), 免懷湯(紅花 赤芍藥 當歸尾 川牛膝) + 炒麥芽<br>외부법: 朴硝 120g을 거즈에 싸서 양측 유방에 外敷<br>침구: 光明(족소양담경), 足臨泣(족소양담경) – 매일 1회</span>"},
+ {k:"w13zze",wk:13,qa:1,cc:"유옹",tag:"개념",q:"乳癰의 주요 원인과 유즙 축적의 원인은?",a:"<span class=\"ans-s\">주요 원인: 유즙의 축적<br>유즙 축적 원인: 肝鬱, 胃熱, 感染邪毒, 젖 말리는 과정의 이상</span>",note:"의과의 유선염 · 화농성 유선염 주 원인균은 포도상구균(유아의 코·상기도 → 유두 열구)"},
+ {k:"w13zzf",wk:13,qa:1,cc:"유옹",tag:"중요",q:"화농성 유선염이 잘 나타나지 않는 시기는?",a:"분만 1주 이전에는 드물고, 3~4주까지는 잘 나타나지 않음",note:"울체성 유선염(젖몸살)은 수유 시작 후 6주 이내 흔함, 수유 중지 불필요 · 유선염의 10%는 화농성·유방농양으로 진행"},
+ {k:"w13zzg",wk:13,qa:1,cc:"유옹",tag:"형광펜 · 표 외우기 (시험)",q:"外吹乳癰과 內吹乳癰은 각각 언제, 누구에게 생기나?",a:"<mark><span class=\"ans-s\">外吹乳癰: 산후 1개월이 지나지 않은 초산부 (수유기 유즙 축적, 가장 흔함)<br>內吹乳癰: 임신 말기의 임신부 (胎氣旺盛 上衝)</span></mark>",note:"비교표 탭의 표 전체를 외우기 · 비수유기 乳癰: 남녀노소, 肝氣鬱滯 + 陰陽의 熱"},
+ {k:"w13zzh",wk:13,qa:1,cc:"유옹",tag:"형광펜 · 표 외우기 (시험)",q:"外吹乳癰과 內吹乳癰의 진행 속도와 치료 경과는?",a:"<mark><span class=\"ans-s\">外吹: 진행 빠름 → 배농 후 대부분 점차 치유<br>內吹: 진행 느림 → 瘡口가 아무는 것이 어려움</span></mark>"},
+ {k:"w13zzi",wk:13,cc:"유옹",han:"乳癰",type:"肝鬱胃熱型 (간울위열형)",
+  sx:"산후에 수유부가 젖을 잘 짜내지 못했거나, 유두의 상처로 수유하기 어렵거나, 유아가 젖을 다 빨지 않은 상태에서 갑자기 중단하여 유즙이 축적되어 유방이 붓고 단단해지면서 아파서 손을 대지 못하게 한다. 피부색은 변하지 않거나 약간 붉고 조금 뜨거울 수도 있다. 오한과 발열이 있고 갈증이 나며 속에서 열감이 있어 갑갑하고 소변이 노랗고 변비가 생긴다.",
+  tg:"",rx:[["瓜蔞牛蒡子湯 加 蒲公英 當歸 漏蘆 赤芍藥","과루우방자탕 가 포공영 당귀 누로 적작약"],["加味芷貝散","가미지패산"]],tx:"疏肝淸胃, 通乳散結",note:"肝鬱胃熱의 實證이 많음 → 淸肝鬱 위주인지 淸胃熱 위주인지 구분"},
+ {k:"w13zzj",wk:13,cc:"유옹",han:"乳癰",type:"熱毒內盛型 (열독내성형)",
+  sx:"유방의 울체가 풀리지 않고 유방의 종괴가 점차 증대되어 경결이 뚜렷해지며 이어서 피부가 번들거리면서 붉어진다. 고열과 동통이 10여일 지속되고 경감되지 않으며 지속적인 박동성 동통이 있으면 화농으로 진행되는 것이다. 경결된 부위의 중앙이 물러지고 눌렀을 때 파동감이 있으면 이미 농이 형성된 것이다.",
+  tg:"",rx:[["托裏消毒散","탁리소독산"],["仙方活命飮","선방활명음"]],tx:"托裏透膿",note:"內吹乳癰(임신 6~9개월): 疏肝淸胃 + 安胎 → 逍遙散 加 蘇梗 蒲公英 全瓜蔞"}
+
+];
+const RD={"氣虛不運型": "기허불운형", "心神": "심신", "産後三急": "산후삼급", "淸營湯": "청영탕", "麻子仁丸": "마자인환", "黃燥": "황조", "痙": "경", "大抵衝心者": "대저충심자", "冲服": "충복", "滑數": "활삭", "三七根": "삼칠근", "腹滿脹痛者": "복만창통자", "活血祛瘀": "활혈거어", "行與不行有無及乎": "행여불행유무급호", "崔生如意散": "최생여의산", "肉桂": "육계", "苦寒通下": "고한통하", "産後大便難": "산후대변난", "解毒活血湯": "해독활혈탕", "數": "삭", "苔": "태", "筋病": "근병", "淸熱利濕": "청열리습", "乳汁": "유즙", "故": "고", "舌質": "설질", "緩弱": "완약", "五死五生": "오사오생", "産後腹痛": "산후복통", "荊防四物湯": "형방사물탕", "化痰淸熱": "화담청열", "銀花解毒湯": "은화해독탕", "玉燭散": "옥촉산", "加蔘生化湯": "가삼생화탕", "滋腸五仁丸": "자장오인환", "淡": "담", "禁下": "금하", "上衝": "상충", "火麻仁": "화마인", "手足麻木不仁": "수족마목불인", "氣滯": "기체", "齒痕": "치흔", "滋陰安神": "자음안신", "舌苔": "설태", "瘀血乘心形": "어혈승심형", "黑大豆": "흑대두", "烏賊骨": "오적골", "新産血虛": "신산혈허", "二至丸": "이지환", "山腔野調": "산강야조", "亡血復汗": "망혈부한", "血虛型": "혈허형", "活血化瘀": "활혈화어", "當歸": "당귀", "之充餒": "지충뇌", "實熱瘀血": "실열어혈", "香桂散": "향계산", "肝鬱形": "간울형", "血虛發熱": "혈허발열", "血熱型": "혈열형", "産後三衝": "산후삼충", "三病": "삼병", "舌尖": "설첨", "山査肉": "산사육", "行滯崔生": "행체최생", "二者病": "이자병", "瘀點": "어점", "大補元氣": "대보원기", "一者病": "일자병", "婦人規": "부인규", "痰濁": "담탁", "大便": "대변", "十全大補湯": "십전대보탕", "弦澁": "현삽", "虛緩": "허완", "心氣虛弱形": "심기허약형", "保産無憂散": "보산무우산", "黃柏": "황백", "痰熱形": "담열형", "黃芪桂枝五物湯": "황기계지오물탕", "産後子癎": "산후자간", "乳癰發熱": "유옹발열", "惡露": "오로", "潤燥湯": "윤조탕", "多少": "다소", "亡血傷津": "망혈상진", "衝心": "충심", "吳茱萸": "오수유", "蔘苓白朮散": "삼령백출산", "止血": "지혈", "加": "가", "白滑": "백활", "血瘀發熱": "혈어발열", "惟": "유", "敗血壅滯型": "패혈옹체형", "産後傷食腹痛": "산후상식복통", "地骨皮飮": "지골피음", "外臺秘要": "외대비요", "産後三病": "산후삼병", "枸杞子": "구기자", "澁腸止瀉": "삽장지사", "産後痙症": "산후경증", "之盛衰": "지성쇠", "飮食": "음식", "裏急後重": "이급후중", "細軟無力": "세연무력", "頭暈心悖": "두훈심패", "暗": "암", "外感發熱型": "외감발열형", "衝胃": "충위", "液病": "액병", "黃芪": "황기", "舒氣散": "서기산", "撮風散": "촬풍산", "惡露不止": "오로부지", "郁李仁": "욱리인", "胃氣": "위기", "滯産": "체산", "生化湯": "생화탕", "陽氣": "양기", "心竅": "심규", "甘草": "감초", "養血祛風解表": "양혈거풍해표", "紫黯": "자암", "藿香正氣散": "곽향정기산", "蒸乳發熱": "증유발열", "溫膽湯": "온담탕", "為急": "위급", "小滿月": "소만월", "三審": "삼심", "活絡效靈丹": "활락효령단", "産後淋證發熱": "산후임증발열", "葛根芩連湯": "갈근금련탕", "津液": "진액", "補氣": "보기", "香艾芎歸飮": "향애궁귀음", "淡不華": "담부화", "肉荳蔲": "육두구", "淸熱": "청열", "氣滯型": "기체형", "氣虛失運型": "기허실운형", "衝胃者": "충위자", "禁汗": "금한", "瘀斑": "어반", "心陰不足": "심음부족", "通與不通": "통여불통", "枳殼": "지각", "瘀血": "어혈", "補中益氣": "보중익기", "鹿角膠": "녹각교", "沈遲": "침지", "安神生化湯": "안신생화탕", "桃紅消瘀湯": "도홍소어탕", "芒硝": "망초", "保陰煎": "보음전", "亡津液胃燥": "망진액위조", "陰血": "음혈", "三甲復脈湯": "삼갑복맥탕", "弦滑數": "현활삭", "産後高熱推搖": "산후고열추축", "補中益氣湯": "보중익기탕", "加減": "가감", "佛手散": "불수산", "調理脾胃": "조리비위", "養血補氣": "양혈보기", "三禁": "삼금", "産後癲癎發作": "산후전간발작", "加減一陰煎": "가감일음전", "滋榮益氣茯神湯": "자영익기복신탕", "兩地湯": "양지탕", "逍遙散": "소요산", "養正通幽湯": "양정통유탕", "芍藥": "작약", "産後失眠": "산후실면", "大黃": "대황", "黃厚膩": "황후니", "惡露不盡": "오로부진", "辛凉解表": "신량해표", "保和丸": "보화환", "盜汗": "도한", "消食導滯": "소식도체", "産後中風": "산후중풍", "浮濡緩": "부유완", "淡胖": "담반", "行瘀下胞": "행어하포", "口咬拳打": "구교권타", "柏子仁": "백자인", "蔡松汀難産方": "채송정난산방", "黃芩": "황금", "虛證": "허증", "內結": "내결", "弦": "현", "多汗出喜中風": "다한출희중풍", "難産": "난산", "黃膩": "황니", "産後痢疾腹痛": "산후이질복통", "曰": "왈", "黯滯": "암체", "神病": "신병", "暑邪": "서사", "與不痛": "여불통", "十難救一": "십난구일", "烏藥": "오약", "三急": "삼급", "二陰煎": "이음전", "先審": "선심", "弦數有力": "현삭유력", "心腎不交": "심신불교", "五味子": "오미자", "艾葉": "애엽", "四物湯": "사물탕", "陽明腑實型": "양명부실형", "淸熱解毒": "청열해독", "浮": "부", "血瘀型": "혈어형", "鎭心安神": "진심안신", "崔生飮": "최생음", "大滿月": "대만월", "化瘀止血": "화어지혈", "舌": "설", "黯": "암", "四診八綱": "사진팔강", "産褥感染腹痛": "산욕감염복통", "五味消毒飮": "오미소독음", "理氣解鬱": "이기해울", "以徵": "이징", "多瘀": "다어", "次審": "차심", "若飽悶嘔惡": "약포민구오", "舌邊": "설변", "奪命散": "탈명산", "痰火上擾形": "담화상요형", "胃燥": "위조", "心陰虧損形": "심음휴손형", "血虛": "혈허", "乾薑": "건강", "旱蓮草": "한련초", "暴傷": "폭상", "各": "각", "垢膩": "구니", "産後三審": "산후삼심", "蒸乳": "증유", "散結定疼湯": "산결정동탕", "衝肺": "충폐", "弦數": "현삭", "當歸建中湯": "당귀건중탕", "獨蔘湯": "독삼탕", "理氣活血": "이기활혈", "去": "거", "張氏醫通": "장씨의통", "血瘀": "혈어", "疏風淸熱": "소풍청열", "汗多": "한다", "血熱": "혈열", "佐以活血": "좌이활혈", "脾胃虛弱型": "비위허약형", "陽明": "양명", "補氣攝血": "보기섭혈", "行氣活血": "행기활혈", "補骨脂": "보골지", "黑芥穗": "흑개수", "産後癱瘓": "산후탄탄", "滌痰瀉火": "척담사화", "養心安神": "양심안신", "黑神散": "흑신산", "尖邊": "첨변", "桃仁": "도인", "蒲黃": "포황", "鬱冒": "울모", "四神丸": "사신환", "散寒燥濕": "산한조습", "新産後": "신산후", "産後痢疾發熱": "산후이질발열", "病痙": "병경", "再審": "재심", "産褥期": "산욕기", "桃紅四物湯": "도홍사물탕", "寒凝血滯型": "한응혈체형", "産後中暑發熱": "산후중서발열", "三衝": "삼충", "三者": "삼자", "産後泄瀉": "산후설사", "澁": "삽", "花蕊石": "화예석", "之有無": "지유무", "故令": "고령", "玉眞散": "옥진산", "通腑瀉熱": "통부사열", "瘀斑瘀點": "어반어점", "擧元煎": "거원전", "敗血": "패혈", "生何首烏": "생하수오", "崔生順氣飮": "최생순기음", "溫經散寒": "온경산한", "脾虛濕盛": "비허습성", "紅": "홍", "薄白": "박백", "産後瘧疾發熱": "산후학질발열", "當歸生薑羊肉湯": "당귀생강양육탕", "活血行瘀": "활혈행어", "産後發熱": "산후발열", "角弓反張": "각궁반장", "養心湯": "양심탕", "生鐵落飮": "생철락음", "黃連阿膠湯": "황련아교탕", "佐以安神": "좌이안신", "寒濕內盛型": "한습내성형", "少腹痛": "소복통", "胞衣不下": "포의불하", "腸寧湯": "장녕탕", "佐以淸熱解毒": "좌이청열해독", "外感風寒型": "외감풍한형", "或怒驚坐臥": "혹노경좌와", "天王補心丹": "천왕보심단", "乾燥": "건조", "産後三禁": "산후삼금", "瘀點瘀斑": "어점어반", "地骨皮": "지골피", "浮數": "부삭", "寧心安神": "영심안신", "三者并見必危": "삼자병견필위", "養陰": "양음", "阿膠": "아교", "薄": "박", "濕熱下注型": "습열하주형", "益氣補血": "익기보혈", "或歌舞談笑": "혹가무담소", "外感風熱型": "외감풍열형", "桂枝湯": "계지탕", "泄瀉": "설사", "金匱要略": "금궤요략", "衝肺者": "충폐자", "血虛津虧": "혈허진휴", "感染邪毒型": "감염사독형", "敗醬草": "패장초", "失養": "실양", "傷脾": "상비", "紫暗": "자암", "失笑散": "실소산", "惡露不絶": "오로부절", "號佛名神": "호불명신", "細數": "세삭", "産後腸癰發熱": "산후장옹발열", "新産後有三病": "신산후유삼병", "禁利小便": "금리소변", "益氣潤腸": "익기윤장", "産後諸病": "산후제병", "舒肝解鬱": "서간해울", "固攝衝任": "고섭충임", "沈弦": "침현", "百日爲度": "백일위도", "川芎": "천궁", "白芍藥": "백작약", "大便難": "대변난", "肉蓗蓉": "육종용", "血虛發熱型": "혈허발열형", "溫腎暖土": "온신난토", "若面赤嘔逆欲死": "약면적구역욕사", "氣虛": "기허", "熟地黃": "숙지황", "白膩": "백니", "微數": "미삭", "大黃牧丹皮湯": "대황목단피탕", "血虛形": "혈허형", "虛軟無力": "허연무력", "全瓜蔞": "전과루", "炒": "초", "細緩無力": "세완무력", "血虛津虧型": "혈허진휴형", "補氣養血": "보기양혈", "杏仁": "행인", "薄黃": "박황", "細數無力": "세삭무력", "食傷胃腸型": "식상위장형", "佐以通絡": "좌이통락", "脈": "맥", "兒枕痛": "아침통", "此敗血": "차패혈", "銀翹散": "은교산", "生地黃": "생지황", "腎虛火衰型": "신허화쇠형", "聖愈湯": "성유탕", "十全一二": "십전일이", "少苔": "소태", "黃芪湯": "황기탕", "拘擎": "구경", "兼以養血": "겸이양혈", "牧丹皮": "목단피", "嘔吐": "구토", "少陽半表半裏證": "소양반표반리증", "凉血化瘀": "양혈화어", "合": "합", "甚者踰墻上房": "심자유장상방", "養血潤燥": "양혈윤조", "惡露不下": "오로불하", "補血益氣": "보혈익기", "凡診新産婦": "범진신산부", "太陽表證": "태양표증", "細弱": "세약", "小柴胡湯": "소시호탕", "景岳全書": "경악전서", "白": "백", "乳香": "유향", "血瘀發熱型": "혈어발열형", "祛除濕邪": "거제습사", "養血益氣": "양혈익기", "建脾滲濕": "건비삼습", "朱砂": "주사", "亡津液": "망진액", "黃": "황", "多虛": "다허", "淡紅": "담홍", "細": "세", "益母草": "익모초", "鿿豈": "鿿豈", "弦緊": "현긴", "炭": "탄", "艾葉炭": "애엽탄", "虛脫": "허탈", "虛細": "허세", "氣虛型": "기허형", "虛": "허", "陰血虧虛型": "음혈휴허형", "産後發狂": "산후발광", "瘀血乘心": "어혈승심", "肘後備急方": "주후비급방", "愼起居": "신기거", "充餒": "충뇌", "合谷": "합곡", "三陰交": "삼음교", "適寒溫": "적한온", "調情志": "조정지", "征": "정", "息胞": "식포", "獨陰": "독음", "灸法": "구법", "胎衣不下": "태의불하", "徵": "징", "餧": "위", "節飮食": "절음식", "發熱": "발열", "禁房事": "금방사", "心肝": "심간", "濕熱": "습열", "腸燥": "장조", "氣虛失運": "기허실운", "心氣虛弱": "심기허약", "邪毒": "사독", "營血": "영혈", "腸管": "장관", "食傷": "식상", "筋脈": "근맥", "陽明腑實": "양명부실", "脾虛": "비허", "痰熱": "담열", "寒濕": "한습", "痰火上擾": "담화상요", "正氣": "정기", "肝鬱": "간울", "淸濁": "청탁", "心陰虧損": "심음휴손", "亡血汗出": "망혈한출", "滋潤": "자윤", "本虛表實": "본허표실", "腎虛": "신허", "産後不寐": "산후불매", "手足癱瘓": "수족탄탄", "失血傷津": "실혈상진", "産後痙證": "산후경증", "赤白": "적백", "頭暈心悸": "두훈심계", "産後痢疾": "산후이질", "實閉": "실폐", "五靈脂": "오령지", "小便不通": "소변불통", "澤瀉": "택사", "肝經鬱熱": "간경울열", "血瘀證": "혈어증", "牡蠣": "모려", "四君子湯": "사군자탕", "沒藥": "몰약", "淋瀝澁痛": "임력삽통", "白朮": "백출", "健脾利水": "건비이수", "關元": "관원", "薄荷": "박하", "流泣": "유읍", "瓜蔞牛蒡子湯": "과루우방자탕", "補氣益血固脬": "보기익혈고포", "痿證": "위증", "紅花": "홍화", "浮緊": "부긴", "膿": "농", "汗出": "한출", "滋腎養陰通淋": "자신양음통림", "痰氣壅滯": "담기옹체", "丹梔逍遙散": "단치소요산", "漏乳": "누유", "猪蹄": "저제", "加味芷貝散": "가미지패산", "溫補腎陽": "온보신양", "通肝生乳湯": "통간생유탕", "疏肝理氣": "소간이기", "養氣血": "양기혈", "厥陰肝經": "궐음간경", "小調中湯": "소조중탕", "養血祛風": "양혈거풍", "肝腎虛損": "간신허손", "風寒侵襲": "풍한침습", "歸脾湯": "귀비탕", "車前子": "차전자", "中脘": "중완", "肝鬱型": "간울형", "滋腎柔肝": "자신유간", "升麻": "승마", "石葦": "석위", "固攝斂乳": "고섭염유", "沈遲弱": "침지약", "利水益氣湯": "이수익기탕", "主穴": "주혈", "補血養肝": "보혈양간", "通絡止痛": "통락지통", "淸熱瀉火": "청열사화", "補法": "보법", "溫煦": "온후", "血虛氣滯型": "혈허기체형", "失禁": "실금", "由腎虛而膀胱熱故也": "유신허이방광열고야", "牛膝": "우슬", "補益": "보익", "加味逍遙散": "가미소요산", "溫經散寒通絡": "온경산한통락", "肝氣鬱結": "간기울결", "通乳散結": "통유산결", "肝經鬱熱型": "간경울열형", "瀉法": "사법", "産後血暈": "산후혈훈", "熾盛": "치성", "脾胃": "비위", "失血過多": "실혈과다", "細澁": "세삽", "和營止汗": "화영지한", "滋補肝腎": "자보간신", "陽虛型": "양허형", "六君子湯": "육군자탕", "固澁": "고삽", "桃仁湯": "도인탕", "尿血": "요혈", "通草": "통초", "救脫開閉": "구탈개폐", "醫宗金鑒": "의종금감", "化生": "화생", "麻黃": "마황", "尿貯留": "요저류", "肝鬱氣滯": "간울기체", "兼證": "겸증", "淋瀝": "임력", "熱瘀": "열어", "肝腎陰虛": "간신음허", "實": "실", "通乳丹": "통유단", "傷血": "상혈", "半夏": "반하", "淸熱利濕通淋": "청열이습통림", "養血活血": "양혈활혈", "松節": "송절", "浮大虛": "부대허", "産後盜汗": "산후도한", "諸淋者": "제림자", "陰液": "음액", "獨活寄生湯": "독활기생탕", "滋陰降火湯": "자음강화탕", "氣血虛弱": "기혈허약", "氣血": "기혈", "溫經通絡": "온경통락", "肝鬱氣滯型": "간울기체형", "益氣養陰": "익기양음", "附子": "부자", "陰陽": "음양", "風寒侵襲型": "풍한침습형", "補虛斂汗": "보허염한", "少澤": "소택", "補肝湯": "보간탕", "健脾補肺益氣": "건비보폐익기", "虛弱": "허약", "暗紅": "암홍", "有火": "유화", "小調經散": "소조경산", "草烏": "초오", "山茱萸": "산수유", "膻中": "전중", "增液通絡": "증액통락", "胃兪": "위유", "神疲氣短": "신피기단", "外感": "외감", "發散": "발산", "細緩": "세완", "木通散": "목통산", "內吹乳癰": "내취유옹", "綠豆": "녹두", "足臨泣": "족림읍", "産後多瘀": "산후다어", "利水行水": "이수행수", "化瘀通絡": "화어통락", "血虛氣滯": "혈허기체", "玄胡索": "현호색", "猪蹄湯": "저제탕", "加味五淋散": "가미오림산", "外吹乳癰": "외취유옹", "血虛氣脫型": "혈허기탈형", "瞿麥": "구맥", "補腎溫陽": "보신온양", "敗血流注型": "패혈유주형", "淸胃熱": "청위열", "托裏消毒散": "탁리소독산", "胸脇脹": "흉협창", "培補元氣": "배보원기", "熱毒內盛型": "열독내성형", "補脾胃": "보비위", "痙病": "경병", "瘡口": "창구", "補肝腎": "보간신", "微欲絶": "미욕절", "補氣升淸": "보기승청", "亡陽": "망양", "衛陽": "위양", "防風": "방풍", "麻黃根湯": "마황근탕", "益氣": "익기", "疏肝解鬱通淋": "소간해울통림", "生薑": "생강", "期門": "기문", "肝氣鬱滯": "간기울체", "中焦": "중초", "化氣行水": "화기행수", "朴硝": "박초", "炒麥芽": "초맥아", "漏蘆": "누로", "陰虧陽盛": "음휴양성", "少": "소", "薑黃": "강황", "八正散": "팔정산", "益智仁": "익지인", "婦科心法要訣": "부과심법요결", "斂汗": "염한", "鞏提丸": "공제환", "沈細": "침세", "淡黯": "담암", "沈香": "침향", "多虛多瘀": "다허다어", "痺症": "비증", "諸病源候論": "제병원후론", "腎陰虧虛": "신음휴허", "尿頻": "요빈", "養榮壯腎湯": "양영장신탕", "風寒": "풍한", "阻滯": "조체", "胃脘脹滿": "위완창만", "産後虛勞": "산후허로", "陽明胃經": "양명위경", "炮": "포", "産後自汗": "산후자한", "豬苓": "저령", "心肝氣鬱": "심간기울", "尿急": "요급", "蒲公英": "포공영", "桑螵蛸散": "상표초산", "腎陰虧虛型": "신음휴허형", "標": "표", "濕熱蘊結型": "습열온결형", "血塊": "혈괴", "補氣固表": "보기고표", "通絡下乳": "통락하유", "沈細無力": "침세무력", "氣海": "기해", "産後淋": "산후림", "尿濁": "요탁", "熱瘀型": "열어형", "調治": "조치", "左歸丸": "좌귀환", "肺脾氣虛": "폐비기허", "産後腰痛": "산후요통", "乳汁自通": "유즙자통", "肝經怒火上衝": "간경노화상충", "澤蘭": "택란", "補中利水湯": "보중이수탕", "失血": "실혈", "龜板": "귀판", "化陰煎": "화음전", "益氣升提": "익기승제", "陽明血熱": "양명혈열", "加味": "가미", "食少便溏": "식소변당", "化源": "화원", "免懷湯": "면회탕", "腰": "요", "內關": "내관", "夏枯草": "하고초", "固澁藥": "고삽약", "黃芪當歸散": "황기당귀산", "八珍湯": "팔진탕", "血滯經絡型": "혈체경락형", "腎氣丸": "신기환", "頭痛": "두통", "太衝": "태충", "鷄血藤": "계혈등", "産後浮腫": "산후부종", "淸熱除濕": "청열제습", "赤芍藥": "적작약", "産後小便淋痛": "산후소변임통", "木通": "목통", "陰虛型": "음허형", "脾虛型": "비허형", "産後身痛": "산후신통", "乳積": "유적", "淸離滋坎湯": "청리자감탕", "淸熱斂乳": "청열염유", "淸肝鬱": "청간울", "散寒除濕": "산한제습", "産後小便頻數": "산후소변빈삭", "外吹": "외취", "生脈散": "생맥산", "氣血虛弱型": "기혈허약형", "蒼朮": "창출", "無火": "무화", "消散": "소산", "滋補": "자보", "標本": "표본", "五淋散": "오림산", "活血通絡": "활혈통락", "浮小麥": "부소맥", "産傷型": "산상형", "補腎固澁": "보신고삽", "乳癰": "유옹", "秦艽": "진교", "表虛": "표허", "化瘀利水": "화어이수", "暴亡": "폭망", "烏梅": "오매", "補肺湯": "보폐탕", "羌活": "강활", "耳鳴": "이명", "産前當": "산전당", "足跟痛": "족근통", "知母": "지모", "白芨": "백급", "內吹": "내취", "川烏": "천오", "次髎": "차료", "龍膽草": "용담초", "行滯利水": "행체이수", "黯紅": "암홍", "疏肝解鬱": "소간해울", "五心煩熱": "오심번열", "擧陷固澁": "거함고삽", "感染邪毒": "감염사독", "腎陽": "신양", "金櫻子": "금앵자", "人蔘": "인삼", "麻黃根": "마황근", "面色淡黃": "면색담황", "安胎": "안태", "溫補脾腎": "온보비신", "脾胃虛": "비위허", "壯筋骨": "장근골", "芡實": "검실", "强腰": "강요", "天樞": "천추", "陰虛陽亢": "음허양항", "胸脇": "흉협", "産後小便不通": "산후소변불통", "溢乳": "일유", "去血": "거혈", "缺乳": "결유", "乳汁自溢": "유즙자일", "固攝": "고섭", "陰虛內熱": "음허내열", "滋陰降火": "자음강화", "惡風": "악풍", "益血理氣": "익혈이기", "百合固金湯": "백합고금탕", "肺腎陰虛": "폐신음허", "大補氣血": "대보기혈", "拯陽理勞湯": "증양이로탕", "補氣解暈湯": "보기해훈탕", "熱": "열", "陽明胃氣不固": "양명위기불고", "淡潤": "담윤", "澁痛": "삽통", "外感型": "외감형", "獨活": "독활", "主": "주", "外敷": "외부", "龍骨": "용골", "乳根": "유근", "胎氣旺盛": "태기왕성", "緩滑": "완활", "濕熱蘊結": "습열온결", "身痛": "신통", "無苔": "무태", "脣舌": "순설", "通利小便": "통리소변", "疏風": "소풍", "海風藤": "해풍등", "三因極一病方論": "삼인극일병방론", "畏寒": "외한", "伸筋草": "신근초", "肝俞": "간유", "趁痛散": "진통산", "百會": "백회", "實證": "실증", "舌體": "설체", "肝火": "간화", "本": "본", "下乳通泉散": "하유통천산", "身痛逐瘀湯": "신통축어탕", "外溢": "외일", "膈俞": "격유", "當歸尾": "당귀미", "補益肺腎": "보익폐신", "配穴": "배혈", "光明": "광명", "利尿行滯": "이뇨행체", "回乳": "회유", "足三里": "족삼리", "滑石": "활석", "麥芽煎": "맥아전", "血滯經絡": "혈체경락", "胸脘脹滿": "흉완창만", "淡白": "담백", "玉屛風散": "옥병풍산", "仙方活命飮": "선방활명음", "生津斂汗": "생진염한", "眩暈": "현훈", "虛實": "허실", "補血": "보혈", "養血": "양혈", "拒按": "거안", "芎歸調血飮": "궁귀조혈음", "脾兪": "비유", "加味生化湯": "가미생화탕", "本虛標實": "본허표실", "灸": "구", "産後當": "산후당", "淡白胖嫩": "담백반눈", "肝鬱胃熱型": "간울위열형", "人蔘養營湯": "인삼양영탕", "沈緊": "침긴", "五積散": "오적산", "沈香散": "침향산", "天南星": "천남성", "川牛膝": "천우슬", "桑枝": "상지", "六味地黃湯": "육미지황탕", "養肝腎": "양간신", "佐以養血": "좌이양혈", "蘇梗": "소경", "肝鬱胃熱": "간울위열", "淸利": "청리", "胃熱": "위열", "補腎": "보신", "氣血兩虛型": "기혈양허형", "敗血流注": "패혈유주", "濟生腎氣丸": "제생신기환", "肝腎虛損型": "간신허손형", "疏肝淸胃": "소간청위", "細弦": "세현", "風濕": "풍습", "産傷": "산상", "托裏透膿": "탁리투농", "肩井": "견정", "糯稻根": "나도근", "大造丸": "대조환", "和血化瘀": "화혈화어", "瘀阻氣閉型": "어조기폐형", "腎虛型": "신허형", "血性": "혈성", "益氣固脫": "익기고탈", "産後乳汁自出": "산후유즙자출", "腰膝痛": "요슬통", "痰": "담", "兼": "겸", "新血": "신혈", "脈澁": "맥삽", "痰濕": "담습", "食積": "식적", "邪氣": "사기", "陽虛": "양허", "深刺": "심자", "自汗": "자한", "苔薄": "태박", "舌暗": "설암", "脈浮": "맥부", "舌淡": "설담", "拘攣": "구련", "熱毒": "열독", "痰火": "담화", "陳皮": "진피", "禁補": "금보", "白蜜": "백밀", "枳實": "지실", "脈弦": "맥현", "舌紅": "설홍", "舌脈": "설맥", "胞宮": "포궁", "血脹": "혈창", "寒凝": "한응", "傷正": "상정", "健脾": "건비", "滯邪": "체사", "舊血": "구혈", "大補": "대보", "厚朴": "후박", "活血": "활혈", "潮熱": "조열", "濡養": "유양", "衝任": "충임", "疏肝": "소간", "攻邪": "공사", "斜刺": "사자", "苔白": "태백", "便秘": "변비", "直刺": "직자", "溫性": "온성", "利水": "이수", "胎漏": "태루", "溫燥": "온조", "寒邪": "한사", "補虛": "보허", "損傷": "손상", "褥風": "욕풍", "寒涼": "한량", "歸經": "귀경", "消導": "소도", "舌黯": "설암", "滋陰": "자음", "淺刺": "천자", "滋塡": "자전", "瘀證": "어증", "胞脈": "포맥", "陰虛": "음허", "中氣": "중기", "破攻": "파공", "顴紅": "관홍", "扶脾": "부비", "淸熱藥": "청열약", "多汗出": "다한출", "舌紫暗": "설자암", "理中湯": "이중탕", "鷄子黃": "계자황", "苔薄黃": "태박황", "舌薄白": "설박백", "心陰虛": "심음허", "苔白滑": "태백활", "脈浮緊": "맥부긴", "舌尖邊": "설첨변", "麻子仁": "마자인", "脈虛弱": "맥허약", "脈弦澁": "맥현삽", "脈沈遲": "맥침지", "補血藥": "보혈약", "苔黃膩": "태황니", "珍珠母": "진주모", "苔黃燥": "태황조", "脈沈弦": "맥침현", "脈細弱": "맥세약", "脈弦數": "맥현삭", "脈虛緩": "맥허완", "腎陰虛": "신음허", "肉蓯蓉": "육종용", "脈弦緊": "맥현긴", "脈虛細": "맥허세", "舌淡胖": "설담반", "理氣藥": "이기약", "小便難": "소변난", "苔薄白": "태박백", "脈浮數": "맥부삭", "活血藥": "활혈약", "舌苔薄": "설태박", "脈滑數": "맥활삭", "舌淡紅": "설담홍", "陰血虛": "음혈허", "脈緩弱": "맥완약", "夜交藤": "야교등", "心氣虛": "심기허", "脈細數": "맥세삭", "舌苔薄白": "설태박백", "大承氣湯": "대승기탕", "外感風寒": "외감풍한", "脈細無力": "맥세무력", "浮大而虛": "부대이허", "産後驚風": "산후경풍", "舌淡不華": "설담부화", "次審大便": "차심대변", "舌邊瘀點": "설변어점", "痢疾腹痛": "이질복통", "兒枕腹痛": "아침복통", "歌舞談笑": "가무담소", "不榮則痛": "불영즉통", "營衛自和": "영위자화", "乳汁自出": "유즙자출", "補腎强腰": "보신강요", "風邪乘之": "풍사승지", "脈虛微數": "맥허미삭", "傷食腹痛": "상식복통", "不通則痛": "불통즉통", "舌苔薄黃": "설태박황", "脈弦滑數": "맥현활삭", "寒熱自止": "한열자지", "再審乳汁": "재심유즙", "補氣固脬": "보기고포", "脈浮濡緩": "맥부유완", "踰墻上房": "유장상방", "脈微欲絶": "맥미욕절", "舌質淡紅": "설질담홍", "面色晦暗": "면색회암", "經效産寶": "경효산보", "脈弦數有力": "맥현삭유력", "脈細數無力": "맥세삭무력", "當歸六黃湯": "당귀육황탕", "則營衛自和": "즉영위자화", "脈細緩無力": "맥세완무력", "脈虛軟無力": "맥허연무력", "陰血虧虛證": "음혈휴허증", "脈細軟無力": "맥세연무력", "勿拘于産後": "물구우산후", "産傷動血氣": "산상동혈기", "脈沈細無力": "맥침세무력", "感染邪毒證": "감염사독증", "液脫暈厥證": "액탈훈궐증", "婦人大全良方": "부인대전양방", "面赤嘔逆欲死": "면적구역욕사", "但使不犯三禁": "단사불범삼금", "亦勿忘于産後": "역물망우산후", "養陰淸熱止血": "양음청열지혈", "而寒熱自止矣": "이한열자지의", "扶正祛邪化瘀法": "부정거사화어법", "子冒": "자모", "房勞": "방로", "易熱": "이열", "子癎": "자간", "耗散": "모산", "六淫": "육음", "子腫": "자종", "易寒": "이한", "不利": "불리", "妄行": "망행", "茯苓": "복령", "不節": "부절", "開鬱": "개울", "散寒": "산한", "水道": "수도", "化膿": "화농", "曰衝肺": "왈충폐", "不歸經": "불귀경", "曰衝胃": "왈충위", "正氣虛": "정기허", "營衛不調": "영위불조", "堅硬疼痛": "견경동통", "百脈空虛": "백맥공허", "氣血不和": "기혈불화", "小便不利": "소변불리", "産後當去血": "산후당거혈", "産前當安胎": "산전당안태", "此敗血衝心": "차패혈충심"};
+{let n=0;CARDS.forEach(c=>{if(!c.k)c.k="c"+(n++)})}
+const HZ=/[㐀-鿿豈-﫿]+/g;
+function rubyRun(r){const k=RD[r];
+  if(k&&[...k].length===[...r].length){const a=[...r],b=[...k];return a.map((ch,i)=>`<ruby>${ch}<rt>${b[i]}</rt></ruby>`).join("")}
+  if(k)return `<ruby>${r}<rt>${k}</rt></ruby>`;
+  return [...r].map(ch=>RD[ch]?`<ruby>${ch}<rt>${RD[ch]}</rt></ruby>`:ch).join("")}
+function rb(html){return String(html).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(HZ,r=>`<span class="rw">${rubyRun(r)}</span>`)).join("")}
+
+let filter="9", order=CARDS.map((_,i)=>i), pos=0, mode="card";
+const $=id=>document.getElementById(id);
+const card=$("card");
+let stars=new Set(), starOnly=false;
+try{stars=new Set(JSON.parse(localStorage.getItem("sangwa-stars")||"[]"))}catch(e){}
+function list(){return order.filter(i=>String(CARDS[i].wk||9)===filter&&(!starOnly||stars.has(CARDS[i].k)))}
+function toggleStar(k){stars.has(k)?stars.delete(k):stars.add(k);
+  try{localStorage.setItem("sangwa-stars",JSON.stringify([...stars]))}catch(e){}
+  if(memoCol){memoCol.doc("_stars").set({ids:[...stars]}).catch(()=>{})}}
+
+/* ---- 메모 저장: 계정 저장소(db, 본인만 보기) → 안 되면 이 기기 브라우저 ---- */
+let memos={}, memoCol=null, curKey=null; const timers={};
+try{memos=JSON.parse(localStorage.getItem("sangwa-memos")||"{}")}catch(e){}
+const SEED={"c1":"최생여의산","c32":"기허는 보중익기랑 양고기 거위","c33":"열혈 보음전 양이지","c34":"혈괴물 생화 불수능","c35":"정신적 억울하면 에궁..","c36":"덩어리 생화","c37":"헐허써유","c38":"혈허써유 창녕 십보 당기기","c39":"혈어는 생화 산결정 향계실소","c44":"독한거 오미소독 청렴 해화역 은화해독","c45":"어혈 도홍소어 생화 활짝","c46":"외감풍한 형사님","c47":"기침도 하고 외감풍열 따듯한 은교","c48":"혈허발열 가감잃음 지디피 성유"};
+for(const k in SEED){ if(!(k in memos)) memos[k]=SEED[k] }
+function saveLocal(){try{localStorage.setItem("sangwa-memos",JSON.stringify(memos))}catch(e){}}
+const QUIZ={"9": [{"id": "q9-1", "s": "골반협착", "p": 1, "q": "질식분만 가능성이 높은 골반형으로만 짝지어진 것은?", "o": ["여성형, 편평형", "여성형(gynecoid), 유인원형(anthropoid)", "유인원형, 남성형", "남성형, 여성형", "남성형(android), 편평형(platypelloid)"], "a": [1], "e": ["X|편평형은 나쁜 예후", "O|여성형·유인원형은 질식분만 가능성이 높다", "X|남성형은 나쁜 예후", "X|남성형은 나쁜 예후", "X|남성형·편평형은 질식분만에 나쁜 예후"]}, {"id": "q9-2", "s": "골반협착", "p": 2, "q": "골반입구협착에 대한 설명으로 옳지 않은 것은?", "o": ["조기 양막파수와 태아의 비정상 태위 가능성을 높인다", "빗앞뒤지름은 통상 전후경보다 1.5cm 짧다", "가장 긴 가로직경이 12cm 이하이면 협착으로 정의한다", "임상적으로는 빗앞뒤지름을 재며 11.5cm 이하일 때 진단한다", "가장 짧은 골반입구 전후경이 10cm 이하이면 협착으로 정의한다"], "a": [1], "e": ["O|선진부가 걸려 수축력이 태아막으로 향해 조기 파수", "X|빗앞뒤지름이 전후경보다 1.5cm 길다", "O|가로직경 12cm 이하", "O|빗앞뒤지름 11.5cm 이하", "O|전후경 10cm 이하"], "g": 1, "rel": ["골반 협착 3부위|골반 입구"]}, {"id": "q9-3", "s": "골반협착", "p": 3, "q": "중간골반협착의 진단 기준으로 옳은 것은?", "o": ["가시사이거리 + 후방시상거리 < 13.5cm", "가시사이거리 + 후방시상거리 < 15.5cm", "궁둥뼈결절사이거리 ≤ 8cm", "빗앞뒤지름 ≤ 11.5cm", "가장 긴 가로직경 ≤ 12cm"], "a": [0], "e": ["O|빨간 글씨 – 13.5cm 미만 (정상 10.5+5=15.5cm)", "X|15.5cm는 정상치", "X|바깥골반협착 기준", "X|골반입구협착의 임상 기준", "X|골반입구협착 기준"], "g": 1, "r": 1, "rel": ["골반 협착 3부위|중간 골반"]}, {"id": "q9-4", "s": "골반협착", "p": 3, "q": "중간골반협착에 대한 설명으로 옳은 것은?", "o": ["골반입구협착보다 드물게 발생한다", "정상 가시사이거리는 8cm이다", "수기로 정확히 측정할 수 있다", "단독으로 심한 난산을 일으키는 경우는 거의 없다", "태아하강 정지가 일어나 중위겸자분만을 어렵게 한다"], "a": [4], "e": ["X|입구협착보다 더 많이 발생", "X|가시사이거리 10.5cm", "X|수기로는 측정 불가능", "X|바깥골반협착에 대한 설명", "O|하강 정지 → 중위겸자분만 어려움, 제왕절개 증가"], "rel": ["골반 협착 3부위|중간 골반"]}, {"id": "q9-5", "s": "골반협착", "p": 4, "q": "바깥골반협착에 대한 설명으로 옳지 않은 것은?", "o": ["궁둥뼈결절사이거리가 8cm 이하일 때로 정의한다", "중간골반협착 없이 단독으로 흔히 발생한다", "회음부 열상 등의 손상을 일으킬 수 있다", "단독으로는 심한 난산을 일으키기 어렵다", "대부분 중간골반협착과 동반된다"], "a": [1], "e": ["O|8cm 이하", "X|단독 바깥골반협착은 드물다", "O|회음부 열상", "O|심한 난산은 어렵다", "O|대부분 동반"], "rel": ["골반 협착 3부위|바깥 골반"]}, {"id": "q9-6", "s": "생식기 연조직 이상", "p": 5, "q": "임신과 자궁근종에 대한 설명으로 옳지 않은 것은?", "o": ["태반이 근종 위에 부착되면 태반조기박리·유산·조기진통이 증가한다", "분만 후에는 혈액 운행이 급감해 변성이 쉽게 나타난다", "임신 후에는 근종의 크기가 빠르게 증가한다", "자궁 수축력 미약으로 산후출혈이 발생할 수 있다", "임신기 근종의 성장은 정확히 예측할 수 있다"], "a": [4], "e": ["O|착상 부위가 근종과 인접하면", "O|형광펜", "O|형광펜", "O|수축력 미약 → 산후출혈", "X|임신기 성장은 예측할 수 없다(절대적 예측 어려움)"], "g": 1}, {"id": "q9-7", "s": "생식기 연조직 이상", "p": 6, "q": "임신 중 난소종양에 대한 설명으로 옳은 것은?", "o": ["직경 5~10cm 낭종은 중격·결절이 있어도 관찰만 한다", "악성이 의심되어도 태아생존력이 생길 때까지 수술을 미룬다", "난소낭종의 가장 빈번하고 중증인 임신 중 합병증은 염전이다", "양성 난소종양은 대부분 임신에 심각한 영향을 준다", "염전은 임신 마지막 3개월에 가장 많다"], "a": [2], "e": ["X|중격·결절이 있으면 제거", "X|악성 의심이면 수술을 미루면 안 된다", "O|가장 빈번·중증 합병증은 염전", "X|양성은 일반적으로 영향 없음", "X|임신 첫 3개월에 가장 많다"]}, {"id": "q9-8", "s": "난산", "p": 7, "q": "분만 시 태아가 오랫동안 만출되지 않고 허리와 배가 아프며 아랫배가 무겁고 빠지는 감이 있으며 양수와 피가 함께 흐르는 경우를 무엇이라 하나?", "o": ["胞衣不下", "難産", "胎漏", "滯産", "産後血暈"], "a": [1], "e": ["X|태아 만출 후 30분 지나도 태반 미배출", "O|작년 강조 – 난산의 정의", "X|임신 중 하혈", "X|분만 과정 24시간 초과", "X|분만 직후 갑자기 어지럽고 의식 소실"], "g": 1}, {"id": "q9-9", "s": "난산 변증", "p": 8, "q": "가장 적절한 처방은?", "o": ["黑神散 合 桃紅四物湯", "奪命散 合 生化湯", "蔡松汀難産方", "舒氣散 合 崔生飮", "獨蔘湯"], "a": [4], "e": ["X|포의불하 한응혈체형", "X|포의불하 패혈옹체형", "X|혈허형 처방", "X|기체형 처방", "O|기허형 – 大補元氣: 獨蔘湯, 崔生如意散"], "c": "분만 시 자궁의 수축이 규칙적이나 연약하고 무력하며 수축시간이 짧고 간헐시간이 길어 분만이 지나치게 지연된다. 舌淡胖 苔薄 脈虛軟無力.", "g": 1, "rel": ["난산 3형|氣虛型"]}, {"id": "q9-10", "s": "난산 변증", "p": 8, "q": "치법과 처방이 옳게 짝지어진 것은?", "o": ["補中益氣 – 加蔘生化湯", "養血補氣 – 保産無憂散", "溫經散寒 – 黑神散", "理氣活血 – 崔生順氣飮", "大補元氣 – 崔生如意散"], "a": [1], "e": ["X|포의불하 기허불운형", "O|혈허형 – 養血補氣: 蔡松汀難産方, 保産無憂散", "X|포의불하 한응혈체형", "X|기체형", "X|기허형"], "c": "임신부가 분만과정에 이르기 전 태막이 먼저 파열되고 분만 전 출혈이 있으며 자궁수축력이 미약하다. 어지럽고 눈앞이 아찔하며 심장 박동이 급하고 나른하다. 舌淡 苔薄 脈細數無力.", "g": 1, "rel": ["난산 3형|血虛型"]}, {"id": "q9-11", "s": "난산 변증", "p": 8, "q": "난산의 氣虛型과 血虛型에 대한 설명으로 옳은 것은?", "o": ["기허형에만 자궁수축력 미약이 있다", "혈허형은 (산후)출혈의 상황이 함께 동반된다고 본다", "두 형은 舌脈으로 쉽게 구분된다", "두 형은 같은 처방을 쓴다", "혈허형은 자궁수축이 강하지만 극성이 결여된다"], "a": [1], "e": ["X|혈허형도 수축력 미약", "O|빨간 글씨 – 혈허형은 출혈 상황 동반", "X|증상이 비슷해 임상적으로 구분이 어렵다", "X|처방이 다르다", "X|기체형의 특징"], "r": 1, "rel": ["난산 3형|血虛型"]}, {"id": "q9-12", "s": "난산 변증", "p": 9, "q": "난산 氣滯型에서 '자궁수축이 비록 강해도 극성, 대칭성 및 규칙성이 결여된' 자궁수축을 무엇이라 하나?", "o": ["강직성 자궁수축", "생리적 자궁수축", "부조화성 자궁수축", "저긴장성 자궁수축", "조화성 자궁수축"], "a": [2], "e": ["X|해당 없음", "X|해당 없음", "O|형광펜 – 부조화성 자궁수축", "X|기허형의 연약·무력한 수축에 가깝다", "X|반대 개념"], "g": 1, "rel": ["난산 3형|<mark>氣滯型</mark>"]}, {"id": "q9-13", "s": "난산 변증", "p": 9, "q": "이 환자에게 쓸 처방을 모두 고르시오.", "o": ["舒氣散 合 崔生飮", "崔生順氣飮", "補中益氣湯 合 生化湯", "蔡松汀難産方", "獨蔘湯"], "a": [0, 1], "e": ["O|기체형 – 理氣活血, 行滯崔生", "O|기체형", "X|포의불하 기허불운형", "X|혈허형", "X|기허형"], "c": "분만할 때 지나치게 긴장하여 정신적인 억울과 긴장이 있고 가슴이 답답하며 분만 시 허리가 아프고 복부 팽창이 심해 손을 대지 못하게 한다. 舌苔薄 脈弦.", "t": "m", "rel": ["난산 3형|<mark>氣滯型</mark>"]}, {"id": "q9-14", "s": "난산", "p": 9, "q": "분만 과정이 24시간을 초과하는 것을 일컫는 용어는?", "o": ["息胞", "胞衣不下", "産後血暈", "難産", "滯産"], "a": [4], "e": ["X|포의불하의 이명", "X|태반 미배출", "X|분만 직후 현훈", "X|난산 전반", "O|작년 강조 – 滯産"]}, {"id": "q9-15", "s": "포의불하", "p": 10, "q": "胞衣不下의 정의로 옳은 것은?", "o": ["태아 만출 후 10분이 지나도 태반이 배출되지 않는 것", "태아 만출 후 30분이 지나도 태반이 배출되지 않는 것", "태아 만출 후 1시간이 지나도 오로가 나오지 않는 것", "분만 과정이 24시간을 초과하는 것", "분만 후 3주가 지나도 오로가 멎지 않는 것"], "a": [1], "e": ["X|30분", "O|작년 강조 – 30분 (= 胎衣不下, 息胞)", "X|해당 없음", "X|滯産", "X|오로부절"], "g": 1}, {"id": "q9-16", "s": "포의불하 변증", "p": 10, "q": "가장 적절한 처방은?", "o": ["奪命散 合 生化湯", "黑神散 合 桃紅四物湯", "獨蔘湯", "加蔘生化湯", "舒氣散 合 崔生飮"], "a": [3], "e": ["X|패혈옹체형", "X|한응혈체형", "X|난산 기허형", "O|기허불운형 – 補中益氣, 行瘀下胞: 補中益氣湯 合 生化湯, 加蔘生化湯", "X|난산 기체형"], "c": "38세 다산부가 분만이 길어진 뒤 태아는 만출했으나 태반이 배출되지 않는다. 복부 팽창·통증은 없고 오로가 아주 많은데 묽고 색이 연하며, 어지럽고 피곤하며 얼굴에 화색이 없다. 舌淡不華 苔薄白 脈細軟無力.", "g": 1, "rel": ["포의불하 3형|<mark>氣虛不運型</mark>"]}, {"id": "q9-17", "s": "포의불하 변증", "p": 11, "q": "치법으로 옳은 것은?", "o": ["溫經散寒, 活血化瘀", "大補元氣", "活血祛瘀", "養血補氣", "補中益氣, 行瘀下胞"], "a": [0], "e": ["O|한응혈체형 – 黑神散 合 桃紅四物湯", "X|난산 기허형", "X|패혈옹체형", "X|난산 혈허형", "X|기허불운형"], "c": "태아 만출 후 胞宮이 열려 寒邪에 감촉된 뒤 태반이 배출되지 않고, 배가 아파 손을 대지 못하게 하며 오로는 아주 적거나 많고 덩어리가 있으며 암홍색이다. 舌黯 苔薄白 脈弦緊.", "g": 1, "rel": ["포의불하 3형|<mark>寒凝血滯型</mark>"]}, {"id": "q9-18", "s": "포의불하 변증", "p": 11, "q": "포의불하에 대한 설명으로 옳지 않은 것은?", "o": ["生化湯은 출산 2주 이내 어혈징후가 많은 산모에게 많이 쓴다", "패혈옹체형은 敗血이 태반에 유입되어 血脹한 것이다", "패혈옹체형에는 補中益氣湯 合 生化湯을 쓴다", "패혈옹체형은 얼굴색이 푸른 자색을 띨 수 있다", "黑神散에는 肉桂, 乾薑 등 溫性 약이 들어간다"], "a": [2], "e": ["O|기허불운형 설명", "O|감염과 연관", "X|패혈옹체형은 奪命散 (補中益氣湯 合 生化湯은 기허불운형)", "O|패혈옹체형 증상", "O|黑神散 = 黑大豆 熟地黃 當歸 肉桂 乾薑 甘草 芍藥 蒲黃"], "rel": ["포의불하 3형|<mark>敗血壅滯型</mark>"]}, {"id": "q9-19", "s": "산후병 개술", "p": 12, "q": "산후병 관련 용어에 대한 설명으로 옳은 것은?", "o": ["산욕기는 태아 만출 직전까지의 기간이다", "산후 1개월을 大滿月, 2개월을 小滿月이라 한다", "산후 100일 이내를 百日爲度라 한다", "新産後는 최근에는 분만 후 1개월 이내를 가리킨다", "産褥期는 대략 2~3주가 소요된다"], "a": [2], "e": ["X|태아·태반·부속물 만출 후 비임신 상태로 회복되는 기간", "X|1개월 小滿月, 2개월 大滿月", "O|빨간 글씨", "X|최근에는 분만 후 7일 이내 (고전: 1개월)", "X|대략 6~8주"], "g": 1, "r": 1, "rel": ["기간 · 시기 모음|<mark>百日爲度 / 小滿月 / 大滿月</mark>"]}, {"id": "q9-20", "s": "산후병 개술", "p": 12, "q": "역대 의가가 산후의 위중한 병증을 개괄한 것으로 옳은 것은? (기말고사 출제 예정)", "o": ["三衝, 三急, 三病", "三審, 三禁, 三病", "三病, 三禁, 三衝", "三急, 三審, 三禁", "三衝, 三禁, 三審"], "a": [0], "e": ["O|빨간 글씨 – 三衝, 三急, 三病", "X|三審은 진단, 三禁은 치료 금기", "X|해당 없음", "X|해당 없음", "X|해당 없음"], "g": 1, "r": 1, "rel": ["산후 三病·三衝·三急·三審·三禁|<mark>産後三病</mark>"]}, {"id": "q9-21", "s": "産後三病", "p": 12, "q": "《金匱要略》 “新産後有三病, 一者病( ㉠ ), 二者病( ㉡ ), 三者( ㉢ )”의 빈칸에 들어갈 말로 옳은 것은?", "o": ["㉠鬱冒 ㉡痙 ㉢盜汗", "㉠衝心 ㉡衝胃 ㉢衝肺", "㉠痙 ㉡鬱冒 ㉢小便難", "㉠痙 ㉡鬱冒 ㉢大便難", "㉠痙 ㉡嘔吐 ㉢泄瀉"], "a": [3], "e": ["X|순서·盜汗 틀림", "X|三衝", "X|小便難 X → 大便難", "O|원문 빈칸 출제 가능 – 痙, 鬱冒, 大便難", "X|嘔吐·泄瀉는 三急"], "g": 1, "r": 1, "rel": ["산후 三病·三衝·三急·三審·三禁|<mark>産後三病</mark>"]}, {"id": "q9-22", "s": "産後三病", "p": 12, "q": "産後三病에 대한 설명으로 옳지 않은 것은?", "o": ["鬱冒는 神病이다", "痙은 筋病이다", "鬱冒는 敗血이 上衝하여 생기는 위급증이다", "大便難은 液病이다", "모두 亡血傷津의 상황에서 발생한다"], "a": [2], "e": ["O|神病", "O|筋病", "X|敗血 上衝은 三衝 · 鬱冒는 출혈 후 땀이 많아 생기는 현훈·의식소실", "O|液病", "O|빨간 글씨 – 亡血傷津"], "r": 1, "rel": ["산후 三病·三衝·三急·三審·三禁|<mark>産後三病</mark>"]}, {"id": "q9-23", "s": "産後三衝", "p": 13, "q": "産後三衝과 예후가 바르게 연결된 것은?", "o": ["衝肺 – 十全一二", "衝胃 – 十全一二", "衝心 – 五死五生", "衝胃 – 十難救一", "衝心 – 十全一二"], "a": [0], "e": ["O|衝肺 – 十全一二(10명 중 1~2명 산다)", "X|衝胃는 五死五生", "X|衝心은 十難救一", "X|衝胃는 五死五生", "X|衝心은 十難救一"], "g": 1, "r": 1, "rel": ["산후 三病·三衝·三急·三審·三禁|<mark>産後三衝</mark>"]}, {"id": "q9-24", "s": "産後三衝", "p": 13, "q": "빈칸에 들어갈 말은?", "o": ["衝胃", "衝肺", "鬱冒", "衝心", "大便難"], "a": [0], "e": ["O|더부룩·구역·배가 그득하고 아픔 → 衝胃", "X|面赤嘔逆欲死", "X|三病", "X|歌舞談笑, 踰墻上房 등 정신 착란", "X|三病"], "c": "《張氏醫通》 “若飽悶嘔惡, 腹滿脹痛者, 曰( )”", "rel": ["산후 三病·三衝·三急·三審·三禁|<mark>産後三衝</mark>"]}, {"id": "q9-25", "s": "産後三急", "p": 13, "q": "産後三急에 해당하는 것으로만 짝지어진 것은?", "o": ["嘔吐, 自汗, 便秘", "衝心, 衝肺, 衝胃", "痙, 鬱冒, 大便難", "盜汗, 痙, 泄瀉", "嘔吐, 盜汗, 泄瀉"], "a": [4], "e": ["X|自汗·便秘 X", "X|三衝", "X|三病", "X|痙은 三病", "O|빨간 글씨 – 三者并見必危"], "g": 1, "r": 1, "rel": ["산후 三病·三衝·三急·三審·三禁|<mark>産後三急</mark>"]}, {"id": "q9-26", "s": "산후병 특징", "p": 14, "q": "산후병의 특징과 발병기전에 대한 설명으로 옳지 않은 것은?", "o": ["正氣가 虛해 邪氣가 쉽게 침범한다", "분만 시 衝任·胞脈이 손상되고 출혈이 과다하여 亡血傷津에 이른다", "산후병의 특징은 多虛, 多瘀이다", "胞宮 회복 과정에서는 瘀血이 생기지 않아 實證은 드물다", "瘀血이 막혀 舊血이 胞宮을 阻滯하면 新血이 歸經하지 못한다"], "a": [3], "e": ["O|발병기전 ③", "O|발병기전 ①", "O|형광펜 – 多虛, 多瘀", "X|胞宮 회복 중 瘀血이 쉽게 정체 → 瘀證이 많다", "O|발병기전 ②"], "g": 1}, {"id": "q9-27", "s": "산후병 진단", "p": 15, "q": "産後三審(《張氏醫通》)에서 각 문진으로 판단하는 것이 바르게 짝지어진 것은?", "o": ["소복통 여부 – 진액의 성쇠", "소복통 여부 – 위기의 허실", "유즙분비·음식섭취량 – 위기의 허실", "대변 소통 여부 – 오로의 유무", "대변 소통 여부 – 위기의 허실"], "a": [2], "e": ["X|소복통 → 오로 배출 상태", "X|소복통 → 오로", "O|빨간 글씨 – 유즙·음식 → 위기의 充餒(허실)", "X|대변 → 진액 성쇠", "X|대변 → 진액"], "g": 1, "r": 1, "rel": ["산후 三病·三衝·三急·三審·三禁|<mark>産後三審</mark>"]}, {"id": "q9-28", "s": "산후병 진단", "p": 15, "q": "빈칸에 알맞은 것은?", "o": ["㉠乳汁 ㉡胃氣", "㉠頭痛 ㉡惡露", "㉠少腹痛 ㉡津液", "㉠少腹痛 ㉡惡露", "㉠大便 ㉡津液"], "a": [3], "e": ["X|再審乳汁…胃氣", "X|頭痛 X", "X|津液은 대변으로 판단", "O|소복통 → 오로 배출 확인 (徵: PPT는 征)", "X|次審大便…津液"], "c": "“凡診新産婦, 先審( ㉠ )與不痛, 以徵( ㉡ )之有無”", "rel": ["산후 三病·三衝·三急·三審·三禁|<mark>産後三審</mark>"]}, {"id": "q9-29", "s": "산후병 치료", "p": 15, "q": "산후병의 치료에 대한 설명으로 옳지 않은 것은?", "o": ["消導할 때는 扶脾를 겸하지 않는다", "원칙은 勿拘于産後, 亦勿忘于産後이다", "일반적으로 扶正祛邪化瘀法을 위주로 한다", "補虛하되 滯邪하지 않게, 攻邪하되 傷正하지 않게 한다", "淸熱할 때는 寒涼이 과하지 않게 한다"], "a": [0], "e": ["X|消導할 때는 반드시 扶脾를 겸한다", "O|치료 원칙", "O|扶正祛邪化瘀法", "O|치료 원칙", "O|淸熱 시 주의"], "g": 1}, {"id": "q9-30", "s": "産後三禁", "p": 16, "q": "《景岳全書·婦人規》의 産後三禁에 해당하지 않는 것은?", "o": ["禁補", "禁利小便", "禁汗", "세 가지를 범하지 않으면 營衛自和하고 寒熱自止한다", "禁下"], "a": [0], "e": ["X|禁補는 三禁이 아님", "O|작년 강조 – 禁汗, 禁下, 禁利小便", "O|三禁", "O|“但使不犯三禁, 則營衛自和, 而寒熱自止矣”", "O|三禁"], "g": 1, "rel": ["산후 三病·三衝·三急·三審·三禁|産後三禁"]}, {"id": "q9-31", "s": "産後三禁", "p": 16, "q": "산후 섭생 원칙에 해당하지 않는 것은?", "o": ["愼起居", "調情志", "適寒溫", "多汗出", "節飮食"], "a": [3], "e": ["O|섭생 원칙", "O|섭생 원칙", "O|섭생 원칙", "X|多汗出은 痙의 원인 (三病 원문)", "O|섭생 원칙 (+禁房事)"], "rel": ["산후 三病·三衝·三急·三審·三禁|産後三禁"]}], "10": [{"id": "q10-1", "s": "오로", "p": 1, "q": "오로(lochia)에 대한 설명으로 옳지 않은 것은?", "o": ["태반과 융모막의 분리는 자궁내막의 스펀지층에서 이루어진다", "적혈구, 탈락막, 상피세포, 박테리아 등이 포함된다", "바닥쪽 탈락막은 분만 2~3일에 2개의 층으로 나뉜다", "탈락막의 아래층은 오로로 배출되고 표층은 새 자궁내막을 만든다", "오로의 유무·성상·양은 산후 회복의 지표가 된다"], "a": [3], "e": ["O|스펀지층(상단부)에서 분리", "O|오로의 구성", "O|분만 2~3일", "X|표층이 오로로 배출, 자궁내막샘이 남은 아래층이 새 내막 생성", "O|진료 시 꼭 확인"], "g": 1}, {"id": "q10-2", "s": "오로", "p": 2, "q": "오로의 시기별 변화로 옳은 것은?", "o": ["오로는 평균 1주 정도 지속된다", "적색오로는 분만 후 3~4일 동안 분비된다", "장액성 오로는 냄새가 전혀 없다", "백색오로는 적색오로보다 먼저 나온다", "장액성 오로는 분만 후 3~4일 동안만 분비된다"], "a": [1], "e": ["X|평균 4주(27일) 정도", "O|적색오로(lochia rubra) 3~4일", "X|점액고름 양상의 냄새나는 장액성 오로(약간의 냄새)", "X|적색 → 장액성 → 백색", "X|장액성 오로는 22~27일"], "g": 1, "rel": ["기간 · 시기 모음|적색오로 / 장액성 오로"]}, {"id": "q10-3", "s": "오로부절", "p": 2, "q": "산후 오로부절에 대한 설명으로 옳은 것은?", "o": ["이명으로 惡露不下가 있다", "혈액이 섞인 오로가 3주일을 초과해도 조금씩 흐르면서 멎지 않는 것이다", "惡露不絶이라는 병명은 《金匱要略》에서 처음 제시되었다", "오로가 소량 나오면서 아랫배가 아픈 것이다", "산후 백색오로가 3주를 초과해도 멎지 않는 것이다"], "a": [1], "e": ["X|이명은 惡露不止, 惡露不盡", "O|정의", "X|惡露不絶은 《外臺秘要》, 惡露不盡이 《金匱要略》", "X|오로불하에 가까움", "X|‘혈액이 섞인’ 오로가 3주 초과"], "g": 1, "rel": ["오로부절 vs 오로불하|오로부절<br>惡露不絶"]}, {"id": "q10-4", "s": "오로부절", "p": 2, "q": "현대의학에서 산욕 만기 출혈·오로가 멎지 않는 이유가 아닌 것은?", "o": ["자궁경부무력증", "임신성 고혈압 및 팽창된 자궁", "태반이나 태반편의 잔류", "골반강 감염이나 자궁복구 불량", "회음 절개 부위의 혈종"], "a": [0], "e": ["X|해당 없음", "O|다태아·거대아·양수과다", "O|가장 많음(40%)", "O|원인", "O|원인"], "g": 1}, {"id": "q10-5", "s": "오로부절", "p": 4, "q": "오로가 계속 나오는 산모의 진단·치료에 대한 설명으로 옳은 것은?", "o": ["원인과 관계없이 자궁수축제만 쓴다", "모든 오로부절에 진단적 자궁내막소파술이 표준치료다", "정상 오로 기간은 2주까지만이다", "오로가 계속 나오면 초음파 검사가 우선이 될 수 있다", "만기자궁출혈은 항상 자궁절제술로 치료한다"], "a": [3], "e": ["X|원인에 따라 수축제·항생제·제거술·색전술", "X|소파술이 일차 진단·치료법이 아님", "X|한 달~6주까지 정상 범주", "O|초음파가 우선, 원인·중증도 파악이 중요", "X|소파술, 혈종제거, 수축제 투여 등"]}, {"id": "q10-6", "s": "오로부절 변증", "p": 5, "q": "이 환자에게 쓸 수 있는 처방이 아닌 것은?", "o": ["擧元煎", "兩地湯 合 二至丸", "補中益氣湯 加 鹿角膠 艾葉(炭)", "補中益氣湯", "當歸生薑羊肉湯"], "a": [1], "e": ["O|기허형 (인삼 황기 자감초 승마 백출)", "X|혈열형 처방", "O|기허형 – 補氣攝血, 固攝衝任", "O|기허형 기본 처방", "O|기허형 (양고기가 들어간 처방)"], "c": "평소 허약한 산모가 분만 후 오로가 오랫동안 멎지 않고 양이 많으며 색이 연하고 묽고 냄새가 많지 않다. 아랫배가 텅 비어 내려앉는 느낌이 들고 숨이 가쁘며 목소리에 힘이 없다. 舌淡胖 齒痕 苔白 脈緩弱.", "g": 1, "rel": ["오로부절 3형|氣虛型"]}, {"id": "q10-7", "s": "오로부절 변증", "p": 5, "q": "가장 적절한 처방은?", "o": ["香艾芎歸飮 加 烏藥 枳殼", "擧元煎", "聖愈湯", "保陰煎 去 黃芩 黃柏 加 阿膠 旱蓮草 烏賊骨", "生化湯 加 蒲黃 益母草"], "a": [3], "e": ["X|오로불하 기체형", "X|오로부절 기허형", "X|오로불하 혈허형", "O|혈열형 – 養陰, 淸熱, 止血 (또는 兩地湯 合 二至丸)", "X|오로불하 혈어형"], "c": "본래 陰虛한 체질인데 분만으로 失血傷津하여 산후 오로가 오래 멎지 않고 양이 비교적 많으며 자홍색이고 끈끈하며 간혹 냄새가 난다. 얼굴이 붉고 입이 건조해 찬물을 마시고 싶어 하며 밤에 도한이 난다. 舌紅 苔薄黃 脈細數.", "g": 1, "rel": ["오로부절 3형|血熱型"]}, {"id": "q10-8", "s": "오로부절 변증", "p": 6, "q": "치법과 처방으로 옳은 것은?", "o": ["活血行瘀 – 生化湯 加 蒲黃 益母草", "養陰淸熱止血 – 兩地湯 合 二至丸", "化瘀止血 – 佛手散 合 失笑散 加 益母草 三七根", "補氣攝血 – 擧元煎", "理氣解鬱 – 香艾芎歸飮"], "a": [2], "e": ["X|오로불하 혈어형의 치법·처방", "X|혈열형", "O|혈어형 – 化瘀止血 (生化湯 加도 가능)", "X|기허형", "X|오로불하 기체형"], "c": "산후에 오로가 일정 기간이 지나도 조금씩 흐르며 멎지 않고 양이 수시로 많거나 적어지며 자암색이고 혈괴가 있다. 아랫배가 아파 손을 대지 못하게 하며 혈괴가 빠지면 복통이 완화된다. 舌紫暗 舌邊瘀點 苔白 脈沈弦.", "g": 1, "rel": ["오로부절 3형|血瘀型"]}, {"id": "q10-9", "s": "오로부절 변증", "p": 6, "q": "오로부절 血瘀型에서 분만 직후 너무 일찍 복용하면 舊血이 제거되지 않고 新血이 생성되기 어렵게 되는 약은?", "o": ["補血藥", "活血藥", "理氣藥", "淸熱藥", "固澁藥"], "a": [4], "e": ["X|해당 없음", "X|해당 없음", "X|해당 없음", "X|해당 없음", "O|너무 일찍 固澁藥을 복용하면 舊血이 제거되지 않음"]}, {"id": "q10-10", "s": "오로불하", "p": 9, "q": "산후 오로불하에 대한 설명으로 옳지 않은 것은?", "o": ["오로가 소량 나오지만 소복동통 등 다른 증상이 없으면 오로불하로 진단하지 않는다", "溫燥·破攻·大補 약물을 적극적으로 쓴다", "병인병기는 기체, 혈어, 혈허이다", "자궁 내강 잔류 혈액은 일반적으로 2~3주 이내에 모두 배출된다", "자궁 내에 남은 혈이 정체해 전혀 안 나오거나 소량만 나오면서 아랫배가 아픈 것이다"], "a": [1], "e": ["O|감별진단", "X|溫燥, 破攻, 滋塡, 大補 약물은 신중히 · 성질이 화평한 약물 사용", "O|기체·혈어·혈허", "O|2~3주", "O|정의"], "rel": ["오로부절 vs 오로불하|오로불하<br>惡露不下"]}, {"id": "q10-11", "s": "오로불하 변증", "p": 10, "q": "가장 적절한 처방은?", "o": ["香艾芎歸飮 加 烏藥 枳殼", "腸寧湯", "聖愈湯", "生化湯 加 蒲黃 益母草", "佛手散 合 失笑散"], "a": [0], "e": ["O|기체형 – 理氣解鬱, 佐以活血", "X|산후복통 혈허형", "X|혈허형", "X|혈어형", "X|오로부절 혈어형"], "c": "평소 억울하고 산후에 감정 표현을 잘 하지 못하던 산모가 오로가 나오지 않거나 양이 적고, 아랫배가 그득한 느낌이 통증보다 심하며 가슴과 옆구리가 그득하다. 舌質 정상 苔薄白 脈弦.", "g": 1, "rel": ["오로불하 3형|氣滯型"]}, {"id": "q10-12", "s": "오로불하 변증", "p": 11, "q": "기본 처방은?", "o": ["擧元煎", "生化湯", "二陰煎", "聖愈湯", "香艾芎歸飮"], "a": [3], "e": ["X|오로부절 기허형", "X|혈어형", "X|산후 정신이상 처방", "O|혈허형 – 養血益氣, 聖愈湯 (생지황 숙지황 천궁 인삼 당귀신 황기)", "X|기체형"], "c": "산과력 2-0-1-2인 29세 산모가 분만 시 실혈이 많았다. 오로가 나오지 않거나 양이 적고 색이 연하며 아랫배가 은은하게 아프고, 얼굴이 창백하며 어지럽고 이명과 심계가 있다. 舌淡 苔薄白 脈虛細.", "g": 1, "rel": ["오로불하 3형|血虛型"]}, {"id": "q10-13", "s": "오로불하 변증", "p": 10, "q": "오로불하 血瘀型의 치법과 처방으로 옳은 것은?", "o": ["活血行瘀 – 生化湯 加 蒲黃 益母草", "活血祛瘀 – 奪命散", "理氣解鬱 – 香艾芎歸飮", "化瘀止血 – 佛手散 合 失笑散", "養血益氣 – 聖愈湯"], "a": [0], "e": ["O|혈어형 (오로 적고 어두운 자색, 덩어리 촉지)", "X|포의불하 패혈옹체형", "X|기체형", "X|오로부절 혈어형", "X|혈허형"], "rel": ["오로불하 3형|血瘀型"]}, {"id": "q10-14", "s": "산후복통", "p": 13, "q": "아침통(兒枕痛)·산후복통에 대한 설명으로 옳지 않은 것은?", "o": ["오한발열이 함께 나타나며 오로에는 이상이 없다", "분만 후 경미한 진통(afterpains)은 생리적 현상이다", "흔히 분만 후 3~4일 이내 발생한다", "산후복통 중 어혈로 생긴 것을 兒枕痛이라 한다", "《婦人大全良方》에 ‘兒枕腹痛’이라는 병명이 최초로 기재되었다"], "a": [0], "e": ["X|오한발열은 없고 오로의 양상과 배출에 이상이 있다", "O|점차 저절로 소실 → 보통 중재 불필요", "O|진단", "O|정의", "O|최초 기재"], "g": 1, "rel": ["산후복통 감별진단|산후통 (afterpains)"]}, {"id": "q10-15", "s": "산후복통", "p": 13, "q": "산후복통의 병인병기를 설명하는 말로 바르게 짝지어진 것은?", "o": ["寒凝 – 不榮則痛, 濕熱 – 不通則痛", "氣滯 – 不榮則痛, 血虛 – 不通則痛", "모두 不通則痛으로만 설명한다", "血虛 – 不通則痛, 瘀血 – 不榮則痛", "血虛 – 不榮則痛, 瘀血 – 不通則痛"], "a": [4], "e": ["X|해당 없음", "X|해당 없음", "X|血虛는 不榮則痛", "X|반대", "O|血虛로 濡養 못함 → 不榮則痛 / 瘀血 阻滯 → 不通則痛"]}, {"id": "q10-16", "s": "산후복통 변증", "p": 15, "q": "이 환자에게 쓸 처방이 아닌 것은?", "o": ["散結定疼湯", "腸寧湯", "當歸建中湯", "聖愈湯", "十全大補湯"], "a": [0], "e": ["X|혈어형 처방", "O|혈허형 – 補血益氣", "O|혈허형", "O|혈허형", "O|혈허형"], "c": "산후에 아랫배가 은은히 아프며 촉진할 때 배가 무르고 문지르면 편안해한다. 오로의 양이 적고 묽으며 두통, 심계, 변비가 있다. 舌淡紅 苔薄 脈細弱.", "g": 1, "rel": ["산후복통 2형|血虛型"]}, {"id": "q10-17", "s": "산후복통 변증", "p": 15, "q": "가장 적절한 처방은?", "o": ["聖愈湯", "擧元煎", "香桂散 合 失笑散", "當歸建中湯", "腸寧湯"], "a": [2], "e": ["X|혈허형", "X|오로부절 기허형", "O|혈어형 – 活血祛瘀: 生化湯 加 益母草, 散結定疼湯, 香桂散 合 失笑散", "X|혈허형", "X|혈허형"], "c": "5주 전 질식분만한 산모가 아랫배가 아프고 손대는 것을 싫어하는데 따뜻하게 해주면 동통이 약간 감소한다. 오로는 적고 거무스레하며 덩어리가 있고 사지가 차다. 舌黯 苔白滑 脈沈弦.", "g": 1, "rel": ["산후복통 2형|血瘀型"]}, {"id": "q10-18", "s": "산후복통 감별", "p": 14, "q": "산후복통의 감별진단에 대한 설명으로 옳지 않은 것은?", "o": ["산욕감염복통은 오한·발열이 있고 오로 냄새가 나쁘다", "산후 傷食腹痛은 대변 이상이 없고 오로가 변한다", "산후 傷食腹痛은 동통 부위가 완복부이며 오로 변화가 없다", "산욕감염복통은 실험실 검사에서 이상이 있다", "산후 痢疾腹痛은 裏急後重하며 적백색 농혈변이 있다"], "a": [1], "e": ["O|감염복통", "X|상식복통은 대변 이상 동반, 오로 변화 없음", "O|상식복통", "O|감염복통", "O|이질복통"], "rel": ["산후복통 감별진단|産後傷食腹痛"]}, {"id": "q10-19", "s": "산욕기 감염", "p": 18, "q": "산욕기 감염과 산욕열에 대한 설명으로 옳지 않은 것은?", "o": ["분만 후 여성 생식기의 세균감염을 의미한다", "자간전증, 산과적 출혈과 함께 모성 사망의 3대 원인 중 하나였다", "분만 후 지속적인 발열의 대부분 원인은 생식기 감염이다", "분만 후 첫 24시간 이내 39.0℃ 이상 고열은 A·B군 사슬알균 골반감염과 관련될 수 있다", "효과적인 항생제가 개발되었지만 감염으로 인한 모성 사망은 증가했다"], "a": [4], "e": ["O|정의", "O|형광펜", "O|생식기 감염", "O|형광펜", "X|항생제 개발로 모성 사망은 감소"], "g": 1, "rel": ["기간 · 시기 모음|39.0℃ 이상 고열", "산욕기 감염 (PPT)|정의"]}, {"id": "q10-20", "s": "산욕기 감염", "p": 18, "q": "분만 후 발열의 감염 외 요인에 대한 설명으로 옳은 것은?", "o": ["급성 신우신염은 늑골척추각 압통 없이 나타난다", "유방 울혈로 인한 체온상승은 흔히 39℃를 넘고 수일간 지속된다", "혈전성정맥염은 체온 상승의 원인이 되지 않는다", "호흡기 합병증에 의한 발열은 흔히 분만 후 24시간 내에 나타나며 대부분 제왕절개 후 발생한다", "세균성 유방염의 발열은 유방 울혈보다 먼저, 짧게 나타난다"], "a": [3], "e": ["X|늑골척추각 압통, 오심, 구토", "X|대개 39℃ 넘지 않고 24시간 이상 지속 드묾", "X|하지 혈전성정맥염도 약간의 체온상승 원인", "O|무기폐·흡인성폐렴·세균성폐렴", "X|유방염 발열은 그 이후, 더 오래 지속"], "g": 1}, {"id": "q10-21", "s": "산욕기 감염", "p": 20, "q": "산후 자궁감염에 대한 설명으로 옳은 것은?", "o": ["빈혈, 영양장애는 확실한 전구요인이다", "질식 분만 후 감염은 주로 태반 부착 부위와 탈락막, 인접 자궁근층에서 발생한다", "자궁강은 양막파수 전에도 항상 세균에 오염되어 있다", "질 분만이 제왕절개보다 자궁염 발생이 많다", "치료 전 생식기 세균 배양이 임상적으로 큰 도움이 된다"], "a": [1], "e": ["X|확실하지 않은 전구요인", "O|질식 분만 후 발병 기전 (제왕절개 후엔 감염된 수술 부위 – 빨간 글씨: 자궁경부·질 상재균이 양수 내 침입 → 손상된 자궁조직 침투)", "X|양막파수 전에는 보통 무균", "X|분만 방식이 가장 중요한 위험인자, 질 분만 후 자궁염이 상대적으로 적다", "X|배양은 임상적으로 도움이 되지 않음"], "r": 1, "rel": ["산욕기 감염 (PPT)|발병 부위"]}, {"id": "q10-22", "s": "산욕기 감염", "p": 21, "q": "산후 자궁감염의 진단에 있어 가장 중요한 요소는?", "o": ["발열", "오한", "백혈구 수", "오로의 악취", "혈액 배양"], "a": [0], "e": ["O|빨간 글씨 – 발열은 감염 정도에 비례, 가장 중요한 요소(38~39℃ 이상)", "X|패혈증 의심 소견(제왕절개 후 10~20%)", "X|초기 산욕기엔 정상적으로 증가 → 진단에 크게 도움 안 됨", "X|감염 없이도 악취 오로가 나올 수 있음", "X|도움 안 됨"], "g": 1, "r": 1, "rel": ["산욕기 감염 (PPT)|진단"]}, {"id": "q10-23", "s": "산욕기 감염", "p": 21, "q": "자궁염 치료에 대한 설명으로 옳지 않은 것은?", "o": ["최소 24시간 정상 체온이면 퇴원하며 추가 경구 항생제는 필요 없다", "치료에도 지속 발열이 있으면 치료되지 않은 골반감염 여부를 확인해야 한다", "제왕절개 후 감염에도 암피실린·겐타마이신만으로 혐기성균까지 충분하다", "항생제 투여 후 90%에서 48~72시간 이내 호전된다", "광범위 항생제를 써야 한다"], "a": [2], "e": ["O|퇴원 기준", "O|빨간 글씨", "X|제왕절개 후엔 혐기성균에 효과 있는 항생제를 포함하는 것이 중요", "O|48~72시간", "O|광범위 항생제"], "r": 1, "rel": ["산욕기 감염 (PPT)|치료"]}, {"id": "q10-24", "s": "산욕기 감염", "p": 22, "q": "골반 감염의 합병증에 대한 설명으로 옳은 것은?", "o": ["산욕기 난소농양은 보통 양측성이다", "광범위연조직염은 발열이 24시간 이상만 지속돼도 의심한다", "산욕기 복막염은 외과적 복막염보다 복부 경직이 더 뚜렷하다", "괴사근막염은 흔하고 경미한 합병증이다", "창상감염은 자궁감염 항생제 치료 실패의 가장 흔한 원인이다"], "a": [4], "e": ["X|보통 일측성, 분만 1~2주 이내", "X|72시간 이상 지속 시 의심", "X|복부 경직이 덜 뚜렷", "X|드물지만 치명적", "O|창상감염"], "rel": ["산욕기 감염 (PPT)|합병증"]}, {"id": "q10-25", "s": "산욕기 감염", "p": 25, "q": "독성 쇼크 증후군의 주된 원인균은?", "o": ["황색포도알균", "대장균", "임균", "클라미디아", "A군 사슬알균"], "a": [0], "e": ["O|독성쇼크증후군 독소-1 → 혈관내막 손상", "X|해당 없음", "X|해당 없음", "X|해당 없음", "X|해당 없음"], "rel": ["산욕기 감염 (PPT)|독성쇼크증후군"]}, {"id": "q10-26", "s": "산후발열", "p": 26, "q": "산후발열의 개술로 옳지 않은 것은?", "o": ["蒸乳는 산후 3~4일 유즙 분비기의 미열로 생리적인 열이다", "출산 후 체온 상승은 산욕기 감염의 중요한 지표다", "산후발열은 오로나 아랫배 통증과 관계없이 나타난다", "감염은 전자간증, 산과적 출혈과 함께 모성 사망 3대 요인이다", "산후 1~2일 내 경미한 발열이 다른 증상 없이 저절로 소실되면 생리적이다"], "a": [2], "e": ["O|형광펜 – 생리적인 열", "O|지표", "X|항상 오로 이상, 아랫배 통증 등을 수반", "O|3대 요인", "O|생리적 발열"], "g": 1, "r": 1, "rel": ["산후발열 감별진단|<mark>蒸乳</mark>發熱"]}, {"id": "q10-27", "s": "산후발열 감별", "p": 27, "q": "산후발열의 감별진단으로 옳지 않은 것은?", "o": ["乳癰發熱 – 유방이 붉게 붓고 열감·통증, 심하면 화농", "産後痢疾發熱 – 裏急後重, 농혈변, 항문작열감", "産後腸癰發熱 – MacBurney's point 압통·반발통", "産後中暑發熱 – 계절과 무관하게 겨울에 주로 발생", "産後淋證發熱 – 빈뇨·급박뇨, 요검사 백혈구·적혈구"], "a": [3], "e": ["O|급성 유선염", "O|습열 이질", "O|충수돌기염", "X|무더운 한여름에 주로 발생(계절성)", "O|비뇨기 감염"], "rel": ["산후발열 감별진단|産後中暑發熱"]}, {"id": "q10-28", "s": "산후발열 변증", "p": 29, "q": "치법으로 옳은 것은?", "o": ["活血祛瘀, 佐以淸熱解毒", "補血益氣", "淸熱解毒, 凉血化瘀", "養血祛風解表", "辛凉解表, 疏風淸熱"], "a": [2], "e": ["X|혈어발열형", "X|혈허발열형", "O|감염사독형 – 五味消毒飮 合 失笑散, 淸營湯, 解毒活血湯, 銀花解毒湯", "X|외감풍한형", "X|외감풍열형"], "c": "산후 3일째부터 고열과 함께 오한전율하며 체온이 38℃ 이상이다. 아랫배가 아파 손을 대지 못하게 하며 오로는 어두운 자색에 냄새가 나쁘고, 갈증이 나 찬물을 마시며 대변이 굳어 있다. 舌紅 苔黃膩 脈弦數有力.", "g": 1, "rel": ["산후발열 변증형|感染邪毒型"]}, {"id": "q10-29", "s": "산후발열 변증", "p": 29, "q": "가장 적절한 처방은?", "o": ["銀翹散", "地骨皮飮", "淸營湯", "荊防四物湯", "桃紅消瘀湯"], "a": [4], "e": ["X|외감풍열형", "X|혈허발열형", "X|감염사독형", "X|외감풍한형", "O|혈어발열형 – 桃紅消瘀湯, 生化湯, 活絡效靈丹"], "c": "산후 며칠 동안 잠깐씩 오한이 들었다가 열이 나며 오로가 간헐적으로 나오고 양이 적으며 혈괴가 있다. 아랫배가 아파 손을 못 대게 하고 혈괴 배출 후 통증이 감소한다. 입은 마르나 물은 마시고 싶지 않다. 舌尖邊 紫黯 脈弦澁.", "rel": ["산후발열 변증형|血瘀發熱型"]}, {"id": "q10-30", "s": "산후발열 변증", "p": 30, "q": "변증형과 처방으로 옳은 것은?", "o": ["血瘀發熱型 – 生化湯", "外感風熱型 – 銀翹散", "感染邪毒型 – 五味消毒飮", "血虛發熱型 – 加減一陰煎", "外感風寒型 – 荊防四物湯"], "a": [1], "e": ["X|오로 혈괴·복통", "O|외감풍열 – 辛凉解表, 疏風淸熱", "X|오로·하복통 이상 동반", "X|미열·오후 발열", "X|풍한은 오한·땀 없음, 舌薄白 脈浮"], "c": "37세 산모가 제왕절개 후 열이 나고 땀을 조금 흘리며 바람을 싫어한다. 기침과 누런 가래, 인후통과 갈증이 있으나 오로는 정상이고 하복통이 없다. 舌苔薄黃 脈浮數.", "g": 1, "rel": ["산후발열 변증형|外感風熱型"]}, {"id": "q10-31", "s": "산후발열 변증", "p": 30, "q": "가장 적절한 처방은?", "o": ["淸營湯", "荊防四物湯", "地骨皮飮", "銀翹散", "桃紅消瘀湯"], "a": [2], "e": ["X|감염사독형", "X|외감풍한형", "O|혈허발열형 – 補血益氣: 加減一陰煎 加, 地骨皮飮, 聖愈湯", "X|외감풍열형", "X|혈어발열형"], "c": "33세 산모가 출산 후 지속적으로 미열(고열 X)이 있고 오후에 현저하다. 땀은 나지만 오한은 없고 오로는 적고 연하며 묽고 아랫배가 가볍게 지속적으로 아프다. 얼굴이 창백하고 어지럽다. 舌淡紅 脈虛微數.", "g": 1, "rel": ["산후발열 변증형|血虛發熱型"]}, {"id": "q10-32", "s": "산후발열 변증", "p": 30, "q": "외감발열(풍한·풍열)을 다른 산후발열 변증형과 감별하는 포인트로 옳은 것은?", "o": ["오후에만 미열이 있다", "오로에 혈괴가 많다", "혈괴 배출 후 통증이 감소한다", "아랫배가 아파 손을 못 대게 한다", "오로가 정상이고 하복통이 없다"], "a": [4], "e": ["X|혈허발열", "X|혈어발열", "X|혈어발열", "X|감염사독·혈어발열", "O|외감발열형은 오로 정상, 하복통 없음"], "rel": ["산후발열 변증형|外感風寒型"]}], "11": [{"id": "q11-1", "s": "산후경증", "p": 1, "q": "産後痙症에 대한 설명으로 옳지 않은 것은?", "o": ["이명으로 褥風, 産後驚風 등이 있다", "산후 파상풍은 병원 분만의 보편화로 발병률이 크게 낮아졌다", "손발 경련, 뒷목·등의 강직, 입을 굳게 다물고 角弓反張이 나타난다", "産後三急 중의 하나이다", "陰血虛로 인한 경련발작은 산후강직증(tetany)과 유사하다"], "a": [3], "e": ["O|이명", "O|임상에서도 흔하지 않음", "O|정의", "X|형광펜 – 産後三病(痙·鬱冒·大便難) 중의 하나", "O|저칼슘혈증, 전해질 불균형 등"], "g": 1, "rel": ["산후경증 감별진단|産後痙症"]}, {"id": "q11-2", "s": "산후경증", "p": 2, "q": "산후경증의 감별진단 중 角弓反張이 나타나는 것은?", "o": ["산후중풍", "산후고열추축", "산후전간발작", "산후자간", "산후경증"], "a": [4], "e": ["X|의식소실·구안와사·반신불수, 角弓反張 X", "X|경련이 고열에 비례, 角弓反張 X", "X|전간 병력, 흰 거품, 깨어나면 정상, 角弓反張 X", "X|경련·의식혼미, 角弓反張 X, 고혈압·부종·단백뇨", "O|角弓反張은 산후경증만"], "g": 1, "rel": ["산후경증 감별진단|産後痙症"]}, {"id": "q11-3", "s": "산후경증", "p": 2, "q": "분만 후 24시간 전후에 다발하고, 산전 병력이 있으며 산후에 반복 발작하면 고혈압·부종·단백뇨가 나타나는 것은?", "o": ["산후자간", "산후중풍", "산후고열추축", "산후전간발작", "히스테리발작"], "a": [0], "e": ["O|産後子癎", "X|편측 구안와사, 언어장애", "X|38℃ 이상 고열", "X|전간 병력", "X|히스테리 병력, 전신 근육의 지속성 강직 없음"], "rel": ["산후경증 감별진단|産後子癎"]}, {"id": "q11-4", "s": "산후경증 변증", "p": 3, "q": "가장 적절한 처방은?", "o": ["黃芪桂枝五物湯", "玉眞散", "撮風散", "三甲復脈湯", "生鐵落飮"], "a": [3], "e": ["X|산후탄탄", "X|감염사독형", "X|감염사독형", "O|陰血虧虛型", "X|산후 정신이상 담화상요형"], "c": "분만 시 실혈이 과다했던 산모가 다시 대량의 발한 후 갑자기 경련이 일어나고 얼굴이 창백하다.", "rel": ["산후경증 2형|陰血虧虛型"]}, {"id": "q11-5", "s": "산후경증 변증", "p": 3, "q": "이 환자에게 쓸 수 있는 처방을 모두 고르시오.", "o": ["二陰煎", "撮風散", "獨蔘湯 (기력 탈진 시)", "玉眞散", "三甲復脈湯"], "a": [1, 2, 3], "e": ["X|정신이상 심음휴손형", "O|感染邪毒型", "O|질병 후기 탈진 시 補氣", "O|感染邪毒型", "X|陰血虧虛型"], "c": "분만 시 회음부 창상이 있던 산모가 경련 발작을 일으키며 얼굴 표정이 비웃는 듯하고 뒷목이 강직되며 입을 굳게 다물고 角弓反張한다. 오한과 발열이 있다.", "t": "m", "rel": ["산후경증 2형|感染邪毒型"]}, {"id": "q11-6", "s": "산후경증", "p": 4, "q": "산후경증의 예후와 조리로 옳지 않은 것은?", "o": ["파상풍 환자는 밝은 병실에서 자주 자극을 주어 의식을 확인한다", "일정 시간 체위를 바꿔 욕창을 방지한다", "陰血虧虛證은 비교적 가볍고 대부분 완치된다", "분만을 무균적으로 시행하고 파상풍 예방주사를 맞게 한다", "산후 파상풍은 사망률이 높고 예후가 불량하다"], "a": [0], "e": ["X|빛이 약한 병실에 격리, 소리·빛·바람·진동 자극을 피함", "O|조리", "O|예후", "O|감염 예방이 가장 중요", "O|感染邪毒證"]}, {"id": "q11-7", "s": "산후탄탄", "p": 5, "q": "병인과 처방으로 옳은 것은?", "o": ["肝鬱 – 逍遙散", "痰火 – 生鐵落飮", "血虛 – 黃芪桂枝五物湯", "腎虛 – 四神丸", "邪毒 – 玉眞散"], "a": [2], "e": ["X|산후실면", "X|산후 정신이상", "O|手足癱瘓은 血虛로 발생, 補氣養血 佐以通絡", "X|산후설사", "X|산후경증"], "c": "분만 시 실혈이 많았던 산모가 산후에 반신불수가 생기고 手足麻木不仁, 拘攣이 있으며 통증을 느끼지 못하고 어지럽고 가슴이 두근거린다. 舌質淡紅 少苔 脈細緩無力.", "rel": ["산후탄탄 감별진단|産後癱瘓"]}, {"id": "q11-8", "s": "산후탄탄", "p": 5, "q": "산후탄탄의 진단 시 반드시 감별해야 하는 것은?", "o": ["산후 소변불통", "산후우울증", "산후 파상풍", "중풍으로 인한 편마비", "산후자간"], "a": [3], "e": ["X|해당 없음", "X|해당 없음", "X|산후경증", "O|산후중풍 – 갑자기 의식 잃고 지남력 상실, 구안와사, 언어장애", "X|산후경증 감별"], "rel": ["산후탄탄 감별진단|産後中風"]}, {"id": "q11-9", "s": "산후 정신이상", "p": 6, "q": "임신 및 분만과 관련된 정신질환에 대한 설명으로 옳은 것은?", "o": ["분만 후 3개월 이내에 약 10%의 산모가 우울증을 앓는다", "산후 정신이상은 분만 후 4주 이후에 주로 발생한다", "산후 정신병은 서서히 발병하며 출산 후 6개월 이후에 많다", "산후 정신병은 다음 임신 시 재발하지 않는다", "postpartum blue가 가장 심한 상태이다"], "a": [0], "e": ["O|형광펜", "X|분만 후 3~7일에 주로, 80% 이상 4주 내", "X|예고 없이 갑자기, 출산 후 1개월 이내", "X|다음 임신 시 재발 가능성 50%", "X|가장 심한 상태는 산후 정신병"], "g": 1, "rel": ["산후 정신질환 3종|산후정신병"]}, {"id": "q11-10", "s": "산후 정신이상", "p": 6, "q": "분만 후 산모에서 각 정신 증상의 발생 비율로 옳게 짝지어진 것은?", "o": ["산후 우울증 – 50~70%", "산후정신이상 – 0.14~0.26%", "산후 우울증 – 26~84%", "산후 우울감 – 0.14~0.26%", "산후 우울감 – 8~20%"], "a": [1], "e": ["X|우울증은 8~20%", "O|puerperal psychosis", "X|우울감 수치", "X|해당 없음", "X|우울감은 50~70% (다른 PPT 26~84%)"], "rel": ["산후 정신질환 3종|산후우울감"]}, {"id": "q11-11", "s": "산후 정신이상", "p": 6, "q": "산욕기 정신질환에 대한 설명으로 옳지 않은 것은?", "o": ["정신과적 질환이 있으면 1.5~3배의 조산·저체중아 위험이 있다", "정신과적 질환은 조산 위험과 무관하다", "기존 정신질환이 호전 또는 악화될 수 있다", "특히 섭식장애에서 저체중아 위험이 높다", "새로운 정신질환이 발생되기도 한다"], "a": [1], "e": ["O|PPT", "X|1.5~3배 위험", "O|PPT", "O|PPT", "O|PPT"]}, {"id": "q11-12", "s": "산후 정신이상", "p": 7, "q": "산후우울기분장애(postpartum blues)에 대한 설명으로 옳지 않은 것은?", "o": ["산과력, 사회 경제력, 성격과 관련이 깊다", "분만 후 1주일 이내 대부분 발생해 1~2주 안에 회복된다", "출산 후 급변하는 호르몬, 특히 프로게스테론과 관련된다", "특별한 치료가 필요 없으며 가족의 공감이 필수적이다", "수면 감소로 증상이 심해질 수 있어 휴식이 도움이 된다"], "a": [0], "e": ["X|산과력·사회 경제력·성격과는 관련 없음", "O|시기", "O|원인", "O|관리", "O|관리"], "g": 1, "rel": ["산후 정신질환 3종|산후우울감"]}, {"id": "q11-13", "s": "산후 정신이상", "p": 8, "q": "산후우울증에 대한 설명으로 옳은 것은?", "o": ["분만 직후부터 1년 후까지 발생할 수 있으며 증상은 대개 분만 후 4~6주에 시작된다", "발생률은 50~70%이다", "다음 임신 재발률은 10% 정도로 낮다", "약물치료로는 벤조디아제핀이 가장 효과적이다", "신생아에 대한 양가감정은 산후우울감의 특징이다"], "a": [0], "e": ["O|PPT", "X|8~20%", "X|70%로 높음 → 분만 전 정신과 과거력 문진 중요", "X|세로토닌 흡수저해제(SSRI)가 효과적 (형광펜)", "X|산후우울증의 특징"], "g": 1, "r": 1, "rel": ["산후 정신질환 3종|산후우울증"]}, {"id": "q11-14", "s": "산후 정신이상", "p": 8, "q": "산후우울증의 치료 순서로 옳은 것은?", "o": ["치료 없이 경과 관찰", "한약 단독 치료가 원칙", "처음부터 입원 후 항정신약물 투여", "가족과 치료진의 위로·지지 정신요법 우선 → 중등도 이상이면 정신치료와 함께 항우울제", "전기경련요법 우선"], "a": [3], "e": ["X|치료받지 못하면 자살 위험 증가", "X|해당 없음", "X|산후 정신병의 치료", "O|PPT – 약물은 SSRI", "X|해당 없음"], "rel": ["산후 정신질환 3종|산후우울증"]}, {"id": "q11-15", "s": "산후 정신이상", "p": 7, "q": "산후 정신병(puerperal psychosis)에 대한 설명으로 옳지 않은 것은?", "o": ["가장 심한 산욕기 정신 질환이다", "대부분 외래에서 상담치료만으로 관리한다", "가족력이나 기존 정신질환이 위험인자다", "자해 혹은 영아 살해 위험이 높다", "보통 양극성정동장애 형태로 나타난다"], "a": [1], "e": ["O|PPT", "X|대부분 입원치료 – 항정신약물, 항우울제, 감정조절 약물", "O|PPT", "O|PPT", "O|PPT"], "rel": ["산후 정신질환 3종|산후정신병"]}, {"id": "q11-16", "s": "산후 정신이상 변증", "p": 10, "q": "가장 적절한 처방은?", "o": ["二陰煎", "安神生化湯", "生鐵落飮", "溫膽湯", "滋榮益氣茯神湯"], "a": [4], "e": ["X|心陰虧損形", "X|瘀血乘心形", "X|痰火上擾形", "X|산후실면 담열형", "O|心氣虛弱形 – 益氣補血, 養心安神"], "c": "산후에 잘 두근거리고 불안하며 마음이 슬퍼져 울고 싶어지고 어지럽고 잘 잊어버린다. 피곤하고 식은땀이 나며 음식을 잘 먹지 못한다. 舌淡 苔薄白 脈細弱.", "g": 1, "rel": ["산후 정신이상 4형|心氣虛弱形"]}, {"id": "q11-17", "s": "산후 정신이상 변증", "p": 10, "q": "치법과 처방으로 옳은 것은?", "o": ["滌痰瀉火 – 生鐵落飮", "滋陰安神 – 二陰煎 加 석창포 용골 모려", "舒肝解鬱 – 逍遙散", "益氣補血 – 滋榮益氣茯神湯", "行氣活血 – 安神生化湯"], "a": [1], "e": ["X|痰火上擾形", "O|心陰虧損形", "X|산후실면 간울형", "X|心氣虛弱形", "X|瘀血乘心形"], "c": "산후에 근심걱정이 많고 두려운 마음이 들며 잠을 못 이룬다. 손발바닥이 뜨겁고 입술이 건조하며 광대뼈 주위가 붉고 도한이 있으며 대변이 굳다. 舌紅 少苔 脈細數無力.", "rel": ["산후 정신이상 4형|心陰虧損形"]}, {"id": "q11-18", "s": "산후 정신이상 변증", "p": 11, "q": "가장 적절한 처방은?", "o": ["滋榮益氣茯神湯", "二陰煎", "安神生化湯 加 울금 석창포", "生鐵落飮", "生化湯 加 蒲黃 益母草"], "a": [2], "e": ["X|心氣虛弱形", "X|心陰虧損形", "O|瘀血乘心形 – 敗血 上衝, 行氣活血 寧心安神", "X|痰火上擾形", "X|오로불하 혈어형"], "c": "산후에 오로가 잘 나오지 않고 색이 어둡고 끈적하다. 정신이 혼란하고 웃다가 울기를 일정치 않게 하며 아랫배가 부르면서 아프다. 舌暗 瘀斑 脈澁.", "rel": ["산후 정신이상 4형|瘀血乘心形"]}, {"id": "q11-19", "s": "산후 정신이상 변증", "p": 11, "q": "이 변증형과 처방에 대한 설명으로 옳지 않은 것은?", "o": ["朱砂가 들어가지 않아 임상에서 가장 흔히 쓴다", "처방은 生鐵落飮이다", "치법은 滌痰瀉火, 鎭心安神이다", "痰火上擾形이다", "산후 우울보다 산후 정신병에 해당한다"], "a": [0], "e": ["X|朱砂가 사용되는 처방이라 임상에서 잘 쓰이지 않음", "O|처방", "O|치법", "O|변증", "O|교수님 설명"], "c": "산후 근심걱정이 많던 산모가 성격이 급해지고 화를 잘 내며 물건을 부수고 사람을 해치려 한다. 잠을 못 자고 얼굴과 눈이 붉으며 소변이 누렇고 대변이 굳다. 舌紅 苔黃膩 脈弦滑數.", "rel": ["산후 정신이상 4형|痰火上擾形"]}, {"id": "q11-20", "s": "산후 정신이상", "p": 12, "q": "산후 정신질환의 예후와 조리로 옳지 않은 것은?", "o": ["산후 정신질환 환자의 약 50%에서 다음 임신 시 재발한다", "일조량 부족이 우울감을 심화시키므로 햇볕을 쬐게 한다", "분만과정을 이해시키면 불안을 줄일 수 있다", "대부분 인지, 격려 중심 치료에 잘 반응한다", "아기를 돌보거나 수유하는 것은 정신적 안정을 해치므로 금한다"], "a": [4], "e": ["O|예후", "O|조리", "O|조리", "O|예후", "X|아기를 돌보고 젖을 먹이면서 정신적 안정감을 찾게 한다"]}, {"id": "q11-21", "s": "산후실면", "p": 13, "q": "산후실면의 병인으로 옳게 짝지어진 것은?", "o": ["心氣虛, 心陰虛, 痰火", "血虛, 痰熱, 肝鬱", "寒濕, 濕熱, 食傷", "陰虛, 陽虛, 氣滯", "氣虛, 血瘀, 腎虛"], "a": [1], "e": ["X|산후 정신이상 변증형과 유사", "O|산후실면 = 産後不寐", "X|산후설사 원인", "X|해당 없음", "X|해당 없음"], "rel": ["산후실면 3형|血虛形"]}, {"id": "q11-22", "s": "산후실면 변증", "p": 13, "q": "기본 처방과 가감으로 옳지 않은 것은?", "o": ["心腎不交하면 黃連阿膠湯", "養心湯 加 夜交藤 珍珠母", "心腎不交하면 溫膽湯", "心陰不足하면 天王補心丹", "黃連阿膠湯에는 鷄子黃과 阿膠가 들어간다"], "a": [2], "e": ["O|가감", "O|血虛形 기본", "X|溫膽湯은 痰熱形", "O|가감", "O|황련 황금 작약 계자황 아교"], "c": "분만 시 실혈이 많았던 산모가 가슴이 두근거리고 잠을 이루지 못하며 꿈이 많고 자주 깬다. 피곤하고 얼굴에 화색이 없으며 입맛이 없다. 舌淡 苔薄 脈細弱.", "g": 1, "rel": ["산후실면 3형|血虛形"]}, {"id": "q11-23", "s": "산후실면 변증", "p": 14, "q": "가장 적절한 처방은?", "o": ["保和丸", "生鐵落飮", "溫膽湯", "逍遙散", "養心湯"], "a": [2], "e": ["X|산후설사 식상위장형", "X|정신이상 담화상요형", "O|痰熱形 – 化痰淸熱, 佐以安神", "X|肝鬱形", "X|血虛形"], "c": "평소 痰이 많고 산후 음식을 절제하지 못한 산모가 잠을 편히 못 자고 가슴이 답답하며 머리가 무겁고 입이 쓰며 어지럽다. 舌紅 苔黃膩 脈滑數.", "rel": ["산후실면 3형|痰熱形"]}, {"id": "q11-24", "s": "산후실면 변증", "p": 15, "q": "치법과 처방으로 옳은 것은?", "o": ["化痰淸熱 – 溫膽湯", "益氣補血 – 養心湯", "行氣活血 – 安神生化湯", "舒肝解鬱, 寧心安神 – 逍遙散", "滋陰安神 – 二陰煎"], "a": [3], "e": ["X|痰熱形", "X|血虛形", "X|정신이상 瘀血乘心形", "O|肝鬱形 – 부인과 기본 처방", "X|정신이상 心陰虧損形"], "c": "산후 감정을 잘 표현하지 못하고 밤에 잠을 못 이룬다. 가슴과 옆구리가 그득하고 자주 한숨을 쉬며 잘 놀란다. 舌淡 苔薄白 脈弦.", "rel": ["산후실면 3형|肝鬱形"]}, {"id": "q11-25", "s": "산후대변난", "p": 20, "q": "산후대변난에 대한 설명으로 옳지 않은 것은?", "o": ["산후에 배변이 곤란하거나 대변이 건조해 배변이 힘든 것이다", "치핵과 항문열상은 항문 검사로 배제한다", "産後三病 중의 하나이다", "식욕이나 소화상태는 정상이다", "정제 철분제보다 액상 철분제가 변비를 더 잘 일으킨다"], "a": [4], "e": ["O|정의", "O|감별진단", "O|産後三病", "O|진단", "X|정제 철분제가 액상보다 변비를 더 잘 일으킴"], "g": 1, "rel": ["산후대변난 감별진단|철분제"]}, {"id": "q11-26", "s": "산후대변난", "p": 21, "q": "산후대변난 치료 시 주의할 점으로 옳은 것은?", "o": ["虛證이 많으므로 苦寒通下 약물을 함부로 투여해 中氣를 손상하지 않게 한다", "대황은 대변 횟수가 많아질수록 효과가 좋다는 뜻이다", "항문·회음 봉합부위 통증이나 혈종에 의한 변비도 대변난에 포함한다", "배변 습관보다 약물이 가장 중요하다", "實證이 많으므로 苦寒通下 약을 적극 쓴다"], "a": [0], "e": ["O|치료 주의점", "X|한 번을 보더라도 시원하게 보는 것이 지표", "X|통증·혈종에 의한 변비는 제외", "X|규칙적인 배변 습관이 무엇보다 중요", "X|虛證이 많음"]}, {"id": "q11-27", "s": "산후대변난 변증", "p": 21, "q": "이 환자에게 쓸 수 있는 처방이 아닌 것은?", "o": ["養正通幽湯", "玉燭散", "麻子仁丸 加 生何首烏 生地黃", "滋腸五仁丸 加 當歸", "四物湯 加 肉蓯蓉 柏子仁 生何首烏 火麻仁"], "a": [1], "e": ["O|血虛津虧型", "X|陽明腑實型", "O|血虛津虧型", "O|血虛津虧型", "O|血虛津虧型 – 養血潤燥"], "c": "본래 혈허한 산모가 산후 실혈과다 후 대변이 건조하고 수일간 배변하지 못하나 복부 창통은 없고 식욕은 정상이다. 얼굴이 누렇고 피부에 윤기가 없으며 어지럽고 두근거린다. 舌淡紅 苔薄 脈細弱.", "g": 1, "rel": ["산후대변난 3형|血虛津虧型"]}, {"id": "q11-28", "s": "산후대변난 변증", "p": 22, "q": "치법과 처방으로 옳은 것은?", "o": ["補氣升淸 – 補中益氣湯", "養血潤燥 – 麻子仁丸", "建脾滲濕 – 蔘苓白朮散", "通腑瀉熱 – 玉燭散", "益氣潤腸 – 黃芪湯 加 郁李仁 杏仁 全瓜蔞"], "a": [4], "e": ["X|소변불통 기허형", "X|血虛津虧型", "X|산후설사 비위허약형", "X|陽明腑實型", "O|氣虛失運型 (潤燥湯, 聖愈湯 加 杏仁 郁李仁도 가능)"], "c": "산후 수일간 배변하지 못하고 변의가 있어 화장실에 가도 힘만 쓰고 보지 못하며 단단하지 않은 대변을 본다. 숨이 가쁘고 식은땀이 나며 배변 후 피로가 더 심하다. 舌淡 苔薄白 脈虛緩.", "rel": ["산후대변난 3형|氣虛失運型"]}, {"id": "q11-29", "s": "산후대변난 변증", "p": 22, "q": "이 환자의 처방 구성으로 옳은 것은?", "o": ["麻子仁 杏仁 大黃 枳實 厚朴 芍藥", "사군자탕 + 大黃 枳實", "黃芪 陳皮 火麻仁 白蜜", "사물탕 + 大黃 芒硝 甘草", "大黃 芒硝 枳實 厚朴"], "a": [3], "e": ["X|麻子仁丸", "X|해당 없음", "X|黃芪湯", "O|玉燭散 = 當歸 川芎 熟地黃 白芍藥 + 大黃 芒硝 甘草 (通腑瀉熱, 兼以養血)", "X|大承氣湯"], "c": "산후 음식을 절제하지 않은 산모가 대변이 단단히 굳어 수일간 배변을 못 하고 미열이 있으며 배가 그득하고 아프다. 방귀 냄새가 고약하고 구취가 있다. 舌紅 苔黃燥 脈弦數.", "g": 1, "rel": ["산후대변난 3형|陽明腑實型"]}, {"id": "q11-30", "s": "산후설사", "p": 24, "q": "산후설사에 대한 설명으로 옳지 않은 것은?", "o": ["항생제 등 약물 복용과의 관련성을 파악한다", "유즙 생성에 영향을 주어 缺乳가 발생할 수 있다", "주된 병인병기는 脾虛濕盛이다", "産後三急 중 하나이다", "산후 이질과 달리 변의가 몹시 급하고 적백 농혈을 쏟는다"], "a": [4], "e": ["O|감별", "O|적절히 치료하지 못하면 液脫暈厥證", "O|그 외 寒濕·濕熱·食傷·腎虛", "O|三急(구토·도한·설사)", "X|그것은 산후 이질의 특징"], "g": 1, "rel": ["산후설사 감별진단|産後痢疾"]}, {"id": "q11-31", "s": "산후설사 변증", "p": 26, "q": "가장 적절한 처방은?", "o": ["保和丸", "藿香正氣散", "葛根芩連湯", "四神丸", "蔘苓白朮散"], "a": [2], "e": ["X|食傷胃腸型", "X|寒濕內盛型", "O|濕熱下注型 – 淸熱利濕", "X|腎虛火衰型", "X|脾胃虛弱型"], "c": "산후 배변 횟수가 늘고 배가 아프면 바로 설사하며, 변이 묽고 노랗고 냄새가 나쁘다. 항문 작열감이 있고 속이 타는 듯하며 갈증이 있다. 舌紅 苔黃膩 脈滑數.", "g": 1, "rel": ["산후설사 5형|濕熱下注型"]}, {"id": "q11-32", "s": "산후설사 변증", "p": 27, "q": "산후설사 변증형과 처방의 연결로 옳지 않은 것은?", "o": ["腎虛火衰型 – 四神丸", "脾胃虛弱型 – 蔘苓白朮散", "濕熱下注型 – 理中湯", "寒濕內盛型 – 藿香正氣散", "食傷胃腸型 – 保和丸"], "a": [2], "e": ["O|溫腎暖土 澁腸止瀉 (새벽 설사)", "O|建脾滲濕", "X|葛根芩連湯", "O|散寒燥濕 (오한발열, 脈浮濡緩)", "O|消食導滯 (썩은 계란 같은 변, 설사 후 통증 완화)"], "rel": ["산후설사 5형|腎虛火衰型"]}], "12": [{"id": "q12-1", "s": "산후 소변임통", "p": 1, "q": "산후 소변임통에 대한 설명으로 옳지 않은 것은?", "o": ["방광병변이 本이고 腎虛가 標이다", "소변이 조금씩 방울져 나올 때는 반드시 澁痛이 함께 나타난다", "분만 시 태아의 방광 압박으로 소변이 방울져 나오다 6~8시간 후 정상 회복되고 통증이 없으면 소변임통에 속하지 않는다", "《諸病源候論》에서 ‘諸淋者, 由腎虛而膀胱熱故也’라 하였다", "산후에 尿頻, 尿急, 淋瀝澁痛 등이 나타나는 것이다"], "a": [0], "e": ["X|腎虛가 本, 방광병변이 標", "O|개술", "O|감별", "O|産後淋 기록", "O|정의"]}, {"id": "q12-2", "s": "산후 소변임통", "p": 1, "q": "《三因極一病方論》에서 産後淋의 치료에 대해 ‘産前當( ㉠ ), 産後當( ㉡ )’이라 하였다. ㉠, ㉡으로 옳은 것은?", "o": ["補腎 – 利水", "安胎 – 去血", "安胎 – 利水", "去血 – 安胎", "淸熱 – 去血"], "a": [1], "e": ["X|해당 없음", "O|작년 강조 – 産後多瘀의 병리적 특징", "X|기출 오답 선지 (利水)", "X|순서 반대", "X|해당 없음"], "g": 1}, {"id": "q12-3", "s": "산후 소변임통", "p": 1, "q": "산후 소변임통에서 어혈을 겸한 경우 자궁수축 및 이뇨작용이 있어 加하는 약물로 옳은 것은?", "o": ["蒲黃", "益母草", "麻黃", "附子", "瞿麥"], "a": [0, 1, 4], "e": ["O|가미", "O|活血化瘀 + 자궁수축·이뇨", "X|해당 없음", "X|해당 없음", "O|가미"], "t": "m"}, {"id": "q12-4", "s": "산후 소변임통", "p": 2, "q": "산욕기 요저류의 원인에 해당하지 않는 것은?", "o": ["전신마취에 의한 일시적인 방광 신경지배 장애", "생식기 손상에 의한 혈종", "에스트로겐 급감에 따른 요도 위축", "산욕기 방광이 방광내압에 예민하지 못함", "분만 후 옥시토신 투여 중단으로 항이뇨작용이 사라져 방광이 갑자기 팽만"], "a": [2], "e": ["O|③", "O|④", "X|해당 없음", "O|①", "O|② 옥시토신은 항이뇨작용"], "g": 1}, {"id": "q12-5", "s": "산후 소변임통", "p": 2, "q": "방광이 과도 팽창된 산모의 도뇨 관리로 옳은 것은?", "o": ["도관은 2시간만 삽입한다", "도뇨는 감염과 무관하다", "도관을 적어도 24시간 삽입하고, 제거 4시간 후 배뇨를 평가한다", "잔뇨량 50ml 이상이면 방광 기능 이상이다", "도관 제거 후 24시간 뒤에 처음 평가한다"], "a": [2], "e": ["X|적어도 24시간", "X|도뇨로 유발된 세균뇨 → 비뇨기계 감염", "O|잔뇨량 200ml 이상이면 방광이 적절한 기능을 못함", "X|200ml 이상", "X|4시간 후"]}, {"id": "q12-6", "s": "산후 소변임통", "p": 3, "q": "산후 소변임통의 원인과 치료 원칙으로 옳은 것은?", "o": ["원인: 血虛, 血瘀 / 치료: 活血", "원인: 脾虛濕盛 / 치료: 健脾", "원인: 氣虛, 腎虛, 肝鬱, 熱瘀 / 치료: 通利小便", "원인: 濕熱蘊結, 腎陰虧虛, 肝鬱氣滯 / 치료: 淸熱除濕 위주, 實하면 淸利, 虛하면 補益", "원인: 氣虛, 腎虛, 産傷 / 치료: 固澁"], "a": [3], "e": ["X|산후복통", "X|산후설사", "X|소변불통", "O|작년 강조 + 형광펜(치료 원칙)", "X|소변빈삭·실금"], "rel": ["산후 비뇨기 3병 비교|産後小便淋痛"]}, {"id": "q12-7", "s": "소변임통 변증", "p": 3, "q": "가장 적절한 처방은?", "o": ["化陰煎", "木通散", "加味五淋散 加 益母草", "沈香散", "濟生腎氣丸"], "a": [2], "e": ["X|腎陰虧虛型", "X|소변불통 간울형", "O|濕熱蘊結型 – 淸熱利濕通淋 (八正散도 가능)", "X|肝鬱氣滯型", "X|소변불통 신허형"], "c": "산욕기간에 소변이 자주 깔깔하게 조금씩 방울져 나오며 작열감과 찌르는 통증이 있다. 소변은 적황색이고 혼탁하며 입이 마르고 쓰다. 舌紅 苔黃膩 脈滑數.", "g": 1, "rel": ["산후소변임통 3형|濕熱蘊結型"]}, {"id": "q12-8", "s": "소변임통 변증", "p": 4, "q": "치법과 처방으로 옳은 것은?", "o": ["補腎溫陽 – 濟生腎氣丸", "淸熱利濕通淋 – 八正散", "疏肝解鬱通淋 – 沈香散", "滋腎養陰通淋 – 化陰煎", "補腎固澁 – 鞏提丸"], "a": [3], "e": ["X|소변불통 신허형", "X|濕熱蘊結型", "X|肝鬱氣滯型", "O|腎陰虧虛型", "X|소변빈삭 신허형"], "c": "산후 소변이 자주 마렵고 조금씩 나와 시원하지 않으며 찌르는 통증과 작열감이 있다. 소변은 짙은 황색이고 허리와 무릎이 시큰거리며 손발바닥이 뜨겁다. 舌紅 少苔 脈細數.", "rel": ["산후소변임통 3형|腎陰虧虛型"]}, {"id": "q12-9", "s": "소변임통 변증", "p": 4, "q": "가장 적절한 처방은?", "o": ["化陰煎", "逍遙散", "加味五淋散", "木通散", "沈香散"], "a": [4], "e": ["X|腎陰虧虛型", "X|산후실면 간울형", "X|濕熱蘊結型", "X|소변불통 간울형", "O|肝鬱氣滯型 – 疏肝解鬱通淋"], "c": "산후 소변을 보기 어렵고 깔깔하며 아프고 방울져 나와 잔뇨감이 있다. 아랫배가 그득하고 정신적 우울과 긴장이 있으며 양쪽 옆구리가 그득하다. 舌苔薄白 脈弦.", "rel": ["산후소변임통 3형|肝鬱氣滯型"]}, {"id": "q12-10", "s": "산후 소변임통", "p": 5, "q": "산후 소변임통의 침구요법에 쓰는 혈을 모두 고르시오.", "o": ["乳根", "次髎", "足臨泣", "百會", "少澤"], "a": [1, 3], "e": ["X|결유", "O|작년 강조", "X|回乳", "O|작년 강조", "X|결유"], "t": "m"}, {"id": "q12-11", "s": "산후 소변불통", "p": 6, "q": "산후 소변불통에 대한 설명으로 옳지 않은 것은?", "o": ["소변검사에서 백혈구와 세균이 반드시 검출된다", "지연분만, 산후 수술에서 흔하다", "산후 3일 내에 흔히 보이며 초산부에서 호발한다", "산후뇨저류와 같은 의미이다", "분만 직후 배뇨가 곤란하고 아랫배가 팽팽하게 긴장되면서 아픈 것이다"], "a": [0], "e": ["X|소변검사에서 이상소견이 없음", "O|滯産, 수술", "O|분만 2기가 길어질 가능성", "O|한의학 용어 vs 일반 용어", "O|정의"], "g": 1, "rel": ["산후 비뇨기 3병 비교|産後小便不通"]}, {"id": "q12-12", "s": "산후 소변불통", "p": 6, "q": "산후 소변불통의 기본 원인과 치료 원칙으로 옳은 것은?", "o": ["방광 내 尿貯留 – 通利小便", "방광 損傷 – 補氣固脬", "방광 濕熱 – 淸熱除濕", "肝鬱 – 疏肝", "腎陰虛 – 滋陰"], "a": [0], "e": ["O|작년 강조", "X|소변빈삭 산상형", "X|소변임통", "X|해당 없음", "X|해당 없음"]}, {"id": "q12-13", "s": "산후 소변불통", "p": 7, "q": "산후 소변불통과 소변임통의 감별로 옳은 것은?", "o": ["둘은 감별할 필요가 없다", "소변불통은 소변검사 이상이 특징이다", "소변임통은 아랫배가 팽팽하게 융기하는 것이 특징이다", "소변불통은 반드시 감염을 동반한다", "소변임통은 빈뇨, 삽통, 잔뇨감이 특징이다"], "a": [4], "e": ["X|감별 필요", "X|소변불통은 소변검사 이상 없음", "X|그것은 소변불통", "X|요저류가 계속되면 감염 파급 가능", "O|감별진단"], "rel": ["산후소변불통 감별진단|産後小便淋痛"]}, {"id": "q12-14", "s": "소변불통 변증", "p": 8, "q": "치법과 처방으로 옳은 것은?", "o": ["淸熱瀉火 – 化陰煎", "補氣升淸, 化氣行水 – 補中益氣湯 加減", "疏肝理氣 – 木通散", "益氣升提 – 補中益氣湯 加 益智仁 金櫻子", "補腎溫陽 – 濟生腎氣丸"], "a": [1], "e": ["X|熱瘀型", "O|氣虛型", "X|肝鬱型", "X|소변빈삭·실금 기허형", "X|腎虛型"], "c": "산후 소변을 보려 해도 잘 나오지 않고 아랫배가 팽창되어 아프다. 피곤하고 숨이 차며 말소리에 힘이 없고 얼굴에 화색이 적다. 舌淡 苔薄白 脈緩弱.", "g": 1, "rel": ["산후소변불통 4형|氣虛型"]}, {"id": "q12-15", "s": "소변불통 변증", "p": 9, "q": "산후 소변불통 변증형과 처방의 연결로 옳지 않은 것은?", "o": ["熱瘀型 – 化陰煎", "腎虛型 – 濟生腎氣丸", "氣虛型 – 補中益氣湯 加減", "腎虛型 – 沈香散", "肝鬱型 – 木通散"], "a": [3], "e": ["O|淸熱瀉火 化瘀利水", "O|補腎溫陽 (面色晦暗, 脈沈遲)", "O|補氣升淸", "X|沈香散은 소변임통 肝鬱氣滯型", "O|疏肝理氣 利尿行滯"], "rel": ["산후소변불통 4형|腎虛型"]}, {"id": "q12-16", "s": "산후 소변불통", "p": 11, "q": "방광이 과도하게 충만된 소변불통 환자의 자침법으로 옳은 것은?", "o": ["강자극 직자", "深刺, 直刺", "전침만 사용", "자침 절대 금기", "淺刺, 斜刺 (深刺·直刺 금지)"], "a": [4], "e": ["X|금지", "X|금지", "X|해당 없음", "X|침구치료는 효과적", "O|예후 파트"]}, {"id": "q12-17", "s": "소변빈삭·실금", "p": 12, "q": "산후 소변빈삭·실금에 대한 설명으로 옳은 것은?", "o": ["성인 여성의 약 10%가 요실금으로 고민한다", "제왕절개분만이 질식분만보다 스트레스요실금 발생률이 높다", "産傷型은 수술 없이 항상 약물로 치유된다", "병인은 腎虛, 氣虛, 産傷이며 이 중 氣虛와 腎虛가 많다", "산후 소변빈삭은 야간에 3회 이상인 경우이다"], "a": [3], "e": ["X|약 45%", "X|질식분만이 더 높음", "X|약물치료로 효과 없으면 수술", "O|형광펜", "X|심하면 야간 10회 이상"], "g": 1, "rel": ["산후 비뇨기 3병 비교|産後小便頻數"]}, {"id": "q12-18", "s": "소변빈삭·실금 변증", "p": 13, "q": "가장 적절한 처방은?", "o": ["補中益氣湯 加 益智仁 金櫻子", "木通散", "濟生腎氣丸", "鞏提丸", "黃芪當歸散 加 白芨"], "a": [0], "e": ["O|氣虛型 – 益氣升提, 擧陷固澁", "X|소변불통 간울형", "X|소변불통 신허형", "X|腎虛型", "X|産傷型"], "c": "평소 허약한 산모가 산후 소변빈삭하고 실금하며 아랫배가 그득하면서 내려앉는 듯하고 피곤하며 목소리가 나른하다. 舌淡 苔薄白 脈緩弱.", "g": 1, "rel": ["산후소변빈삭·실금 3형|氣虛型"]}, {"id": "q12-19", "s": "소변빈삭·실금 변증", "p": 13, "q": "이 환자에게 쓸 수 있는 처방을 모두 고르시오.", "o": ["黃芪當歸散 加 白芨", "沈香散", "腎氣丸 加減", "桑螵蛸散", "鞏提丸"], "a": [2, 3, 4], "e": ["X|産傷型", "X|소변임통 간울기체형", "O|腎虛型", "O|腎虛型", "O|腎虛型 – 補腎固澁"], "c": "산후 소변빈삭하고 실금하며 허리가 시큰하고 다리에 힘이 없다. 몸과 사지가 차고 어지럼증과 이명이 있다. 舌淡 苔薄白 脈沈細無力.", "t": "m", "rel": ["산후소변빈삭·실금 3형|腎虛型"]}, {"id": "q12-20", "s": "소변빈삭·실금 변증", "p": 14, "q": "우선 의심해야 할 것과 처방으로 옳은 것은?", "o": ["스트레스요실금 – 補中益氣湯", "신우신염 – 加味五淋散", "요로감염 – 八正散", "누공(fistula) / 産傷型 – 黃芪當歸散 加 白芨", "요저류 – 木通散"], "a": [3], "e": ["X|해당 없음", "X|해당 없음", "X|소변검사 깨끗", "O|교수님 케이스 – 방광·요도와 질 사이 통로, 補氣益血固脬", "X|해당 없음"], "c": "난산 후 2주간 소변줄을 달고 있다가 제거한 산모가 소변이 조금씩 그치지 않고 저절로 샌다고 한다. 소변검사는 깨끗하다.", "g": 1, "rel": ["산후소변빈삭·실금 3형|産傷型"]}, {"id": "q12-21", "s": "소변빈삭·실금", "p": 15, "q": "배뇨에 영향을 주는 약물에 대한 설명으로 옳지 않은 것은?", "o": ["감기약은 요도의 압력을 변화시킨다", "혈압강하제는 요도의 압력을 변화시킨다", "이뇨제는 소변량을 증가시킨다", "항히스타민제는 방광 수축을 억제한다", "항우울제는 방광 수축을 촉진한다"], "a": [4], "e": ["O|작년 강조", "O|작년 강조", "O|작년 강조", "O|작년 강조", "X|항우울제는 방광 수축을 억제"]}, {"id": "q12-22", "s": "소변빈삭·실금", "p": 15, "q": "소변빈삭·실금의 예방과 조리로 옳지 않은 것은?", "o": ["배뇨일기 작성과 케겔운동이 도움이 된다", "맵고 짠 자극성 음식을 삼간다", "무거운 것을 들어 골반근육을 단련한다", "출산 직후부터 골반근육 운동을 시작한다", "비만은 악영향을 미치므로 적당한 체중을 유지한다"], "a": [2], "e": ["O|중재", "O|조리", "X|힘든 일, 무거운 것 드는 행위는 피한다", "O|조리", "O|조리"]}, {"id": "q12-23", "s": "산후풍", "p": 21, "q": "산후풍의 협의와 광의로 옳은 것은?", "o": ["협의: 산후우울증 / 광의: 산후풍 전체", "협의와 광의의 구분은 없다", "협의: 산후조리를 잘못하여 나타나는 관절질환 및 근육통 / 광의: 心肝氣鬱 자율신경장애증후군과 腎虛로 인한 관절질환을 포함한 증후군", "협의: 腎虛로 인한 관절질환 / 광의: 근육통", "협의: 출산 후 1주 이내 증상 / 광의: 6주 이내 증상"], "a": [2], "e": ["X|해당 없음", "X|구분 있음", "O|작년 강조 (기출 주관식)", "X|해당 없음", "X|해당 없음"], "g": 1}, {"id": "q12-24", "s": "산후풍", "p": 21, "q": "산후풍에 대한 설명으로 옳지 않은 것은?", "o": ["50~60대 여성이 산후풍이라 하면 산후풍 진단 코드를 넣는다", "문화 관련 증후군으로 인식된다", "한국표준질병사인분류 코드는 U32.7이다", "출산이나 유산 후 통증과 시리거나 저린 감각장애가 주증상이다", "피로, 발한, 현훈 등 부수적 전신증상을 호소한다"], "a": [0], "e": ["X|출산·유산 후 6개월 이내 발생해야 하므로 진단 코드를 넣어서는 안 된다", "O|해외에는 없는 용어", "O|코드", "O|정의", "O|정의"]}, {"id": "q12-25", "s": "산후풍", "p": 22, "q": "산후풍의 진단과 증상 계통에 대한 설명으로 옳은 것은?", "o": ["정신신경계 증상에는 견·항·배부 견인통이 포함된다", "전신 및 기타 증상에는 치골부통, 서혜부통이 포함된다", "산후풍은 영상검사 소견이 있어야 진단한다", "동통 관련 증상에는 불면, 다몽, 우울이 포함된다", "산후풍의 진단은 자각증상의 확인과 타 질환의 배제를 기본으로 한다"], "a": [4], "e": ["X|동통 관련 증상", "X|동통 관련 증상", "X|자각증상 확인과 타 질환 배제", "X|정신신경계 증상", "O|빨간 글씨"], "g": 1, "r": 1, "rel": ["산후풍 증상의 3가지 계통|동통 관련"]}, {"id": "q12-26", "s": "산후풍", "p": 24, "q": "산후에 경험한 증상에 대한 설문조사에서 가장 흔한 증상은?", "o": ["비만", "관절 통증", "피로", "정서장애", "부종"], "a": [1], "e": ["X|두 번째", "O|빨간 글씨 – 가장 흔한 증상", "X|그다음", "X|그다음", "X|그다음"], "r": 1}, {"id": "q12-27", "s": "산후풍", "p": 25, "q": "산후풍 진단 기준(문진)으로 옳지 않은 것은?", "o": ["기본 증상군에서 1개 이상이면 산후풍으로 진단할 수 있다", "부수 증상이 반드시 있어야 진단한다", "기본 증상은 통증형(근육통·관절통)과 감각장애형(냉감·마목감)이다", "증상이 출산·유산 후 6개월 이내 발생하고 다른 질환으로 분류되지 않아야 한다", "부수 증상은 피로, 발한, 현훈이다"], "a": [1], "e": ["O|형광펜", "X|부수 증상은 진단에 필수적이지 않음", "O|형광펜", "O|진단 조건", "O|형광펜"], "g": 1, "rel": ["산후풍 진단 기준|기본증상"]}, {"id": "q12-28", "s": "산후풍", "p": 27, "q": "피로·무기력·외한(畏寒)을 호소하는 산모에서 산후풍과의 감별로 옳지 않은 것은?", "o": ["갑상샘저하증은 갑상샘 기능 관련 혈액검사로 배제한다", "산후우울증은 EPDS를 선별도구로 활용한다", "뇌하수체 기능부전은 출산 시 과다출혈과 무관하다", "가족력이 있으면 산후 갑상샘염 발병률이 10배 높다", "뇌하수체 기능부전은 혈액검사로 배제한다"], "a": [2], "e": ["O|빨간 글씨", "O|빨간 글씨 감별", "X|과다 출혈 및 모유수유 장애에 주목", "O|병력 청취", "O|빨간 글씨"], "r": 1, "rel": ["산후풍 감별진단|피로·무기력·외한"]}, {"id": "q12-29", "s": "산후풍", "p": 27, "q": "산후풍의 감별진단 중 다한증에 대한 설명으로 옳은 것은?", "o": ["다한증은 통증과 냉감이 주소증이다", "산후풍의 수반 증상인 발한과 감별이 필요하며, 통증과 냉감이 주소증으로 나타나지 않는다", "갈색세포종은 국소적 요인이다", "痿證은 근력 저하 없이 통증만 있다", "결핵은 국소적 다한증의 원인이다"], "a": [1], "e": ["X|통증·냉감은 주소증 아님", "O|감별", "X|전신적 요인", "X|위증은 근력이 약해지는 특징", "X|전신적 요인"], "r": 1, "rel": ["산후풍 감별진단|다한증"]}, {"id": "q12-30", "s": "산후풍", "p": 28, "q": "산후풍 약물요법에 대한 설명으로 옳지 않은 것은?", "o": ["本虛標實이 많다", "麻黃, 白芍藥, 人蔘, 甘草는 유즙 생성과 무관하다", "허증은 血虛, 脾胃虛, 腎虛로 변증한다", "모유 수유 시 附子, 天南星, 川烏, 草烏, 半夏 사용을 제한한다", "실증은 血瘀, 風濕을 기본 변증으로 고려한다"], "a": [1], "e": ["O|약물요법", "X|유즙 생성에 영향을 줄 가능성을 고려", "O|작년 강조", "O|중독 우려", "O|작년 강조"]}, {"id": "q12-31", "s": "산후풍", "p": 30, "q": "출산 후 추나요법 적용 시기로 옳은 것은?", "o": ["출산 후 4~12주: 근막추나요법 / 6개월까지: 근막추나기법 + 근육강화운동", "출산 후 1주: Thrust 기법", "출산 후 1년 이후에만 시행", "추나는 산후 금기", "출산 직후~2주: 관절교정추나"], "a": [0], "e": ["O|작년 강조", "X|해당 없음", "X|해당 없음", "X|해당 없음", "X|해당 없음"]}], "13": [{"id": "q13-1", "s": "산후신통", "p": 1, "q": "산후신통에 대한 설명으로 옳지 않은 것은?", "o": ["산욕기의 생리와는 관련이 없다", "산과적 마비는 요천골신경총 분지 압박으로 하지 신경통을 초래할 수 있다", "《經效産寶》에서 처음 논술하였다(産傷動血氣, 風邪乘之)", "《醫宗金鑒》은 원인을 血虛, 外感, 血瘀로 개괄했다", "산욕기에 사지관절·체간의 시큰거림, 동통, 마비감, 무거움과 뻣뻣함이 나타나는 것이다"], "a": [0], "e": ["X|산욕기의 생리와 밀접한 관련", "O|원인 질환", "O|문헌", "O|문헌", "O|정의"]}, {"id": "q13-2", "s": "산후신통 변증", "p": 3, "q": "가장 적절한 처방은?", "o": ["五積散", "獨活寄生湯", "黃芪桂枝五物湯 加 當歸 牛膝 防風 鷄血藤 秦艽", "養榮壯腎湯", "身痛逐瘀湯"], "a": [2], "e": ["X|外感型", "X|外感型", "O|血虛型 – 養血益氣, 溫經通絡 (四物湯 加, 八珍湯도 가능)", "X|腎虛型", "X|血瘀型"], "c": "산욕기 중 전신 관절이 아프고 사지가 시큰거리며 마비감이 들고 어지럽고 두근거린다. 얼굴이 누렇고 윤기가 없다. 舌淡 少苔 脈細無力.", "g": 1, "rel": ["산후신통 4형|血虛型"]}, {"id": "q13-3", "s": "산후신통 변증", "p": 4, "q": "치법과 처방으로 옳은 것은?", "o": ["養血祛風, 散寒除濕 – 獨活寄生湯", "補腎强腰 – 養榮壯腎湯", "溫經散寒通絡 – 桃仁湯", "化瘀通絡 – 生化湯", "補氣養血 – 八珍湯"], "a": [0], "e": ["O|外感型 (五積散, 趁痛散도 가능)", "X|腎虛型", "X|해당 없음", "X|血瘀型", "X|해당 없음"], "c": "산욕기에 사지와 관절이 아프고 굴신이 원활하지 않으며 통증 부위가 이동하거나 바람을 맞으면 심해진다. 舌淡 苔薄白 脈浮緊.", "rel": ["산후신통 4형|外感型"]}, {"id": "q13-4", "s": "산후신통 변증", "p": 5, "q": "산후신통 변증형과 처방의 연결로 옳지 않은 것은?", "o": ["外感型 – 趁痛散", "血虛型 – 八珍湯", "腎虛型 – 五積散", "腎虛型 – 養榮壯腎湯 加 秦艽 熟地黃", "血瘀型 – 身痛逐瘀湯"], "a": [2], "e": ["O|外感型", "O|血虛型", "X|五積散은 外感型", "O|腎虛型 (허리·무릎 시큰, 발뒤꿈치 통증, 이명)", "O|血瘀型 (生化湯, 四物湯 加도 가능)"], "rel": ["산후신통 4형|腎虛型"]}, {"id": "q13-5", "s": "산후요통", "p": 7, "q": "산후요통에 대한 설명으로 옳지 않은 것은?", "o": ["에스트로겐과 릴랙신으로 관절 가동성이 증가한다", "산후풍의 범주로 볼 수 있다", "분만 후 약 25%의 여성에서 요통·골반통이 나타날 수 있다", "實證이 많으므로 瀉法 위주로 치료한다", "골반관절·치골결합의 이완은 대개 분만 3~5개월 후까지 회복된다"], "a": [3], "e": ["O|개술", "O|정의", "O|임신 중 약 45%", "X|虛證이 많으므로 養肝腎 위주", "O|개술"], "rel": ["산후요통 4형|肝腎虛損型"]}, {"id": "q13-6", "s": "산후요통 변증", "p": 8, "q": "가장 적절한 처방은?", "o": ["桃仁湯", "左歸丸", "五積散", "腎氣丸", "十全大補湯"], "a": [1], "e": ["X|血滯經絡型", "O|肝腎虛損型 – 滋補肝腎 (六味地黃湯 加 龜板 牛膝 白芍藥)", "X|風寒侵襲型", "X|해당 없음", "X|氣血虛弱型"], "c": "분만 시 실혈과다였던 산모가 산후 허리와 등이 시큰거리고 발뒤꿈치가 아프며 이명·건망이 있고 손발바닥이 뜨겁고 입과 목이 건조하다. 舌紅 無苔 脈細數.", "g": 1, "rel": ["산후요통 4형|肝腎虛損型"]}, {"id": "q13-7", "s": "산후요통 변증", "p": 9, "q": "치법과 처방으로 옳은 것은?", "o": ["補氣養血 – 八珍湯 加 玄胡索", "養血活血 – 身痛逐瘀湯", "活血通絡 – 桃仁湯", "滋補肝腎 – 左歸丸", "溫經散寒通絡 – 五積散"], "a": [2], "e": ["X|氣血虛弱型", "X|산후신통 血瘀型", "O|血滯經絡型", "X|肝腎虛損型", "X|風寒侵襲型"], "c": "산후 찌르는 듯한 요통이 있고 돌아눕기 어려우며 밤에 더 심하다. 오로가 잘 나오지 않고 어두운 자색이며 얼굴과 입술도 자색이다.", "rel": ["산후요통 4형|血滯經絡型"]}, {"id": "q13-8", "s": "산후요통", "p": 9, "q": "출산 후 추나요법에 대한 설명으로 옳지 않은 것은?", "o": ["주요 기법은 관절신연추나, 관절교정추나(Thrust), 근막추나이다", "시술 전 병력 청취와 신체검사로 금기를 확인한다", "출산 후 4~12주에는 근막추나요법을 적용한다", "출산 후 6개월까지는 근육 강화 운동과 함께 근막 긴장 완화를 한다", "통증이 있어도 끝까지 시술을 마친다"], "a": [4], "e": ["O|형광펜", "O|주의점", "O|형광펜", "O|형광펜", "X|근육·인대를 충분히 풀고 통증 시 즉시 중지"], "g": 1}, {"id": "q13-9", "s": "산후혈훈", "p": 10, "q": "산후출혈에 대한 설명으로 옳지 않은 것은?", "o": ["출산 후 처음 24시간 동안 500ml 이상의 출혈을 의미한다", "가장 흔한 원인은 이완성 자궁출혈(90%)이다", "조기(즉시) 산후출혈은 분만 후 24시간 내에 일어나며 産後血暈에 해당한다", "산후 혈훈을 유발하는 질환 중 산후출혈이 가장 많다", "만기(지연) 산후출혈은 분만 후 6주 이후에 일어난다"], "a": [4], "e": ["O|정의", "O|형광펜 – 자궁이완증 (기출)", "O|빨간 글씨", "O|그 외 양수색전, DIC", "X|24시간 이후부터 6주 사이"], "g": 1, "r": 1, "rel": ["기간 · 시기 모음|조기 / 만기"]}, {"id": "q13-10", "s": "산후혈훈", "p": 12, "q": "산후혈훈의 발병 기전으로 옳은 것은?", "o": ["虛脫과 實閉가 있으며, 대부분 失血 과다로 陰血이 暴亡한 虛脫이다", "外感風寒이 주된 기전이다", "氣滯만으로 발생한다", "대부분 痰濁이 心竅를 막은 實閉이다", "肝腎虛損이 주된 기전이다"], "a": [0], "e": ["O|병인병기", "X|해당 없음", "X|해당 없음", "X|해당 없음", "X|해당 없음"], "rel": ["산후혈훈 2형|血虛氣脫型"]}, {"id": "q13-11", "s": "산후혈훈 변증", "p": 13, "q": "이 환자에게 쓸 수 있는 처방을 모두 고르시오.", "o": ["加味生化湯", "奪命散 合 佛手散", "獨蔘湯", "補氣解暈湯", "補中益氣湯"], "a": [2, 3, 4], "e": ["X|瘀阻氣閉型", "X|瘀阻氣閉型", "O|血虛氣脫型 – 益氣固脫", "O|血虛氣脫型", "O|血虛氣脫型"], "c": "분만 직후 자궁출혈량이 많고 돌연히 정신이 흐려지며 얼굴이 창백하고 차츰 의식을 잃어 눈을 감고 입을 벌리며 손발이 차고 식은땀이 난다. 舌淡 無苔 脈微欲絶 혹은 浮大而虛.", "t": "m", "g": 1, "rel": ["산후혈훈 2형|血虛氣脫型"]}, {"id": "q13-12", "s": "산후혈훈 변증", "p": 14, "q": "치법과 처방으로 옳은 것은?", "o": ["補血養肝 – 補肝湯", "化瘀止血 – 佛手散 合 失笑散", "活血化瘀 – 奪命散 合 佛手散", "益氣固脫 – 獨蔘湯", "活血行瘀 – 生化湯 加 蒲黃 益母草"], "a": [2], "e": ["X|허로 혈허형", "X|오로부절 혈어형", "O|瘀阻氣閉型 (加味生化湯 加 五靈脂 益母草 牛膝도 가능)", "X|血虛氣脫型", "X|오로불하 혈어형"], "c": "분만 직후 오로가 나오지 않거나 매우 적고 아랫배에 짧은 간격의 주기적 통증이 있어 손을 못 대게 하며, 가슴이 답답하고 숨이 차며 심하면 의식을 잃고 이를 악문다. 舌紫暗 脈澁.", "rel": ["산후혈훈 2형|瘀阻氣閉型"]}, {"id": "q13-13", "s": "산후혈훈", "p": 15, "q": "산후 대량출혈 후 유즙 분비가 되지 않고 무월경, 무기력이 이어질 때 의심할 질환은?", "o": ["독성쇼크증후군", "다낭성난소증후군", "Asherman 증후군", "Sheehan 증후군", "갑상샘중독증"], "a": [3], "e": ["X|황색포도알균 독소", "X|해당 없음", "X|자궁내 유착", "O|뇌하수체 허혈성 괴사", "X|해당 없음"]}, {"id": "q13-14", "s": "산후허로·욕로", "p": 16, "q": "산후 욕로의 미열, 해수, 천식, 쇠약, 도한, 체중감소 등의 증상이 있을 때 반드시 r/o해야 할 질환이 아닌 것은?", "o": ["골반결핵", "결핵 의심 시 결핵균검사·X선 검사", "산후우울감", "결핵성 흉막염", "폐결핵"], "a": [2], "e": ["O|r/o 중요", "O|검사 시행", "X|해당 없음", "O|r/o 중요", "O|r/o 중요"], "g": 1}, {"id": "q13-15", "s": "산후허로·욕로 변증", "p": 18, "q": "치법과 처방으로 옳은 것은?", "o": ["補益肺腎 – 百合固金湯", "健脾補肺益氣 – 補肺湯", "溫補脾腎 – 拯陽理勞湯", "補血養肝 – 歸脾湯", "補氣養血 – 人蔘養營湯"], "a": [1], "e": ["X|陰虛型", "O|氣虛型 (蔘苓白朮散, 六君子湯)", "X|陽虛型", "X|血虛型", "X|氣血兩虛型"], "c": "산욕기 얼굴이 창백하고 피곤하며 목소리가 나른하고 활동하면 숨이 차다. 기침과 천식이 있고 風寒에 잘 감촉되며 식욕이 없고 대변이 묽다. 舌淡 苔白 脈虛弱.", "rel": ["산후허로 5형|氣虛型"]}, {"id": "q13-16", "s": "산후허로·욕로 변증", "p": 19, "q": "산후허로 변증형과 처방의 연결로 옳지 않은 것은?", "o": ["氣血兩虛型 – 八珍湯, 十全大補湯", "陰虛型 – 補肺湯, 六君子湯", "陰虛型 – 百合固金湯, 淸離滋坎湯", "陽虛型 – 拯陽理勞湯, 腎氣丸", "血虛型 – 歸脾湯, 芎歸調血飮"], "a": [1], "e": ["O|補氣養血", "X|補肺湯·六君子湯은 氣虛型", "O|補益肺腎, 滋陰降火 (眩暈 耳鳴 顴紅 盜汗 潮熱)", "O|溫補脾腎", "O|補血養肝, 寧心安神"], "rel": ["산후허로 5형|陰虛型"]}, {"id": "q13-17", "s": "산후자한·도한", "p": 22, "q": "산후 자한·도한에 대한 설명으로 옳지 않은 것은?", "o": ["치료 원칙은 補虛斂汗이다", "도한은 잠을 자면 땀이 나고 깨면 저절로 멎는다", "자한은 움직이지 않아도 땀이 나고 움직이면 더 심하다", "산후에 땀을 과다하게 흘리는 것은 産後三急 중 하나이다", "자한은 陰虛內熱, 도한은 氣虛로 衛陽이 부족해서 생긴다"], "a": [4], "e": ["O|益氣, 養血, 斂汗", "O|도한", "O|자한", "O|三急 – 구토·도한·설사", "X|반대 – 자한은 氣虛(表虛), 도한은 陰虛內熱"], "g": 1, "rel": ["산후자한 vs 산후도한|産後自汗"]}, {"id": "q13-18", "s": "산후자한·도한 변증", "p": 23, "q": "가장 적절한 처방은?", "o": ["黃芪湯", "百合固金湯", "玉屛風散 단독 去 黃芪", "當歸六黃湯", "生脈散 加 牡蠣 浮小麥"], "a": [0], "e": ["O|氣虛型 – 補氣固表, 和營止汗 (麻黃根湯도 가능)", "X|허로 음허형", "X|해당 없음", "X|해당 없음", "X|陰虛型"], "c": "산후 땀이 비 오듯 흐르며 그치지 않고 움직이면 더 심하다. 머리에서 땀이 나고 惡風하며 얼굴이 창백하고 숨이 가쁘다. 舌淡 苔薄白 脈虛弱.", "rel": ["산후자한 vs 산후도한|産後自汗"]}, {"id": "q13-19", "s": "산후부종", "p": 24, "q": "산후부종에 대한 설명으로 옳지 않은 것은?", "o": ["신증후군 등 저알부민 상태는 산후부종과 무관하다", "현대의학적 원인으로 영양부족, 빈혈, 임신 고혈압증 등이 있다", "병인은 脾虛, 腎虛, 血虛氣滯, 敗血流注이다", "기본 치법은 利水行水이다", "부종지수(Edema Index) 0.35 이상이면 진단한다"], "a": [0], "e": ["X|형광펜 – 원인에 포함", "O|형광펜", "O|병인", "O|치법", "O|진단 기준"]}, {"id": "q13-20", "s": "산후부종 변증", "p": 26, "q": "산후부종 변증형과 처방의 연결로 옳은 것은?", "o": ["脾虛型 – 腎氣丸", "血虛氣滯型 – 小調中湯 加 枳殼 益母草", "腎虛型 – 四君子湯 加 蒼朮", "血虛氣滯型 – 小調經散", "敗血流注型 – 小調中湯"], "a": [1], "e": ["X|脾虛型은 四君子湯 加 蒼朮, 利水益氣湯, 補中利水湯", "O|형광펜", "X|腎虛型은 腎氣丸", "X|반대", "X|敗血流注型은 小調經散 加 益母草 枳殼 車前子"], "g": 1, "rel": ["산후부종 4형|血虛氣滯型"]}, {"id": "q13-21", "s": "산후부종 변증", "p": 25, "q": "치법과 처방으로 옳은 것은?", "o": ["益血理氣 – 小調中湯", "補腎固澁 – 鞏提丸", "溫補腎陽, 化氣行水 – 腎氣丸", "健脾利水 – 補中利水湯", "和血化瘀 – 小調經散"], "a": [2], "e": ["X|血虛氣滯型", "X|소변빈삭 신허형", "O|腎虛型", "X|脾虛型", "X|敗血流注型"], "c": "산후 사지와 전신이 붓는데 특히 다리가 심하고 누르면 진흙처럼 함몰되어 올라오지 않는다. 허리가 시큰하고 다리에 힘이 없으며 소변이 잘 나오지 않는다. 舌淡 苔白滑 脈沈遲.", "rel": ["산후부종 4형|腎虛型"]}, {"id": "q13-22", "s": "유방·모유", "p": 29, "q": "모유수유가 영아에게 미치는 장점으로 옳지 않은 것은?", "o": ["모유 속 철분은 생체이용률이 높아 빈혈 발생이 적다", "각종 면역물질과 항체를 포함해 감염 질환 발생을 현저히 줄인다", "중추신경계 발달에 중요한 콜레스테롤과 DHA가 풍부하다", "엄마의 음식 섭취에 따라 단백질·미량원소 함량이 크게 변한다", "영아 돌연사 증후군이나 비만증 발생이 줄어든다"], "a": [3], "e": ["O|PPT", "O|형광펜", "O|PPT", "X|엄마 음식 섭취와 상관없이 일정", "O|PPT"], "g": 1}, {"id": "q13-23", "s": "유방·모유", "p": 30, "q": "모유수유가 산모에게 미치는 장점으로 옳지 않은 것은?", "o": ["프로락틴이 배란을 억제해 피임 효과가 있다", "칼슘 대사를 억제해 골다공증이 증가한다", "프로락틴은 모성애를 자극하고 산후 우울증을 감소시킨다", "유방암, 난소암 발생 빈도가 낮아진다", "옥시토신 분비로 자궁을 수축시켜 산후 출혈을 예방한다"], "a": [1], "e": ["O|PPT", "X|칼슘 대사를 촉진해 골다공증 발생이 줄어든다", "O|PPT", "O|PPT", "O|PPT (기출)"], "g": 1}, {"id": "q13-24", "s": "유방·모유", "p": 30, "q": "수유의 내분비와 초유에 대한 설명으로 옳은 것은?", "o": ["프로락틴은 분만 후에 처음 증가하기 시작한다", "모유수유의 이상적 시기는 출생 24시간 이후다", "초유는 성숙유보다 당과 지방이 풍부하다", "임신 중 프로락틴의 유방 작용은 태반의 황체호르몬에 의해 억제된다", "성숙유는 분만 3일 후부터 나온다"], "a": [3], "e": ["X|임신 중에 이미 매우 높음", "X|출생 직후 30분~1시간 이내", "X|면역 성분·무기질·아미노산 풍부, 당·지방 적음", "O|태반 만출 → 황체호르몬 급감 → 젖 분비 시작", "X|분만 2주 후부터 성숙유"]}, {"id": "q13-25", "s": "유방·모유", "p": 31, "q": "유방 울혈, 젖샘관 막힘, 유방염에 대한 설명으로 옳지 않은 것은?", "o": ["유방염 항생제 치료는 최소 10~14일 지속한다", "유방염이 생기면 모유수유를 즉시 중단한다", "유방염은 대개 출산 첫 주 이후 발생하며 황색포도알균·대장균이 흔하다", "유방울혈 시 37.8~39℃ 체온상승이 4~16시간 있을 수 있다", "유방울혈은 정상적인 유즙분비의 전조이며 동반 감염 여부를 확인해야 한다"], "a": [1], "e": ["O|PPT", "X|화농 전 빨리 항생제, 모유수유는 계속한다", "O|PPT", "O|PPT", "O|PPT"], "rel": ["유방울혈 vs 젖샘관 막힘 vs 유방염|발병"]}, {"id": "q13-26", "s": "결유", "p": 33, "q": "결유의 병인과 변증 요점으로 옳은 것은?", "o": ["脾虛와 腎虛 – 소변 양상으로 변증", "氣血 化源 부족(虛證)과 肝氣鬱結(實證) – 유방이 붓고 아픈지와 유즙의 점도로 변증", "외감과 내상 – 오한 유무로 변증", "痰濕과 食積 – 대변 양상으로 변증", "血瘀와 熱毒 – 발열 유무로 변증"], "a": [1], "e": ["X|해당 없음", "O|유방은 陽明胃經, 유두는 厥陰肝經, 유즙 내원은 中焦 脾胃 (형광펜)", "X|해당 없음", "X|해당 없음", "X|해당 없음"], "rel": ["결유 2형 + 침구|氣血虛弱型"]}, {"id": "q13-27", "s": "결유 변증", "p": 34, "q": "이 환자의 처방과 침구 취혈로 옳은 것은?", "o": ["猪蹄湯 – 光明, 足臨泣", "下乳通泉散 – 膻中, 乳根, 少澤, 內關, 太衝", "通乳丹 – 肩井, 光明, 足臨泣", "通乳丹 – 膻中, 乳根, 脾兪, 足三里", "逍遙散 – 期門"], "a": [3], "e": ["X|回乳 혈", "X|肝鬱氣滯型", "X|유즙자출 간경울열형 혈", "O|氣血虛弱型 – 補氣養血, 增液通絡 (猪蹄湯도 가능)", "X|肝鬱氣滯 배혈"], "c": "산후 유즙이 적고 묽으며 유방이 부드럽고 팽창감이 없다. 얼굴에 화색이 적고 피곤하며 식욕이 없다. 舌淡 少苔 脈細弱.", "g": 1, "r": 1, "rel": ["결유 2형 + 침구|氣血虛弱型"]}, {"id": "q13-28", "s": "결유 변증", "p": 35, "q": "이 환자의 침구 취혈에 포함되는 것을 모두 고르시오.", "o": ["太衝", "脾兪", "內關", "少澤", "期門"], "a": [0, 2, 3, 4], "e": ["O|主穴", "X|氣血虛弱型 主穴", "O|主穴", "O|主穴 (膻中, 乳根과 함께)", "O|胸脇 그득할 때 배혈"], "c": "산후 유즙이 매우 적고 진하며 유방이 불어 단단하고 아프다. 정서적으로 우울하며 가슴과 옆구리가 그득하고 답답하다. 苔薄黃 脈弦.", "t": "m", "r": 1, "rel": ["결유 2형 + 침구|肝鬱氣滯型"]}, {"id": "q13-29", "s": "유즙자출", "p": 37, "q": "産後乳汁自出에 해당하는 것은?", "o": ["젖을 끊을 시기가 되었는데 유즙이 넘치는 것", "기혈이 충족해 유방이 가득 차서 유출되는 것", "수유 시간이 되어 유즙이 흘러나오는 것", "아직 수유하지 않았는데 젖이 外溢하는 것", "산후 영아가 빨지 않아도 기허로 묽은 유즙이 저절로 조금씩 나오는 것"], "a": [4], "e": ["X|생리적 – 해당 X", "X|생리적 – 해당 X", "X|생리적", "X|생리적 – 해당 X", "O|乳汁自出 (= 漏乳)"]}, {"id": "q13-30", "s": "유즙자출 변증", "p": 38, "q": "처방과 침구 主穴로 옳은 것은?", "o": ["免懷湯 – 光明, 足臨泣", "補中益氣湯 加 五味子 芡實 – 氣海, 關元 灸", "下乳通泉散 – 少澤", "八珍湯 去 川芎 加 黃芪 五味子 芡實 – 脾兪, 胃兪, 膻中", "丹梔逍遙散 去 生薑 薄荷 加 生地黃 夏枯草 牡蠣 – 肩井, 光明, 足臨泣, 太衝, 內關"], "a": [4], "e": ["X|回乳", "X|氣血虛弱型 + 神疲氣短", "X|결유 간울기체형", "X|氣血虛弱型", "O|肝經鬱熱型 – 疏肝解鬱, 淸熱斂乳 (외워주세요)"], "c": "산후 진한 유즙이 소량씩 저절로 나오고 유방이 팽팽하게 붓고 아프다. 우울하고 속이 갑갑하며 화를 잘 내고 입이 쓰다. 舌紅 苔薄黃 脈弦數.", "g": 1, "r": 1, "rel": ["유즙자출 2형 + 침구|肝經鬱熱型"]}, {"id": "q13-31", "s": "유즙자출", "p": 39, "q": "回乳(단유)에 대한 설명으로 옳지 않은 것은?", "o": ["麥芽煎(炒麥芽)을 쓴다", "免懷湯에 炒麥芽를 더한다", "光明, 足臨泣을 매일 1회 취혈한다", "朴硝 120g을 거즈에 싸서 양측 유방에 外敷한다", "단유 목적으로 브로모크립틴 사용을 적극 권고한다"], "a": [4], "e": ["O|回乳", "O|免懷湯 = 紅花 赤芍藥 當歸尾 川牛膝", "O|침구", "O|외부법", "X|저혈압·뇌졸중 등 합병증으로 단유 목적 사용은 권고하지 않음"]}, {"id": "q13-32", "s": "유옹", "p": 40, "q": "外吹乳癰과 內吹乳癰의 비교로 옳지 않은 것은?", "o": ["外吹乳癰은 진행이 빠르고 배농 후 대부분 치유된다", "外吹乳癰은 산후 1개월이 지나지 않은 초산부에 생긴다", "內吹乳癰이 가장 흔하다", "內吹乳癰은 임신 말기 임신부에 胎氣旺盛으로 上衝하여 생긴다", "內吹乳癰은 진행이 느리고 瘡口가 아무는 것이 어렵다"], "a": [2], "e": ["O|표", "O|표", "X|外吹乳癰이 가장 흔함", "O|표", "O|표"], "g": 1, "rel": ["外吹乳癰 vs 內吹乳癰|발병 시기"]}, {"id": "q13-33", "s": "유옹", "p": 40, "q": "乳癰에 대한 설명으로 옳지 않은 것은?", "o": ["유즙 축적 원인은 肝鬱, 胃熱, 感染邪毒, 젖 말리는 과정의 이상이다", "화농성 유선염은 분만 1주 이전에는 드물고 3~4주까지는 잘 나타나지 않는다", "주요 원인은 유즙의 축적이다", "울체성 유선염(젖몸살)은 수유를 반드시 중지해야 한다", "환부 파동성이 있으면 농양으로 진단할 수 있다"], "a": [3], "e": ["O|병인", "O|중요", "O|병인", "X|수유 중지는 필요하지 않고 유즙 배출이 치료에 도움", "O|진단"]}, {"id": "q13-34", "s": "유옹 변증", "p": 41, "q": "치법과 처방으로 옳은 것은?", "o": ["疏肝淸胃, 通乳散結 – 瓜蔞牛蒡子湯 加 蒲公英 當歸 漏蘆 赤芍藥", "疏肝淸胃 兼 安胎 – 逍遙散 加 蘇梗 蒲公英 全瓜蔞", "托裏透膿 – 托裏消毒散", "疏肝解鬱 通絡下乳 – 下乳通泉散", "補氣養血 – 通乳丹"], "a": [0], "e": ["O|肝鬱胃熱型 (加味芷貝散도 가능)", "X|內吹乳癰", "X|熱毒內盛型 (仙方活命飮)", "X|결유", "X|결유"], "c": "수유부가 젖을 잘 짜내지 못해 유즙이 축적되어 유방이 붓고 단단해지며 아파 손을 못 대게 한다. 피부색은 약간 붉고 오한·발열이 있으며 갈증과 변비가 있다. 苔薄黃 脈弦數.", "g": 1, "rel": ["유옹 2형|肝鬱胃熱型"]}, {"id": "q13-35", "s": "유옹", "p": 43, "q": "乳癰의 예방과 조리로 옳지 않은 것은?", "o": ["젖을 뗄 때는 수유를 갑자기 중단한다", "수유 1주일 내 생긴 유두 열상은 신속히 치료한다", "유아가 젖을 물고 잠들지 않도록 한다", "유두를 청결히 관리하고 함몰유두는 교정한다", "규칙적으로 수유해 유즙이 축적되지 않게 한다"], "a": [0], "e": ["X|갑자기 중단하지 않아야 한다", "O|예방 (참기름·난황유)", "O|예방 (유아 구강위생)", "O|예방", "O|예방"], "g": 1}]};
+let quizState={},qmemos={},qmCol=null,qStarOnly=false,quizTimer=null;
+try{quizState=JSON.parse(localStorage.getItem("sangwa-quiz")||"{}")}catch(e){}
+try{qmemos=JSON.parse(localStorage.getItem("sangwa-qmemos")||"{}")}catch(e){}
+async function syncLoad(){
+  if(!window.claude){setSync("메모·별표는 이 기기(브라우저)에 저장돼요",false);return}
+  setSync("계정과 연결 중…",false);
+  try{
+    const db=await window.claude?.use?.("db"); const user=await window.claude?.use?.("user");
+    const uid=user?await user.id():null;
+    if(!db||!uid){setSync(!db?"계정 저장을 쓸 수 없어 이 기기에만 저장 중":"로그인 정보를 못 받아 이 기기에만 저장 중",true);return}
+    memoCol=db.collection("data/users/"+uid);
+    const snap=await memoCol.get();
+    const remote={}; let remoteStars=null;
+    snap.docs.forEach(d=>{if(d.id==="_stars"){const ids=d.data()?.ids;if(Array.isArray(ids))remoteStars=ids;return}
+      if(d.id==="_quiz"){try{const rq=JSON.parse(d.data()?.data||"{}");for(const k in rq){if(!(k in quizState))quizState[k]=rq[k]}}catch(e){}return}
+      const t=d.data()?.text; if(typeof t==="string") remote[d.id]=t});
+    /* 이 기기에만 있던 메모는 계정으로 올리고, 계정에 있는 메모는 이 기기로 받기 */
+    for(const k of Object.keys(memos)){ if(!(k in remote) && memos[k]) { try{await memoCol.doc(k).set({text:memos[k]})}catch(e){} } }
+    for(const k of Object.keys(remote)){ if(!(k in timers)) memos[k]=remote[k] }
+    const merged=new Set([...(remoteStars||[]),...stars]);
+    if(!remoteStars || merged.size!==remoteStars.length){ try{await memoCol.doc("_stars").set({ids:[...merged]})}catch(e){} }
+    stars=merged;
+    try{localStorage.setItem("sangwa-quiz",JSON.stringify(quizState))}catch(e){} if(Object.keys(quizState).length){try{await memoCol.doc("_quiz").set({data:JSON.stringify(quizState)})}catch(e){}}
+    try{qmCol=db.collection("qmemos");const qs=await qmCol.get();const rem={};qs.docs.forEach(d=>{const t=d.data()?.text;if(typeof t==="string")rem[d.id]=t});
+      for(const k of Object.keys(qmemos)){if(!(k in rem)&&qmemos[k]){try{await qmCol.doc(k).set({text:qmemos[k]})}catch(e){}}}
+      for(const k of Object.keys(rem)){if(!(k in timers))qmemos[k]=rem[k]}
+      try{localStorage.setItem("sangwa-qmemos",JSON.stringify(qmemos))}catch(e){}}catch(e){qmCol=null}
+    if(mode==="quiz")renderQuiz(); if(mode==="expl")renderExpl(); if(mode==="table")renderTables();
+    saveLocal(); try{localStorage.setItem("sangwa-stars",JSON.stringify([...stars]))}catch(e){} render(); setSync("계정과 동기화됨 · 다른 기기와 메모 공유 중",false);
+  }catch(e){memoCol=null; setSync("계정 연결 실패("+(e&&e.code||"오류")+") · 이 기기에만 저장 중",true)}
+}
+function setSync(t,bad){$("sync-msg").textContent=t;$("sync").classList.toggle("bad",bad);$("sync-retry").hidden=!bad}
+$("sync-retry").addEventListener("click",async()=>{
+  try{const pm=await window.claude?.use?.("permissions"); if(pm){const r=await pm.request(["db","user"]); if(r&&(r.db==="denied"||r.user==="denied")){try{await pm.manage()}catch(e){}}}}catch(e){}
+  syncLoad();
+});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!memoCol)syncLoad()});
+syncLoad();
+function showMemo(){const t=$("memo"); if(document.activeElement!==t) t.value=memos[curKey]||""}
+function setState(s){$("memo-state").textContent=s}
+function saveMemo(k,v,st){
+  memos[k]=v; saveLocal(); st("저장 중…");
+  clearTimeout(timers[k]);
+  timers[k]=setTimeout(async()=>{
+    if(memoCol){try{await memoCol.doc(k).set({text:v});st("저장됨")}catch(err){st("이 기기에만 저장됨")}}
+    else st("이 기기에만 저장됨");
+    delete timers[k];
+  },700);
+}
+$("memo").addEventListener("input",e=>saveMemo(curKey,e.target.value,setState));
+$("list").addEventListener("input",e=>{
+  const t=e.target.closest(".rm-in"); if(!t)return;
+  const st=t.nextElementSibling; saveMemo(t.dataset.k,t.value,s=>{st.textContent=s});
+});
+
+function esc(s){return String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[m])}
+function renderList(){
+  const hide=$("hide-ans").checked; $("list").classList.toggle("hiding",hide);
+  if(!list().length){$("list").innerHTML='<li class="empty">별표한 카드가 없습니다.</li>';return}
+  $("list").innerHTML=list().map((i,n)=>{const c=CARDS[i];
+    const q=c.qa?rb(c.q):`<b>${rb(c.type.split(" ")[0])}</b> · ${c.sx} <span class="meta">(${rb(c.tg)})</span>`;
+    const a=c.qa?rb(c.a.replace(/<br>/g," ")):c.rx.map(r=>c.hl?`<mark>${rb(r[0])}</mark>`:rb(r[0])).join(" / ");
+    const m=`<div class="rm-wrap mbox"><button class="mrev" type="button">암기법 보기</button><textarea class="rm-in" data-k="${c.k}" rows="2" aria-label="${n+1}번 암기법 메모" placeholder="암기법 메모">${esc(memos[c.k]||"")}</textarea><span class="memo-state"></span></div>`;
+    return `<li class="row" data-p="${n}"><span class="n">${n+1}<button class="rstar" type="button" data-k="${c.k}" aria-pressed="${stars.has(c.k)}" aria-label="별표">${stars.has(c.k)?"★":"☆"}</button></span><span class="meta">${c.cc} · ${c.qa?rb(c.tag):"처방"}</span><div class="rq">${q}</div><div class="ra${hide?" hid":""}">${a}</div>${m}</li>`}).join("");
+}
+$("list").addEventListener("click",e=>{
+  const st=e.target.closest(".rstar"); if(st){toggleStar(st.dataset.k);renderList();return}
+  const ra=e.target.closest(".ra"); if(ra&&$("hide-ans").checked){ra.classList.toggle("hid")}
+});
+$("hide-ans").addEventListener("change",renderList);
+const scrollMem={};
+function setMode(m){scrollMem[mode+"|"+filter]=window.scrollY;mode=m;$("cardview").style.display=m==="card"?"flex":"none";$("listview").hidden=m!=="list";$("tableview").hidden=m!=="table";$("quizview").hidden=m!=="quiz";$("explview").hidden=m!=="expl";
+  document.body.classList.toggle("tmode",m==="table"||m==="quiz"||m==="expl");
+  ["card","list","table","quiz","expl"].forEach(x=>$("m-"+x).setAttribute("aria-pressed",m===x));
+  if(m==="list")renderList(); if(m==="table")renderTables(); if(m==="quiz")renderQuiz(); if(m==="expl")renderExpl();
+  const y=scrollMem[m+"|"+filter]||0; requestAnimationFrame(()=>window.scrollTo(0,y))}
+$("m-table").addEventListener("click",()=>setMode("table"));
+$("star").addEventListener("click",()=>{const c=CARDS[list()[pos]];toggleStar(c.k);
+  if(starOnly&&!stars.has(c.k)){render()}else{$("star").textContent=stars.has(c.k)?"★":"☆";$("star").setAttribute("aria-pressed",stars.has(c.k))}});
+$("f-star").addEventListener("click",()=>{starOnly=!starOnly;$("f-star").setAttribute("aria-pressed",starOnly);pos=0;render()});
+$("m-card").addEventListener("click",()=>setMode("card"));
+$("m-list").addEventListener("click",()=>setMode("list"));
+
+function setMemoView(v){document.body.classList.toggle("memo-tap",v==="tap");
+  $("v-show").setAttribute("aria-pressed",v!=="tap");$("v-tap").setAttribute("aria-pressed",v==="tap");
+  document.querySelectorAll(".mbox.open").forEach(x=>x.classList.remove("open"));
+  try{localStorage.setItem("sangwa-memoview",v)}catch(e){}}
+$("v-show").addEventListener("click",()=>setMemoView("show"));
+$("v-tap").addEventListener("click",()=>setMemoView("tap"));
+document.addEventListener("click",e=>{const b=e.target.closest(".mrev");if(b){b.parentElement.classList.add("open");const t=b.parentElement.querySelector("textarea");t&&t.focus({preventScroll:true})}});
+try{if(localStorage.getItem("sangwa-memoview")==="tap")setMemoView("tap")}catch(e){}
+$("export").addEventListener("click",()=>{
+  const data={memos:Object.fromEntries(Object.entries(memos).filter(([k,v])=>v)),stars:[...stars]};
+  const txt="[산과 플래시카드 메모]\n"+JSON.stringify(data);
+  const box=$("export-box"); box.value=txt; $("export-wrap").hidden=false;
+  const done=m=>{$("export-msg").textContent=m};
+  try{navigator.clipboard.writeText(txt).then(()=>done("복사했습니다. 대화창에 붙여넣어 주세요."),()=>{box.focus();box.select();done("자동 복사가 안 돼서 아래 글을 전체 선택해 두었습니다. 복사해서 붙여넣어 주세요.")})}
+  catch(e){box.focus();box.select();done("아래 글을 복사해서 붙여넣어 주세요.")}
+});
+const TABLES=[
+ {g:"9",title:"골반 협착 3부위",head:["부위","진단 기준","특징"],rows:[
+  ["골반 입구","전후경 ≤10cm 또는 가로직경 ≤12cm<br>임상: 빗앞뒤지름 ≤11.5cm (전후경보다 1.5cm 김)","조기 양막파수·비정상 태위 가능성↑<br>진통 시작 전·후에도 선진부가 못 내려옴"],
+  ["중간 골반","<span class=\"red\">가시사이거리 + 후방시상거리 < 13.5cm</span><br>(정상 10.5 + 5 = 15.5cm)","입구협착보다 더 많이 발생<br>태아하강 정지 → 중위겸자분만 어려움, 제왕절개↑<br>수기로 측정 불가"],
+  ["바깥 골반","궁둥뼈결절사이거리 ≤8cm","중간골반협착 없이 단독은 드묾<br>심한 난산은 어렵지만 회음부 열상"]]},
+ {"g": "9", "title": "생식기 연조직 이상 · 종양과 임신", "note": "자궁목 이상 ♥ · 자궁전위의 이상 ♥ 표시도 있지만 세부 내용이 회색 글씨라 제외", "head": ["구분", "내용"], "rows": [["외음부의 이상", "외음부 폐쇄, ♥외음부 부종, 외음부 염증성 병변, 뾰족콘딜로마(condyloma acuminata)"], ["질의 이상", "질의 횡중격, 질의 협착, 질의 폐쇄 ♥등"], ["자궁근종 – 크기·변성", "임신 후 크기 빠르게 증가, 변성 쉽게 보임 · ♥분만 후 혈액 운행 급감 → 변성 쉽게 나타남 · ♥임신 중 성장은 예측 불가 · 자궁후굴·감돈 → 요도 압박 → 요저류, 배뇨곤란"], ["자궁근종 – 임신·분만", "♥태반 착상 부위가 근종 인접·근종 위 → 태반조기박리, 유산, 조기진통↑ · 수축력 미약 → 분만 지연, 감돈 시 난산·제왕절개↑ · 태반 박리 어려움, 감염 · ♥수축력 미약 → 산후출혈"], ["♥자궁내막증", "임신 중 심하고 활동성인 자궁내막증은 드묾 · 자궁내막낭종 파열은 통증 심함 (신우염, 급성 충수돌기염, 난관임신과 구분 어려움) · 대부분 합병증 없이 임신·분만"], ["난소종양", "♥양성은 빈번하지만 일반적으로 임신에 영향 X · 악성은 염전·경색, 질식분만 방해 · 가장 빈번하고 중증인 합병증은 염전 (임신 첫 3개월에 가장 많음) · 5cm 미만 관찰, 5~10cm 단순성은 관찰 / 중격·결절 있으면 제거 · 악성 의심 시 수술 미루지 않음"]]},
+ {g:"9",title:"난산 3형",note:"<span class=\"red\">기허와 혈허는 증상이 비슷 → 혈허는 (산후)출혈 상황이 함께 동반</span>",head:["변증형","자궁수축","핵심 증상","舌 · 苔 · 脈","처방"],rows:[
+  ["<mark>氣虛型</mark>","규칙적이나 연약·무력, 수축 짧고 간헐 김","분만 지연, 기력 소모","淡胖 · 薄 · 虛軟無力","<mark>獨蔘湯, 崔生如意散</mark>"],
+  ["<mark>血虛型</mark>","수축력 미약","태막 먼저 파열·분만 전 출혈, 어지럽고 심장 박동 급함","淡 · 薄 · 細數無力","<mark>蔡松汀難産方, 保産無憂散</mark>"],
+  ["<mark>氣滯型</mark>","<mark>강해도 극성·대칭성·규칙성 결여</mark> (부조화성 자궁수축)","정신적 억울·긴장, 복부 팽창 심하고 손을 못 대게 함","苔 薄 · 弦","<mark>舒氣散 合 崔生飮, 崔生順氣飮</mark>"]]},
+ {g:"9",title:"포의불하 3형",note:"정의: 태아 만출 후 30분이 지나도 태반이 배출되지 않음 · 패혈옹체형은 시험에 잘 안 낸다고 하심",head:["변증형","복통","오로","舌 · 苔 · 脈","처방"],rows:[
+  ["<mark>氣虛不運型</mark>","복부 팽창·통증 없음","아주 많고 묽고 색 연함","淡不華 · 薄白 · 細軟無力","<mark>補中益氣湯 合 生化湯, 加蔘生化湯</mark>"],
+  ["<mark>寒凝血滯型</mark>","아파서 손을 못 대게 함","아주 적거나 많고 덩어리, 암홍색","黯 · 薄白 · 弦緊","<mark>黑神散 合 桃紅四物湯</mark>"],
+  ["<mark>敗血壅滯型</mark>","아랫배 팽창·단단, 손을 못 대게 함, 흉협 그득","—","黯滯 · 薄 · 弦澁","<mark>奪命散 合 生化湯</mark>"]]},
+ {g:"9",title:"산후 三病·三衝·三急·三審·三禁",head:["이름","출전","구성","포인트"],rows:[
+  ["<mark>産後三病</mark>","金匱要略","<span class=\"red\"><mark>痙</mark>(筋病) · <mark>鬱冒</mark>(神病) · <mark>大便難</mark>(液病)</span>","모두 <span class=\"red\"><mark>亡血傷津</mark></span> 상황에서 발생 · <span class=\"red\">기말 출제 예정 · 원문 빈칸 가능</span>"],
+  ["<mark>産後三衝</mark>","張氏醫通","<span class=\"red\"><mark>衝心 · 衝胃 · 衝肺</mark></span>","<span class=\"red\">敗血(<mark>瘀血)이 上衝</mark></span>한 위급증<br>예후: 衝心 十難救一 / 衝胃 五死五生 / 衝肺 十全一二"],
+  ["<mark>産後三急</mark>","張氏醫通","<span class=\"red\"><mark>嘔吐 · 盜汗 · 泄瀉</mark></span>","三者并見必危 (진액 손상 → 陽氣 虛脫)"],
+  ["<mark>産後三審</mark>","張氏醫通","<span class=\"red\">소복통 → 오로 / 대변 → 진액 / 유즙·음식 → 위기</span>","四診八綱 외에 고려하는 <mark>세 가지 필수 문진</mark> <span class=\"red\">(중요)</span>"],
+  ["産後三禁","景岳全書·婦人規","<span class=\"blue\">禁汗 · 禁下 · 禁利小便</span>","작년 강조 · 산후 섭생 원칙: 適寒溫, 愼起居, 調情志, 節飮食, 禁房事"]]},
+ {"g": "9", "title": "産後三衝 증상 · 예후", "note": "♥敗血이 上衝한 위급증 · 출전 《張氏醫通》", "head": ["구분", "증상", "원문", "예후"], "rows": [["♥衝心", "춤추고 노래하고 웃고 화내고 놀라고 담 넘고 깨물고 치는 정신 착란", "或歌舞談笑, 或怒驚坐臥, 甚者踰墻上房, 口咬拳打… 此敗血衝心", "♥♥十難救一 (10명 중 1명 구하기 힘듦)"], ["♥衝胃", "더부룩하고 소화 안 되며 구역, 배가 빵빵하면서 아픔", "若飽悶嘔惡, 腹滿脹痛者, 曰衝胃", "♥♥五死五生 (반은 살고 반은 죽음)"], ["♥衝肺", "얼굴이 빨개지면서 구역, 죽을 것 같은 느낌", "若面赤嘔逆欲死, 曰衝肺", "♥十全一二 (10명 중 1~2명 삶)"]]},
+ {"g": "9", "title": "산후병의 특징 · 진단 · 치료 원칙", "head": ["항목", "내용"], "rows": [["♥♥특징", "多虛 · 多瘀 – 원기 손상·기혈 부족으로 百脈空虛 → 虛證 / 胞宮에 瘀血 응체, 舊血 제거 X → 瘀證"], ["발병기전", "① 衝任·胞脈 손상, 출혈 과다 → 亡血傷津 ② 瘀血 阻滯 → 敗血 妄行, 新血 不歸經 ③ 正氣虛 → 邪氣 침범, 六淫·음식 不節·房勞 → 營衛不調, 氣血不和"], ["진단", "四診八綱 + ♥産後三審 · 분만 상황, 체질, 설맥, 산전·산후 병력 · 산전 子腫·子冒·子癎, 분만 방식·분만 손상"], ["원칙", "多虛·多瘀, ♥♥易寒 · 易熱의 특징 → 勿拘于産後, 亦勿忘于産後"], ["♥♥補虛 · 攻邪", "補虛하되 滯邪하지 않게, 攻邪하되 傷正하지 않게"], ["위주 치법", "♥♥扶正祛邪化瘀法 · 처방·약물 선택 시 반드시 氣血 고려"], ["치법별 주의", "♥淸熱 → 寒涼이 과하지 않게 · ♥散寒 → 溫燥가 과하지 않게 · ♥開鬱 → 耗散이 과하지 않게 · ♥消導 → 반드시 扶脾를 겸함"]]},
+ {"g": "10", "title": "오로의 변화", "head": ["항목", "내용"], "rows": [["구성", "♥♥적혈구, 탈락막, 상피세포, 박테리아 등"], ["분리 부위", "♥태반과 융모막의 분리는 자궁내막의 스펀지층(상단부)"], ["탈락막", "♥바닥쪽 탈락막은 분만 2~3일에 2층 → 표층은 오로로 배출, 자궁내막샘이 남은 아래층은 새 자궁내막 생성"], ["적색오로 (lochia rubra)", "♥분만 후 3~4일, 혈액이 섞인 적색"], ["장액성 오로 (lochia serosa)", "♥22~27일 (실제로는 다양, 분만 10주까지도)"], ["백색오로 (lochia alba)", "♥백혈구가 섞여 옅은 노란색"], ["지속 기간", "♥평균 4주 (27일) 정도"]]},
+ {g:"10",title:"오로부절 vs 오로불하",head:["구분","정의","포인트","변증형"],rows:[
+  ["오로부절<br>惡露不絶","혈액이 섞인 오로가 3주를 초과해도 조금씩 흐르며 멎지 않음","이명 惡露不止·惡露不盡<br>惡露不盡 최초 金匱要略, 惡露不絶 外臺秘要","氣虛 · 血熱 · 血瘀"],
+  ["오로불하<br>惡露不下","태반 만출 후 자궁 내 잔류혈이 정체하여 전혀 안 나오거나 소량 + 아랫배 통증","소량 나와도 복통·기타 증상 없으면 오로불하 X<br>잔류혈은 보통 2~3주 이내 모두 배출","氣滯 · 血瘀 · 血虛"]]},
+ {"g": "10", "title": "오로부절 – 만기 출혈 원인 (현대의학)", "note": "작년 야마 \"꼭 알아두기\"", "head": ["원인", "내용"], "rows": [["①", "♥♥♥태반이나 태반편의 잔류 (40%, 가장 많음)"], ["②", "♥♥♥회음 절개 부위의 혈종"], ["③", "♥♥♥임신성 고혈압 및 ♥♥팽창된 자궁 (다태아, 4kg 이상 거대아, ♥양수과다)"], ["④", "♥♥골반강의 감염이나 ♥산후 자궁복구의 불량"], ["주의", "♥오로가 소량 배출되며 장기간 낫지 않으면 융모상피암 가능성 → hCG, 조직검사"]]},
+ {g:"10",title:"오로부절 3형",head:["변증형","오로 양","색 · 질 · 냄새","복통 · 전신","舌 · 苔 · 脈","처방"],rows:[
+  ["氣虛型","많음","연하고 묽음, 냄새 많지 않음","아랫배 텅 비어 내려앉음, 숨 가쁨, 창백, 목소리 힘없음","淡胖 齒痕 · 白 · 緩弱","補中益氣湯 加 鹿角膠 艾葉(炭), 當歸生薑羊肉湯, 擧元煎"],
+  ["血熱型","비교적 많음","자홍색, 끈끈, 간혹 냄새","얼굴 붉고 열, 입 건조·찬물, 변 건조, 도한","紅 · 薄黃 · 細數","保陰煎 去 黃芩 黃柏 加 阿膠 旱蓮草 烏賊骨, 兩地湯 合 二至丸"],
+  ["血瘀型","수시로 많거나 적음, 조금씩","자암색, 혈괴","아랫배 아파 손 못 대게 함, 혈괴 빠지면 완화","紫暗·瘀斑瘀點 · 白 · 沈弦","生化湯 加 蒲黃 花蕊石 益母草 三七根, 佛手散 合 失笑散 加 益母草 三七根"]]},
+ {g:"10",title:"오로불하 3형",head:["변증형","오로","복통","기타","舌 · 苔 · 脈","처방"],rows:[
+  ["氣滯型","안 나오거나 적음","그득한 느낌이 통증보다 심함","흉협 그득, 정신적 답답·억압감","舌質 정상 · 薄白 · 弦","香艾芎歸飮 加 烏藥 枳殼"],
+  ["血瘀型","적고 어두운 자색","아파 손 못 대게 함, 덩어리 촉지","—","紫黯 · 澁","生化湯 加 蒲黃 益母草"],
+  ["血虛型","안 나오거나 적고 연한 색","은은하게 아픔","창백, 어지럼, 이명, 심계","淡 · 薄白 · 虛細","聖愈湯"]]},
+ {g:"10",title:"산후복통 2형",note:"어혈로 생긴 산후복통 = 兒枕痛 · 흔히 분만 후 3~4일 이내, 오한발열 없음",head:["변증형","복통","오로","기타","舌 · 苔 · 脈","처방"],rows:[
+  ["血虛型","은은히 아프고 배가 무름, 문지르면 편함","적고 묽음","두통, 심계, 변 건조","淡紅 · 薄 · 細弱","腸寧湯, 聖愈湯, 十全大補湯, 當歸建中湯"],
+  ["血瘀型","아파 손대는 것 싫어함, 따뜻하면 약간 감소","적고 거무스레, 덩어리","안색 푸르스름, 사지 냉, 흉협 그득","黯 · 白滑 · 沈弦","生化湯 加 益母草, 散結定疼湯, 香桂散 合 失笑散"]]},
+ {"g": "10", "title": "산후복통 진단 요점", "head": ["항목", "내용"], "rows": [["병기", "血虛 → 衝任·胞脈 濡養 못함 → ♥不榮則痛 / 瘀血 → 衝任·胞脈 阻滯 → ♥不通則痛"], ["시기·양상", "♥♥흔히 분만 후 3~4일 이내 · 하복부에 강한 간헐적 동통 또는 은은한 지속 동통"], ["오한발열", "♥♥없음"], ["오로", "♥♥양상과 배출에 이상이 있음"], ["촉진", "♥하복부가 비교적 단단"], ["검사", "♥실험실 검사는 대부분 정상"], ["예후", "♥경산부에게 흔히 발생 · 체질 허약, 외사 감촉, 정서, 자궁 내 적혈과 관련"]]},
+ {g:"10",title:"산후복통 감별진단",note:"산후통(생리적)과 병적인 산후복통 구분 포함",head:["질환","특징"],rows:[
+  ["산후통 (afterpains)","생리적 · 분만 후 아랫배 경미한 진통, 자궁 복구 과정 → 점차 저절로 소실, 보통 중재 불필요 (복통이 중하거나 멎지 않으면 치료)"],
+  ["産後傷食腹痛","상식 병력, 통증 부위가 완복부, 오로 변화 없음, 대변 이상"],
+  ["産褥感染腹痛","오한·발열, 복통이 줄지 않고 손 못 대게 함, 오로 냄새 나쁨, 검사 이상"],
+  ["産後痢疾腹痛","복통+설사, 裏急後重, 대변에 적백색 농혈, 대변검사 적혈구·백혈구"]]},
+ {g:"10",title:"산욕기 감염 (PPT)",note:"절대적이지 않다고 한 교과서 표현 외에는 시험에 나옴",head:["항목","내용"],rows:[
+  ["정의","분만 후 여성 생식기의 세균감염 · 자간전증, 산과적 출혈과 함께 <mark>모성 사망 3대 원인</mark> · 산욕열 38.0℃ 이상 · 첫 24시간 이내 <mark>39.0℃ 이상 고열</mark>은 A·B군 사슬알균 골반감염"],
+  ["지속 발열","♥♥분만 후 지속적인 발열의 대부분 원인은 생식기 감염"],
+  ["감염 외 발열","호흡기 합병증(분만 후 24시간 내, 대부분 제왕절개 후) · 유방 울혈(약 15%, 대개 39℃ 넘지 않음) · 세균성 유방염 · 급성 신우신염 · 하지 혈전성정맥염"],
+  ["위험인자","<b>분만 방식이 가장 중요</b> (질식분만 후 자궁염이 상대적으로 적음) · 빈혈·영양장애는 확실하지 않은 전구요인 · ♥하부생식기 세균도 산후 감염 위험↑"],
+  ["예방 항생제","♥출산 전 예방적 항생제 투여가 많음 · ♥미국 산부인과의사협회: 제왕절개 모든 산모에 수술 직전 1회 항생제 예방투여 권장 · ♥항생제 개발로 감염 모성 사망은 감소"],
+  ["발병 부위","질식분만: 태반 부착 부위, 탈락막, 인접 자궁근층 · 제왕절개: 감염된 수술 부위 – <span class=\"red\">자궁 경부와 질에 상재하던 세균이 분만 도중이나 산욕기에 양수 내에 침입하여 손상된 자궁조직으로 침투</span> · 골반연조직염"],
+  ["진단","<span class=\"red\">발열</span>이 가장 중요 (감염 정도에 비례, 38~39℃ 이상) · 오한(10~20%)은 패혈증 의심 · 백혈구 수·악취 오로·배양은 진단에 도움 안 됨"],
+  ["치료","광범위 항생제 → 90%가 48~72시간 이내 호전 · 지속 발열 시 <span class=\"red\">치료되지 않은 골반감염의 여부를 확인</span> · 24시간 정상 체온이면 퇴원(추가 경구 항생제 불필요) · 질식분만: ampicillin + gentamicin(90%) · 제왕절개: clindamycin + gentamicin (혐기성균 포함 중요)"],
+  ["합병증","창상감염(항생제 치료 실패의 가장 흔한 원인) · 괴사근막염(드물지만 치명적) · 부속기 감염(일측성, 1~2주 이내) · 복막염(복부 경직 덜 뚜렷) · 광범위연조직염(72시간 이상 발열) · 골반농양 · 골반 혈종 · 패혈성 골반혈전정맥염"],
+  ["독성쇼크증후군","황색포도알균의 독성쇼크증후군 독소-1 → 혈관내막 손상"]]},
+ {g:"10",title:"산후발열 변증형",note:"<span class=\"red\">발열 자체가 가장 중요한 진단 기준</span> · 외감발열은 오로 정상·하복통 없음이 감별 포인트 · 감염사독은 중증이라 필요시 의과 협진",head:["변증형","발열 양상","오로","복통","舌 · 苔 · 脈","처방"],rows:[
+  ["感染邪毒型","고열+오한전율 지속, 38℃ 이상, 산후 24시간~10일","많거나 적고 어두운 자색, 악취","아파 손 못 대게 함","紅 · 黃/黃膩/乾燥 · 弦數有力","五味消毒飮 合 失笑散, 淸營湯, 解毒活血湯, 銀花解毒湯"],
+  ["血瘀發熱型","잠깐씩 오한 후 발열 (간헐적)","적고 혈괴, 어두운 자색","손 못 대게 함, 혈괴 배출 후 감소","尖邊 紫黯·瘀點瘀斑 · 弦/弦澁","桃紅消瘀湯, 生化湯, 活絡效靈丹"],
+  ["外感風寒型","오한·발열, 땀 없거나 약간, 두통·신체통, 콧물·기침","정상","없음","薄白 · 浮","荊防四物湯"],
+  ["外感風熱型","발열, 땀 조금, 바람 싫어함, 누런 가래, 인통, 갈증","정상","없음","薄黃 · 浮數","銀翹散"],
+  ["血虛發熱型","지속적 미열(고열X), 오후에 현저, 땀 나지만 오한 없음","적고 연하고 묽음","가볍게 지속","淡紅 · 虛·微數","加減一陰煎 加 黃芪 地骨皮 枸杞子, 地骨皮飮, 聖愈湯"]]},
+ {g:"10",title:"산후발열 감별진단",head:["질환","특징"],rows:[
+  ["乳癰發熱","급성 유선염 · 체온 상승(심하면 고열), 유방이 붉게 붓고 열감·통증, 심하면 화농"],
+  ["<mark>蒸乳</mark>發熱","산후 3~4일 이내 유즙분비 시작 즈음 미열 지속, 자연 소실 (<mark>생리적인 열</mark>)"],
+  ["産後痢疾發熱","습열 · 발열 + 변의 참기 어렵고 뒤가 무직, 농혈변, 항문작열감, 대변검사 백혈구·적혈구"],
+  ["産後淋證發熱","비뇨기계 감염 · 빈뇨·급박뇨, 소변 노랗거나 붉음, 배뇨통, 요검사 백혈구·적혈구"],
+  ["産後腸癰發熱","충수돌기염 · 전형적 복통 + 오심구토, McBurney's point 압통·반발통"],
+  ["産後瘧疾發熱","전형적인 학질의 발열 유형, 혈액에서 학질 원충 검출"],
+  ["産後中暑發熱","暑邪 · 계절성(한여름), 갑자기 어지럽고 답답, 심하면 의식 소실"]]},
+ {"g": "11", "title": "산후경증 · 산후탄탄 개념", "head": ["구분", "내용"], "rows": [["♥산후경증", "분만 직후·산욕기 손발 경련, 뒷목·등 강직, 입을 굳게 다물고 角弓反張 · ♥♥産後三病 중의 하나"], ["♥산후 파상풍", "창상 부위에 파상풍균(Clostridium tetani) 감염 → 경련 · 산후 위급중증, 병원 분만 보편화로 발병률 감소 · ♥얼굴을 씰룩거리며 비웃는 듯한 표정, 국소 창상 병소"], ["♥산후강직증 (tetany)", "일과성 뇌허혈, 경동맥 순환장애, 한출과다로 염소화합물 유실, 전해질 불균형, 수유로 인한 영양실조, 저칼슘혈증 → 陰血虛로 인한 경련과 유사"], ["예후", "♥♥陰血虧虛證은 비교적 가볍고 대부분 완치 · 感染邪毒證(파상풍)은 사망률 높고 예후 불량"], ["♥산후탄탄", "산후 반신불수, 손발 마비·감각 없음, 구축, 통증 못 느낌 · ♥분만 시 실혈과다 관련(血虛) · ♥중풍 편마비와 감별 · ♥黃芪桂枝五物湯"]]},
+ {g:"11",title:"산후경증 감별진단",note:"산후경증만 角弓反張이 있음 · 산후경증은 <mark>産後三病 중의 하나</mark>",head:["질환","시기 · 병력","증상","角弓反張"],rows:[
+  ["産後痙症","분만 직후나 산욕기","사지 경련, 뒷목·등 강직, 입을 굳게 다묾, 비웃는 표정 · 감염이면 국소 창상","O"],
+  ["産後子癎","분만 후 24시간 전후 다발 · 대개 산전 자간증 병력","경련+의식혼미, 고혈압·부종·단백뇨","X"],
+  ["産後癲癎發作","전간(뇌전증) 병력","갑자기 쓰러져 경련, 의식 흐림, 흰 거품, 이상한 소리 · 깨면 보통사람과 같음","X"],
+  ["産後高熱推搖","체온 현저 상승(38℃ 초과)","경련은 고열 정도에 비례, 오로 이상·복통 수반 가능","X"],
+  ["産後中風","산욕기간 중 갑자기","의식 잃고 쓰러짐, 지남력 상실, 입·눈 편측으로 기울어짐, 언어장애, 반신불수","X"],
+  ["히스테리발작","히스테리 병력","전신 근육의 지속성 강직 없음","—"]]},
+ {g:"11",title:"산후경증 2형",head:["변증형","원인 · 증상","예후","처방"],rows:[
+  ["陰血虧虛型","실혈 과다 + 대량 발한 → 갑자기 경련, 얼굴 창백","비교적 가볍고 치료하면 대부분 완치","三甲復脈湯"],
+  ["感染邪毒型","산후 파상풍 · 경련, 비웃는 표정, 뒷목 강직, 입 다묾, 角弓反張, 오한발열, 국소 창상","위급, 사망률 높고 예후 불량","玉眞散, 撮風散, 獨蔘湯"]]},
+ {g:"11",title:"산후탄탄 감별진단",note:"산후에 팔다리 감각이 없어지고 마비가 오면 산후탄탄 → 중풍으로 인한 편마비와 감별",head:["질환","원인","증상"],rows:[
+  ["産後癱瘓","血虛 (분만 시 실혈과다)","반신불수, 手足麻木不仁, 구축, 통증을 느끼지 못함, 頭暈心悖 · 의식 소실 없음"],
+  ["産後中風","—","갑자기 의식을 잃고 쓰러짐, 지남력 상실, 입·눈 편측으로 기울어짐, 언어장애, 반신불수"]]},
+ {g:"11",title:"산후 정신질환 3종",note:"임신·분만 관련 정신질환 세 가지 형태 (시험에 낼 수 있다고 하심) · PPT 전부 시험범위",head:["구분","발생률","발생 시기","경과","원인 · 위험인자","특징","치료","재발"],rows:[
+  ["<mark>산후우울감<br>postpartum blues</mark>","50~70%<br>(PPT 26~84%)","분만 후 1주 이내","1~2주 안에 회복 (10일 이내 호전)","호르몬(특히 프로게스테론) 급변","울음, 우울, 불안, 불면 등 · 산과력·사회경제력·성격과 무관","특별한 치료 불필요, 휴식, 가족의 공감","—"],
+  ["<mark>산후우울증<br>postpartum depression</mark>","8~20%<br>(<mark>3개월 이내 약 10%</mark>)","대개 4주 이내 / 증상은 4~6주에 시작, 1년까지 언제든","6개월에 점진 회복, 수년 남기도","산전 우울증, 이전 산후우울증","가족에 대한 사랑 상실, 신생아에 대한 양가감정, 자살 위험","지지 정신요법 우선 → 중등도 이상 항우울제, <span class=\"red\"><mark>SSRI 효과적</mark></span>","70%"],
+  ["<mark>산후정신병<br>postpartum psychosis</mark>","0.14~0.26%","분만 2주 이내 (본문: <mark>출산 후 1개월 이내</mark>), <mark>예고 없이 갑자기</mark>","대부분 만성 정신병으로 진행","가족력, 기존 정신질환","<mark>가장 심함</mark>, 양극성정동장애 형태, 망상·환각·병식 소실, 자해·영아 살해 위험","대부분 입원, 항정신약물·항우울제·감정조절 약물","높음 (본문: <mark>약 50%</mark>)"]]},
+ {g:"11",title:"산후 정신이상 4형",note:"분만 후 3~7일에 주로 발생, 80% 이상이 산후 4주 이내",head:["변증형","원인","핵심 증상","舌 · 苔 · 脈","처방"],rows:[
+  ["心氣虛弱形","실혈·기력 소모","심계·불안, 슬퍼 울고 싶음, 건망, 식은땀, 식욕 부진","淡 · 薄白 · 細弱","滋榮益氣茯神湯"],
+  ["心陰虧損形","혈·음액 손상 → 心神 失養","근심·두려움, 손발바닥 열, 관골 붉음, 도한, 변 굳음","紅 · 少苔 · 細數無力","二陰煎 加 석창포 용골 모려"],
+  ["瘀血乘心形","어혈 미배출, 敗血 上衝","어혈 색 어둡고 끈적, 웃고 우는 것 일정치 않음, 아랫배 부르고 아픔","暗/瘀斑 · 澁","安神生化湯 加 울금 석창포"],
+  ["痰火上擾形","근심 → 傷脾 → 痰濁이 心竅를 요란","성급·분노, 광기, 물건 훼손·위해, 얼굴·눈 붉음 (산후 정신병에 해당)","紅 · 黃膩 · 弦滑數","生鐵落飮 (朱砂 들어가 잘 안 씀)"]]},
+ {g:"11",title:"산후실면 3형",head:["변증형","핵심 증상","舌 · 苔 · 脈","처방"],rows:[
+  ["血虛形","심계, 꿈 많고 자주 깸, 피곤, 화색 없음","淡 · 薄 · 細弱","養心湯 加 야교등 진주모 / 心陰不足 天王補心丹 / 心腎不交 黃連阿膠湯"],
+  ["痰熱形","속 불편, 가슴 답답, 머리 무거움, 입 씀, 어지럼","紅 · 黃膩 · 滑數","溫膽湯"],
+  ["肝鬱形","감정 표현 못 함, 흉협 그득, 한숨, 잘 놀람","淡 · 薄白 · 弦","逍遙散"]]},
+ {g:"11",title:"산후대변난 3형",note:"산후 大便難은 虛證이 많아 苦寒通下 약을 함부로 쓰지 않음 · 감별: 치핵, 항문열상",head:["변증형","핵심 증상","舌 · 苔 · 脈","처방"],rows:[
+  ["血虛津虧型","변 건조, 복부 창통 없음, 식욕·소화 정상, 얼굴 누렇고 윤기 없음","淡紅 · 薄 · 細弱","四物湯 加 肉蓗蓉 柏子仁 生何首烏 火麻仁, 麻子仁丸 加, 滋腸五仁丸 加 當歸, 養正通幽湯"],
+  ["氣虛失運型","변의 있어도 힘만 쓰고 못 봄, 변은 단단하지 않음, 배변 후 피로","淡 · 薄白 · 虛緩","黃芪湯 加 郁李仁 杏仁 全瓜蔞, 潤燥湯, 聖愈湯 加 杏仁 郁李仁"],
+  ["陽明腑實型","변 단단, 미열, 배 그득하고 아픔, 방귀·구취 고약, 입 헒","紅 · 黃/黃燥 · 弦數","玉燭散 (사물탕 + 대황 망초 감초)"]]},
+ {g:"11",title:"산후대변난 감별진단",head:["구분","특징"],rows:[
+  ["産後大便難","배변 곤란·수일간 못 봄·변 건조하고 아픔, 식욕·소화는 정상 · 항문·회음 봉합부위 국소 이상 없음"],
+  ["치핵 · 항문열상","대부분 임신 전부터 있던 것이 임신·출산 후 가중 → 항문 검사로 유무 확인 (배제)"],
+  ["통증 · 혈종에 의한 변비","봉합부위 통증으로 힘을 못 주거나, 혈종 때문에 힘이 제대로 안 실림 (제외)"],
+  ["약물 (철분제)","복용 약물 영향 파악 · 철분제는 변비 유발, 액상보다 정제가 더 잘 일으킴"]]},
+ {g:"11",title:"산후설사 5형",note:"주된 병인 脾虛濕盛 → 調理脾胃, 祛除濕邪 · 감별: 산후 이질(변의 몹시 급함, 뒤가 무직, 적백 농혈), 항생제 관련 설사",head:["변증형","핵심 증상","舌 · 苔 · 脈","처방"],rows:[
+  ["脾胃虛弱型","소화 안 된 묽은 변, 입맛 없음, 식후 더부룩, 얼굴 누렇고 피곤","淡 · 白 · 緩弱","蔘苓白朮散"],
+  ["寒濕內盛型","묽은 설사, 배 꾸르륵·아픔, 오한발열, 두통·신체통","苔 白膩 · 浮濡緩","藿香正氣散"],
+  ["濕熱下注型","아프면 바로 설사, 노랗고 악취, 항문 작열감, 소변 적고 붉음","苔 黃厚膩 · 數","葛根芩連湯"],
+  ["食傷胃腸型","썩은 계란 같은 변, 설사 후 통증 완화, 부패한 트림","苔 垢膩 · 滑數/沈弦","保和丸"],
+  ["腎虛火衰型","새벽 설사(설사 후 편해짐), 배 시림, 하지 냉","淡 · 白 · 沈遲 細","四神丸"]]},
+ {g:"비교",title:"기간 · 시기 모음",head:["항목","기간 · 시기","주차"],rows:[
+  ["新産後","분만 후 7일 이내 (고전: 산후 1개월 이내)","9"],
+  ["産褥期","대략 6~8주","9"],
+  ["百日爲度 / 小滿月 / 大滿月","산후 100일 / 1개월 / 2개월","9"],
+  ["胞衣不下","태아 만출 후 30분이 지나도 태반 미배출","9"],
+  ["滯産","분만과정이 24시간 초과","9"],
+  ["적색오로 / 장액성 오로","분만 후 3~4일 / 22~27일","10"],
+  ["오로 지속","평균 약 4주 (평균 27일) · 정상 범주 한 달~6주","10"],
+  ["오로부절","3주를 초과해도 멎지 않음","10"],
+  ["오로불하","잔류혈은 보통 2~3주 이내 모두 배출","10"],
+  ["산후복통","흔히 분만 후 3~4일 이내","10"],
+  ["39.0℃ 이상 고열 → A·B군 사슬알균 골반감염","분만 후 첫 24시간 이내","10"],
+  ["蒸乳","산후 3~4일 유즙 분비기 미열","10"],
+  ["感染邪毒型 발열","산후 24시간~10일 이내","10"],
+  ["산후자간","분만 후 24시간 전후 다발","11"],
+  ["산후 정신이상","분만 후 3~7일, 80% 이상 산후 4주 이내","11"],
+  ["산후우울감","1주 이내 발생 → 1~2주 내 회복","11"],
+  ["산후우울증","대개 4~6주에 시작, 1년까지 언제든 · 3개월 이내 약 10%","11"],
+  ["산후정신병","2주 이내 (본문: 1개월 이내)","11"]]},
+ {g:"비교",title:"여러 병에 나오는 처방",note:"같은 처방이 어느 병의 어느 형에 쓰이는지",head:["처방","병 · 변증형"],rows:[
+  ["生化湯","포의불하 기허불운(合 補中益氣湯)·패혈옹체(合 奪命散) / 오로부절 혈어 / 오로불하 혈어 / 산후복통 혈어 / 산후발열 혈어발열 (+ 加減: 安神生化湯 – 정신이상 어혈승심)"],
+  ["聖愈湯","오로불하 혈허 / 산후복통 혈허 / 산후발열 혈허발열 / 산후대변난 기허실운(加 杏仁 郁李仁)"],
+  ["獨蔘湯","난산 기허 / 산후경증 감염사독"],
+  ["失笑散","오로부절 혈어(佛手散 合) / 산후복통 혈어(香桂散 合) / 산후발열 감염사독(五味消毒飮 合)"],
+  ["補中益氣湯","포의불하 기허불운(合 生化湯) / 오로부절 기허(加 鹿角膠 艾葉炭)"],
+  ["四物湯 계열","포의불하 한응혈체(桃紅四物湯) / 산후발열 외감풍한(荊防四物湯) / 산후대변난 혈허진휴(四物湯 加) · 양명부실(玉燭散 = 사물탕 + 대황 망초 감초)"]]},
+ {g:"비교",title:"혈허형 모아보기",head:["병","핵심 증상","舌 · 苔 · 脈","처방"],rows:[
+  ["난산 血虛","태막 먼저 파열·출혈, 수축력 미약","淡 · 薄 · 細數無力","蔡松汀難産方, 保産無憂散"],
+  ["오로불하 血虛","오로 적고 연함, 은은한 복통","淡 · 薄白 · 虛細","聖愈湯"],
+  ["산후복통 血虛","은은히 아프고 문지르면 편함","淡紅 · 薄 · 細弱","腸寧湯, 聖愈湯, 十全大補湯, 當歸建中湯"],
+  ["산후발열 血虛發熱","지속 미열, 오후 현저","淡紅 · 虛·微數","加減一陰煎 加, 地骨皮飮, 聖愈湯"],
+  ["산후탄탄 血虛","반신불수, 手足麻木不仁","淡紅 · 少苔 · 細緩無力","黃芪桂枝五物湯"],
+  ["산후실면 血虛","심계, 꿈 많고 자주 깸","淡 · 薄 · 細弱","養心湯 加 야교등 진주모"],
+  ["산후대변난 血虛津虧","변 건조, 복부 창통 없음","淡紅 · 薄 · 細弱","四物湯 加, 麻子仁丸 加, 滋腸五仁丸 加, 養正通幽湯"]]},
+ {g:"비교",title:"혈어형 모아보기",head:["병","핵심 증상","舌 · 苔 · 脈","처방"],rows:[
+  ["오로부절 血瘀","조금씩 멎지 않음, 자암색 혈괴, 혈괴 빠지면 완화","紫暗·瘀斑瘀點 · 白 · 沈弦","生化湯 加, 佛手散 合 失笑散 加"],
+  ["오로불하 血瘀","적고 어두운 자색, 덩어리 촉지","紫黯 · 澁","生化湯 加 蒲黃 益母草"],
+  ["산후복통 血瘀","손대기 싫어함, 따뜻하면 감소","黯 · 白滑 · 沈弦","生化湯 加 益母草, 散結定疼湯, 香桂散 合 失笑散"],
+  ["산후발열 血瘀發熱","간헐적 오한발열, 혈괴 배출 후 통증 감소","尖邊 紫黯 · 弦/弦澁","桃紅消瘀湯, 生化湯, 活絡效靈丹"],
+  ["정신이상 瘀血乘心","웃고 우는 것 일정치 않음, 아랫배 부르고 아픔","暗/瘀斑 · 澁","安神生化湯 加 울금 석창포"]]},
+ {g:"9",title:"기간 · 시기 모음",head:["항목","기간 · 시기"],rows:[
+  ["<mark>新産後</mark>","<span class=\"red\">분만 후 7일 이내 (고전: 산후 1개월 이내)</span>"],
+  ["<mark>産褥期</mark>","<span class=\"red\">대략 6~8주</span>"],
+  ["<mark>百日爲度 / 小滿月 / 大滿月</mark>","<span class=\"red\"><mark>산후 100일 / 1개월 / 2개월</mark></span>"],
+  ["胞衣不下","<span class=\"blue\">태아 만출 후 30분이 지나도 태반 미배출</span>"],
+  ["<mark><span class=\"blue\">滯産</span></mark>","분만과정이 24시간 초과"]]},
+ {g:"10",title:"기간 · 시기 모음",head:["항목","기간 · 시기"],rows:[
+  ["적색오로 / 장액성 오로","분만 후 3~4일 / 22~27일"],
+  ["오로 지속","평균 약 4주 (평균 27일) · 정상 범주 한 달~6주"],
+  ["오로부절","3주를 초과해도 멎지 않음"],
+  ["오로불하","잔류혈은 보통 2~3주 이내 모두 배출"],
+  ["산후복통","흔히 분만 후 3~4일 이내"],
+  ["39.0℃ 이상 고열 → A·B군 사슬알균 골반감염","<mark>분만 후 첫 24시간 이내</mark>"],
+  ["<mark>蒸乳</mark>","산후 3~4일 유즙 분비기 미열"],
+  ["感染邪毒型 발열","산후 24시간~10일 이내"]]},
+ {g:"11",title:"산후설사 감별진단",head:["구분","특징"],rows:[
+  ["産後泄瀉","배변 횟수 증가, 묽은 변(심하면 물 같은 변) · 배가 아프고 뒤가 무직할 수는 있으나 변의가 몹시 급하거나 흰 화농성 분변은 없음"],
+  ["産後痢疾","복통, 변의가 몹시 급해 참기 어렵고 뒤가 무직(裏急後重), 赤白 농혈을 쏟음"],
+  ["약물 (항생제)","설사를 유발하는 항생제가 있으므로 복용 여부 파악"]]},
+ {g:"11",title:"기간 · 시기 모음",head:["항목","기간 · 시기"],rows:[
+  ["산후자간","분만 후 24시간 전후 다발"],
+  ["산후 정신이상","분만 후 3~7일, 80% 이상 산후 4주 이내"],
+  ["산후우울감","1주 이내 발생 → 1~2주 내 회복"],
+  ["산후우울증","대개 4~6주에 시작, 1년까지 언제든 · <mark>3개월 이내 약 10%</mark>"],
+  ["산후정신병","2주 이내 (본문: <mark>1개월 이내</mark>)"]]},
+ {g:"12",title:"산후 비뇨기 3병 비교",head:["구분","정의 · 특징","배뇨량","배뇨통","소변검사","변증형"],rows:[
+  ["産後小便淋痛","尿頻, 尿急, 淋瀝, 澁痛 · 산후 6~8시간 내 회복되고 삽통이 없으면 해당 X","정상","있음 (澁痛)","백혈구, 심하면 적혈구","<span class=\"blue\">濕熱蘊結 · 腎陰虧虛 · 肝鬱氣滯</span>"],
+  ["産後小便不通","방울져 나오거나 폐색, 아랫배가 팽팽하게 아픔 · 산후 3일 내, 초산부, 滯産·수술 분만","적음 / 안 나옴","없음","이상 없음","<span class=\"blue\">氣虛 · 腎虛 · 肝鬱 · 熱瘀</span>"],
+  ["産後小便頻數·失禁","빈삭: 배뇨 횟수 증가(야간 10회 이상) / 실금: 소변이 통제 안 되고 저절로 나옴","—","—","—","<span class=\"blue\">氣虛 · 腎虛 · 産傷</span> (<mark>氣虛와 腎虛가 많음</mark>)"]]},
+ {"g": "12", "title": "산후 소변임통 개념", "head": ["항목", "내용"], "rows": [["개술", "♥비뇨계 감염으로 빈발, 요로자극증상 · 《諸病源候論》 産後淋 – 諸淋者, 由腎虛而膀胱熱故也"], ["本 · 標", "♥腎虛가 本, 방광병변이 標"], ["병위·병성", "♥병이 방광에 있고 병성은 熱, 기화 장애로 水道 不利"], ["치료", "《三因極一病方論》 ♥産前當安胎, 産後當去血 · ♥어혈 겸하면 活血化瘀 – 益母草, 瞿麥, 蒲黃 加 (자궁수축·이뇨)"]]},
+ {g:"12",title:"산후소변임통 3형",note:"<mark>淸熱除濕 위주, 實하면 淸利하고 虛하면 補益</mark>",head:["변증형","핵심 증상","舌 · 苔 · 脈","치법","처방"],rows:[
+  ["<span class=\"blue\">濕熱蘊結型</span>","깔깔·작열감·찌르는 통증, 소변 적황색·혼탁, 입 건조하나 많이 안 마심, 오한발열","紅 · 黃膩 · 滑數","淸熱利濕通淋","加味<span class=\"blue\">五淋散</span> 加 益母草, 八正散"],
+  ["<span class=\"blue\">腎陰虧虛型</span>","소변 짙은 황색, 허리·무릎 시큰, 손발바닥 열, 어지럼·이명","紅 · 少苔 · 細數","滋腎養陰通淋","化陰煎"],
+  ["<span class=\"blue\">肝鬱氣滯型</span>","잔뇨감, 아랫배 그득, 우울·긴장, 옆구리 아픔, 한숨, 입 씀","紅 · 黃 · 弦數","疏肝解鬱通淋","沈香散"]]},
+ {g:"12",title:"산후소변임통 감별진단",head:["질환","특징"],rows:[
+  ["産後小便淋痛","소변이 잦고 배뇨통이 있지만 배뇨량은 정상 · 습열로 소변이 붉을 수 있으나 방울져 떨어지고 동통을 참을 수 없음"],
+  ["産後小便不通","일일 배뇨량이 매우 적고 심하면 배출 안 됨"],
+  ["尿血","소변색이 붉지만 통증이 없는 경우가 많음"],
+  ["尿濁","소변이 쌀뜨물·미음 같은 백색으로 혼탁하지만 배뇨 시 아프거나 뻐근하지 않음"]]},
+ {g:"12",title:"산후소변불통 4형",note:"<span class=\"blue\">기본 원인: 방광 내 요저류 → 通利小便</span> · 허실 상관없이 化氣行水 약물(복령 택사 차전자 목통) 가미",head:["변증형","핵심 증상","舌 · 苔 · 脈","치법","처방"],rows:[
+  ["<span class=\"blue\">氣虛型</span>","피곤, 숨참, 말소리 힘없음, 화색 적음 (肺脾氣虛)","淡/舌體 부음·齒痕 · 緩弱","補氣升淸, 化氣行水","補中益氣湯 加減 (<span class=\"blue\">升麻 빼고</span>)"],
+  ["<span class=\"blue\">腎虛型</span>","얼굴 윤기 없이 검음, 허리·무릎 시큰·무력","淡 · 薄白 · 沈遲","補腎溫陽, 化氣行水","濟生腎氣丸"],
+  ["<span class=\"blue\">肝鬱型</span>","정신적 긴장, 옆구리 그득·아픔, 속 갑갑","특이 소견 없음 · 弦","疏肝理氣, 利尿行滯","木通散"],
+  ["<span class=\"blue\">熱瘀型</span>","소변 깔깔·화끈, 황적색·혼탁, 갈증, 속 열감","紅 · 薄黃 · 數","淸熱瀉火, 化瘀利水","化陰煎"]]},
+ {"g": "12", "title": "산욕기 요저류 · 소변불통 관리", "note": "요저류 원인 4가지 – 작년 야마에서 중요하다고 하심", "head": ["항목", "내용"], "rows": [["요저류 원인 ①", "♥산욕기 방광은 방광내압에 예민하지 못함"], ["요저류 원인 ②", "♥옥시토신 투여 중단 → 항이뇨작용 소실 → 방광이 갑작스럽게 팽만"], ["요저류 원인 ③", "♥전신마취에 의한 일시적인 방광 신경지배 장애"], ["요저류 원인 ④", "♥생식기 손상에 의한 혈종"], ["도뇨", "♥과도 팽창 시 도관을 적어도 24시간 삽입 · 제거 4시간 후 평가, 잔뇨 200ml 이상이면 기능 이상"], ["약물", "♥허실에 상관없이 茯苓, 澤瀉, 車前子, 木通 등 利水 약물 가미"], ["예후", "♥조치가 늦어지면 방광근육 수축력 소실 → 회복 어려움 · ♥과도 충만 시 淺刺·斜刺, 深刺·直刺 금지"]]},
+ {g:"12",title:"산후소변불통 감별진단",head:["질환","특징"],rows:[
+  ["産後小便不通","방광에 소변이 있으나 배출 곤란 → 아랫배 팽창·통증, 배뇨통 없음, 요량 감소, 소변검사 이상 없음"],
+  ["産後小便淋痛","빈뇨·삽통·잔뇨감, 소변검사 적혈구·백혈구, 전체 배뇨량은 큰 이상 없음"],
+  ["소변 생성장애","배뇨가 적거나 없지만 생성장애로 인한 요량 감소 → 배가 부드럽고 팽창·통증 없음"]]},
+ {g:"12",title:"산후소변빈삭·실금 3형",note:"<mark>氣虛와 腎虛로 발생하는 경우가 많다</mark>",head:["변증형","핵심 증상","舌 · 苔 · 脈","치법","처방"],rows:[
+  ["<span class=\"blue\">氣虛型</span>","아랫배 그득하며 내려앉는 듯, 피곤, 목소리 나른, 화색 없음","淡 · 薄白 · 虛弱","益氣升提, 擧陷固澁","補中益氣湯 加 益智仁 金櫻子"],
+  ["<span class=\"blue\">腎虛型</span>","허리 시큰, 다리 무력, 몸·사지 차가움, 어지럼·이명","淡 · 薄白 · 沈細無力","補腎固澁","鞏提丸, 桑螵蛸散, 腎氣丸 加減"],
+  ["<span class=\"blue\">産傷型</span>","분만 시 방광 손상으로 소변이 조금씩 그치지 않고 샘","정상 · 緩滑/緩弱","補氣益血固脬","黃芪當歸散 加 白芨 (효과 없으면 수술)"]]},
+ {"g": "12", "title": "산후 요실금 위험요인 · 예방", "head": ["항목", "내용"], "rows": [["기전", "♥분만 과정의 요도주변 근육 손상 · ♥골반바닥 지지근육의 이완"], ["관련 요인", "♥♥분만 2기 시간, 신생아 체중·아두 크기, 회음절개 유무, 분만방식"], ["분만방식", "♥♥질식분만이 제왕절개보다 스트레스요실금 발생률 높음 · 성인 여성 약 45%가 요실금으로 고민"], ["한의 병인", "♥♥腎虛, 氣虛, 産傷 – ♥♥이 중 氣虛와 腎虛가 많음"], ["예방", "♥♥출산 직후부터 골반근육 운동 · 배뇨일기, 케겔운동"]]},
+ {g:"12",title:"산후풍 진단 기준",note:"<span class=\"red\">산후풍의 진단은 자각증상의 확인과 타 질환의 배제</span> · PPT 설문: <span class=\"red\">가장 흔한 증상은 관절 통증</span> → 비만, 부종, 피로, 사지감각장애 순 · 기본증상 1개 이상이면 산후풍 · 출산·유산 후 6개월 이내 발생 + 다른 질환으로 분류되지 않을 것",head:["구분","세부","증상"],rows:[
+  ["<mark>기본증상</mark>","통증형","국소 혹은 전신 근육통 / 관절통"],
+  ["<mark>기본증상</mark>","감각장애형","국소 혹은 전신 냉감(시림, 바람이 싫음·들어오는 느낌) / 마목감(저림, 뻣뻣함)"],
+  ["<mark>부수 증상</mark>","진단에 필수 아님","피로, 발한, 현훈 (전신기력·자율신경실조 확인에 참고)"]]},
+ {g:"12",title:"산후풍 증상의 3가지 계통",note:"<mark>교수님 전문의 시험에 나왔을 정도로 중요</mark>",head:["계통","증상"],rows:[
+  ["<mark>동통 관련 증상</mark>","전신·편측동통, 견/항/배부 견인통, 배통, 요통, 천미관절통, 견/주/완/지 상지관절통, 고/슬/과/지 하지관절통, 손발저림, 치골부통, 서혜부통, 소복통"],
+  ["<mark>정신신경계 증상</mark>","두통, 현훈, 심계정충, 건망, 흉민, 불면, 불안, 다몽, 우울"],
+  ["<mark>전신 및 기타 증상</mark>","무기력, 발한, 오한, 발열, 부종, 안혼이명, 호흡곤란, 오심구역, 식욕부진, 소화불량, 대소변 이상, 대하, 월경이상, 수족냉감 및 둔마감"]]},
+ {g:"12",title:"산후풍 감별진단",head:["감별 대상","핵심"],rows:[
+  ["근골격계 통증 유발 질환","퇴행·류마티스관절염, 추간판탈출, 근막통증·섬유근통증후군, 드퀘르뱅병, 방아쇠수지, 수근관증후군, 강직성척추염, 치골결합 분리, 천장관절증후군 등 · 출산 전부터 있었거나 중첩되면 감별 어려움"],
+  ["다한증","산후풍 수반 증상인 발한과 감별 · 다한증은 통증과 냉감이 주소증으로 나타나지 않음"],
+  ["피로·무기력·외한","산후우울증(EPDS), <span class=\"red\">갑상샘저하증 – 갑상샘 기능 혈액검사</span>, 뇌하수체 기능부전 – <span class=\"red\">혈액검사</span>"],
+  ["痿證","사지관절·체간 증상은 같으나 팔다리와 몸의 근력이 약해지는 특징"]]},
+ {g:"12",title:"기간 · 시기 모음",head:["항목","기간 · 시기"],rows:[
+  ["소변임통에 속하지 않는 경우","산후 6~8시간 후 정상 회복 + 삽통 없음"],
+  ["과도 팽창된 방광","도관 적어도 24시간 → 제거 4시간 후 배뇨 평가, 잔뇨 200ml 이상이면 기능 이상"],
+  ["산후 소변불통","산후 3일 내 흔함 · 분만 후 4~6시간 이내 배뇨 확인"],
+  ["산후풍 진단","출산·유산 후 6개월 이내 발생"],
+  ["산후 추나","<span class=\"blue\">4~12주 근막추나, 6개월까지 근막추나 + 근육강화운동</span>"]]},
+ {g:"13",title:"산후신통 4형",note:"감별: 痿證(근육 위축·약화, 통증 없음)",head:["변증형","핵심 증상","舌 · 苔 · 脈","치법","처방"],rows:[
+  ["血虛型","전신관절 동통, 시큰·마비감, 어지럽고 두근, 얼굴 누렇","淡紅 · 少 · 細弱","養血益氣, 溫經通絡","黃芪桂枝五物湯 加, 四物湯 加, 八珍湯"],
+  ["外感型","통증 부위 이동, 찌르는 듯, 붓고 저리며 무거움, 찬 것·바람 싫어함","淡 · 白 · 浮緊/細緩","養血祛風, 散寒除濕","五積散, 趁痛散, 獨活寄生湯 (麻黃 빼고)"],
+  ["腎虛型","허리·무릎 시큰한 통증, 발뒤꿈치 통증, 어지럼·이명·야뇨","淡黯 · 薄白 · 沈細","補腎, 强腰, 壯筋骨","養榮壯腎湯 加 秦艽 熟地黃"],
+  ["血瘀型","만지면 통증 심해짐, 피부 어두운 자색, 오로 원활치 않고 혈괴","黯紅 · 白 · 細弦/澁","養血活血, 化瘀通絡","四物湯 加, 生化湯, 身痛逐瘀湯"]]},
+ {"g": "13", "title": "산후요통의 배경 (임신 중 변화)", "head": ["항목", "내용"], "rows": [["호르몬", "♥♥에스트로겐과 릴랙신(relaxin) → 관절 가동성 증가"], ["자세·부하", "♥♥요추전만 진행 → 무게중심 이동, 체중 증가로 요추 부하↑ · 복부 근육 기능 저하 → ♥후방척추 지지근육 긴장도↑"], ["신경", "♥♥임신자궁이 커지며 복부에서 직접적인 신경자극"], ["골반", "♥임신 초반 골반관절·치골결합 이완 → ♥♥대개 분만 3~5개월 후까지 회복 완료"], ["산후 요인", "육아·가사노동으로 요추·근육 과사용, 역학적 긴장"]]},
+ {g:"13",title:"산후요통 4형",note:"虛證이 많아 養肝腎 위주 · <mark>추나요법(이번에 추가된 내용, 시험에 낼 것)</mark>: 4~12주 근막추나, 6개월까지 근육 강화 운동",head:["변증형","핵심 증상","舌 · 苔 · 脈","치법","처방"],rows:[
+  ["肝腎虛損型","허리·등 시큰, 발뒤꿈치 통증, 어지럼·이명·건망, 손발바닥 열, 입·목 건조","紅 · 無苔 · 細數","滋補肝腎","左歸丸, 六味地黃湯 加 龜板 牛膝 白芍藥"],
+  ["血滯經絡型","찌르는 요통, 돌아눕기 어렵고 밤에 심함, 오로 어두운 자색","暗紅 · 薄白 · 弦澁","活血通絡","桃仁湯"],
+  ["氣血虛弱型","온몸 시큰·통증, 두근·숨 가쁨, 활동하면 땀, 오로 적고 묽음","淡潤 · 薄白 · 沈細無力","補氣養血","八珍湯 加 玄胡索 羌活 防風 獨活, 十全大補湯"],
+  ["風寒侵襲型","허리·무릎 시리고 아프며 찬 기운에 심해짐, 사지 냉, 추위 싫어함","紅 · 白滑 · 沈緊","溫經散寒通絡","五積散"]]},
+ {"g": "13", "title": "산후출혈 원인 · 분류", "head": ["항목", "내용"], "rows": [["정의", "출산 후 처음 24시간 동안 500ml 이상 출혈"], ["원인", "♥♥이완성 자궁출혈(자궁퇴축부전, 90%) · 잔류태반, 자궁내막염, 산도손상(자궁경부·질·회음부 열상), 혈액응고장애, 자궁파열, 자궁내번, 부태반"], ["조기(즉시)", "♥분만 후 24시간 내 → <span class=\"red\">産後血暈에 해당</span>"], ["만기(지연)", "♥24시간 이후부터 6주 사이"], ["Sheehan 증후군", "♥shock → 이차적 뇌하수체 전엽 허혈성 괴사, 프로락틴 분비세포가 가장 먼저 파괴"], ["관찰", "♥산후 2시간 내에는 반드시 시간에 따라 자궁 수축, 출혈, 방광 충만 여부 확인"]]},
+ {g:"13",title:"산후혈훈 2형",note:"虛脫 vs 實閉 · 대부분 虛脫 · <mark>가장 흔한 산후출혈 원인: 자궁이완증</mark>(90%), 열상 6%, 잔류 태반 3~4%",head:["변증형","핵심 증상","舌 · 苔 · 脈","치법","처방"],rows:[
+  ["血虛氣脫型","출혈량 많음, 정신 흐려짐, 창백, 눈 감고 입 벌림, 손 늘어뜨리고 싸늘·땀 (허증의 현훈)","淡 · 無苔 · 微欲絶/浮大虛","益氣固脫","獨蔘湯, 補氣解暈湯, 補中益氣湯 (陰虧陽盛 → 生脈散 加)"],
+  ["瘀阻氣閉型","오로 안 나오거나 아주 적음, 아랫배 주기적 통증·拒按, 얼굴 암자색, 두 손 움켜쥐고 턱 다묾","脣舌 紫暗 · 少 · 細澁","活血化瘀","奪命散 合 佛手散, 加味生化湯 加 五靈脂 益母草 牛膝"]]},
+ {g:"13",title:"산후허로 5형",note:"r/o 중요: 폐결핵, 결핵성 흉막염, 골반결핵 · 養氣血, 培補元氣, 補脾胃 위주",head:["변증형","핵심 증상","舌 · 苔 · 脈","치법","처방"],rows:[
+  ["氣虛型","창백, 활동 시 숨참, 기침·천식, 오한발열 교대, 식은땀, 식후 그득","淡 · 白 · 虛弱","健脾補肺益氣","補肺湯, 蔘苓白朮散, 六君子湯"],
+  ["血虛型","심계·잘 놀람, 불면·다몽, 건망, 쥐가 잘 남, 입술·손톱 창백","淡白 · 細弱","補血養肝, 寧心安神","補肝湯, 歸脾湯, 加味逍遙散, 芎歸調血飮"],
+  ["氣血兩虛型","창백·누렇게 뜸, 어지럼, 기운·목소리 없음, 식은땀, 두근거려 잠 못 잠","脣舌 淡 · 細弱","補氣養血","八珍湯, 人蔘養營湯, 十全大補湯"],
+  ["陰虛型","眩暈 耳鳴 頭痛, 관골 붉음, 도한·미열, 마른기침·객혈, 조급","紅 · 少 · 細數","補益肺腎, 滋陰降火, 滋腎柔肝","百合固金湯, 淸離滋坎湯, 滋陰降火湯, 大造丸"],
+  ["陽虛型","한기·사지 냉, 허리·무릎 시림, 무른 변·설사, 빈뇨·실금·부종, 맑은 대하","淡白胖嫩 · 白滑 · 沈遲弱","溫補脾腎","拯陽理勞湯, 腎氣丸"]]},
+ {g:"13",title:"산후자한 vs 산후도한",note:"産後三急 중 하나 · 치료 원칙 補虛斂汗 · 固澁藥 가미: 麻黃根, 浮小麥, 糯稻根, 五味子, 烏梅, 牡蠣",head:["구분","특징","병기","舌 · 苔 · 脈","치법","처방"],rows:[
+  ["産後自汗 (氣虛型)","움직이지 않아도 땀, 움직이면 더 심함, 비 오듯 지속, 惡風","氣虛 → 衛陽 부족, 表虛","淡 · 薄白 · 虛弱","補氣固表, 和營止汗, 佐以養血","黃芪湯, 麻黃根湯"],
+  ["産後盜汗 (陰虛型)","잠들면 전신에 땀(목욕한 듯), 깨면 저절로 멎음, 五心煩熱","傷血 → 陰虛內熱","紅 · 少苔 · 細數","益氣養陰, 生津斂汗","生脈散 加 牡蠣 浮小麥 / 玉屛風散 합방 加 山茱萸 龍骨 牡蠣"]]},
+ {"g": "13", "title": "산후부종 – 생리적 변화 · 진단", "head": ["항목", "내용"], "rows": [["임신 중", "♥♥세포외액 증가 → 다양한 정도의 생리적 부종"], ["진통 스트레스", "♥♥부신피질호르몬과 항이뇨호르몬 증가 → 수분·나트륨 저류"], ["생리적 이뇨", "♥♥분만 후 2~5일이 지나서 나타남 → 분만 직후 부종 쉽게 나타남"], ["진단", "♥부종지수(Edema Index) 0.35 이상"], ["감별", "산후 小便不通 · ♥♥산후부종은 小便不利를 겸하기도 하나 부종이 주증상"]]},
+ {g:"13",title:"산후부종 4형",note:"기본 치법 利水行水 · 부종지수 0.35 이상 · 감별: 산후 小便不通(전신 부종 없음)",head:["변증형","핵심 증상","舌 · 苔 · 脈","치법","처방"],rows:[
+  ["脾虛型","사지 부종, 피부 얇고 광택, 누르면 함몰, 식욕 저하, 소변 적음","淡 · 白膩 · 細緩","健脾利水","四君子湯 加 蒼朮, 利水益氣湯, 補中利水湯"],
+  ["腎虛型","다리 부종 현저, 누르면 진흙처럼 함몰되어 안 올라옴, 허리 시큰","淡 · 薄 · 沈遲","溫補腎陽, 化氣行水","腎氣丸"],
+  ["血虛氣滯型","부종 심하지 않음, 어지럼, 面色淡黃, 胸脘脹滿, 오로 적음","淡 · 薄白 · 細弦","益血理氣, 行滯利水","<mark>小調中湯</mark> 加 枳殼 益母草"],
+  ["敗血流注型","눈꺼풀까지 부종, 누르면 팽팽하고 아픔, 오로 어두운 붉은색·덩어리, 아랫배 拒按","暗紅 · 薄白 · 細澁","和血化瘀, 溫經通絡","<mark>小調經散</mark> 加 益母草 枳殼 車前子"]]},
+ {"g": "13", "title": "모유수유의 장점 · 유방 관리", "head": ["항목", "내용"], "rows": [["영아", "면역물질·항체 → 감염 질환 감소 · 콜레스테롤·DHA · ♥철분 생체이용률 높아 빈혈 적음 · 영아 돌연사·비만 감소"], ["산모 – 자궁", "♥옥시토신 → 자궁 수축 → 산후 출혈 예방"], ["산모 – 피임", "♥프로락틴 → 배란 억제 → 자연 피임, 수유 무월경으로 실혈 감소 · ♥규칙적 완전 모유수유 시 효과적"], ["산모 – 정서", "♥♥프로락틴은 모성애 자극, 산후 우울증 감소"], ["산모 – 기타", "♥칼로리 활용↑ → 체중 감소 · ♥♥유방암·난소암 발생 빈도 현저히 감소 · 골다공증 감소"], ["시기", "♥출생 직후 30분~1시간 이내가 가장 이상적"], ["유방 울혈", "♥적당한 수유가 이루어지지 않으면 울혈 · ♥심하면 액와부까지 통증, 37.8~39℃ 체온상승 4~16시간"], ["유방염", "♥항생제 투여가 중요, 모유수유는 계속"], ["브로모크립틴", "♥도파민 작용제 → 프로락틴 억제 → 유즙분비 억제 · 저혈압, 오심구토, 뇌졸중 등 합병증"]]},
+ {g:"13",title:"유방울혈 vs 젖샘관 막힘 vs 유방염",note:"PPT 표",head:["특징","유방울혈","젖샘관 막힘","유방염"],rows:[
+  ["발병","출산 직후, 서서히","젖 먹인 후, 서서히","10여일 후, 갑자기"],
+  ["부위","양쪽","한쪽","대개 한쪽"],
+  ["종창 / 발열","전체적","이동성 / 발열 없음","부분적 / 고열"],
+  ["통증","전체적","국소적이고 약함","국소적이고 심함"],
+  ["체온","&lt;38.4°C","&lt;38.4°C","&lt;38.4°C (야마 표기 그대로)"],
+  ["전신증상","없음","없음","전신몸살"]]},
+ {g:"13",title:"결유 2형 + 침구",note:"<span class=\"red\">유방파트는 침 시험에 낸다 – 어떤 증상에 어떤 혈인지 기억</span> · <mark>유방 陽明胃經 / 유두 厥陰肝經 · 유즙 내원 中焦 脾胃</mark> · <mark>유방 파트 침구는 시험에 낸다</mark>",head:["변증형","유즙 · 유방","치법","처방","침구 主穴","配穴"],rows:[
+  ["氣血虛弱型 (虛證)","적고 묽음, 유방 부드럽고 팽창감 없음","補氣養血, 增液通絡","通乳丹, 猪蹄湯","<mark>膻中(임맥) 乳根(족양명위경) 脾兪(족태양방광경) 足三里(족양명위경)</mark> – 족양명경 위주","<mark>食少便溏 → 中脘(임맥) 天樞(족양명위경) / 失血過多 → 肝俞 膈俞(족태양방광경)</mark>"],
+  ["肝鬱氣滯型 (實證)","적고 진함, 유방 불어서 단단·통증","疏肝解鬱, 通絡下乳","下乳通泉散, 通肝生乳湯, 逍遙散","<mark>膻中(임맥) 乳根(족양명위경) 少澤(수태양소장경) 內關(수궐음심포경) 太衝(족궐음간경)</mark> – 수족궐음경 위주","<mark>胸脇脹 → 期門(족궐음간경) / 胃脘脹滿 → 中脘(임맥) 足三里(족양명위경)</mark>"]]},
+ {g:"13",title:"유즙자출 2형 + 침구",note:"<span class=\"red\">유방파트 침 시험 – 증상별 혈 기억</span> · <mark>침구요법 외워주세요</mark>",head:["변증형","유즙 · 유방","치법","처방","침구 主穴 · 침법","配穴"],rows:[
+  ["氣血虛弱型","묽은 유즙이 조금씩, 유방 부드럽고 팽창감 없음","補氣養血, 固攝斂乳","八珍湯 去 川芎 加, 人蔘養營湯 加 芡實, 補中益氣湯 加","<mark>脾兪 胃兪(족태양방광경) 膻中(임맥) 三陰交(족태음비경) 足三里(족양명위경) – 補法 + 灸法</mark>","<mark>食少便溏 → 中脘(임맥) 天樞(족양명위경) / 神疲氣短 → 氣海 關元(임맥) 灸</mark>"],
+  ["肝經鬱熱型","진한 유즙 소량, 유방 팽팽하게 붓고 아픔, 우울·화","疏肝解鬱, 淸熱斂乳","丹梔逍遙散 去 生薑 薄荷 加 生地黃 夏枯草 牡蠣","<mark>肩井 光明 足臨泣(족소양담경) 太衝(족궐음간경) 內關(수궐음심포경) – 瀉法</mark>","—"]]},
+ {g:"13",title:"유즙자출 감별진단",head:["질환","특징"],rows:[
+  ["産後乳汁自出","산후·수유기에 영아가 빨지 않아도 유즙이 저절로 유출"],
+  ["생리적 溢乳","체질 건강, 수유 시작 전이나 중단하려 할 때 자연 유출, 다른 증상 없음"],
+  ["流泣","임신기간 중 유즙이 자연 유출 (자출은 산후·수유기)"],
+  ["고프로락틴혈증","무월경·불임증을 동반하면서 溢乳, 누르면 유출 · 산후에는 발병하지 않음"],
+  ["유선암","血性 분비물, 유방이 딱딱함"]]},
+ {g:"13",title:"外吹乳癰 vs 內吹乳癰",note:"<mark>아래 표 외우기 – 시험</mark>",head:["구분","外吹乳癰","內吹乳癰"],rows:[
+  ["발병 시기","<mark>산후 1개월이 지나지 않은 초산부</mark>","<mark>임신 말기의 임신부</mark>"],
+  ["초기","<mark>젖이 잘 안 나오고 유방이 붓고 아프며 결절 형성, 통증, 오한·열·두통·갈증</mark>","<mark>유방에 결절이 생겨 붓고 아프며 피부색은 변하지 않다가 나중에 붉어짐</mark>"],
+  ["消散되지 않았을 때","<mark>결절 종창 점차 증대, 홍종열통 → 박동성의 심한 통증, 고열, 갈증, 변비, 화농</mark>","<mark>화농하여 헌다</mark> · ♥해소되지 않고 약 1개월 정도 지나면 화농, 발열이 더 심해짐"],
+  ["진행 속도","<mark>빠름</mark>","<mark>느림</mark>"],
+  ["치료","<mark>배농 후 대부분 점차 치유</mark>","<mark>瘡口가 아무는 것이 어려움</mark> · ♥疏肝淸胃를 위주로 安胎를 병행 · ♥逍遙散 加 蘇梗 蒲公英 全瓜蔞"]]},
+ {"g": "13", "title": "乳癰 개념", "head": ["항목", "내용"], "rows": [["정의", "♥의과의 유선염 · 산후 1개월 이내 산욕기·수유기 여성에서 흔함"], ["外吹乳癰", "♥수유기 유즙 축적으로 발생(산모) · ♥산모의 보건·간호, ♥신생아 상태, ♥분만 직후 조리·간호와 밀접 · 堅硬疼痛 → ♥化膿 → 乳汁에 膿 섞여 배출"], ["♥內吹乳癰", "♥胎氣旺盛 上衝 → 임신 말기 임신부"], ["치료", "화농 시 ♥절개 배농"]]},
+ {g:"13",title:"유옹 2형",head:["변증형","핵심 증상","치법","처방"],rows:[
+  ["肝鬱胃熱型","유즙 축적 → 유방 붓고 단단·拒按, 피부 약간 붉고 뜨거움, 오한발열, 갈증, 변비","疏肝淸胃, 通乳散結","瓜蔞牛蒡子湯 加 蒲公英 當歸 漏蘆 赤芍藥, 加味芷貝散"],
+  ["熱毒內盛型","종괴 증대·경결, 피부 번들·붉음, 고열·박동성 동통 10여일 → 중앙이 물러지고 파동감이면 농 형성","托裏透膿","托裏消毒散, 仙方活命飮"]]},
+ {g:"13",title:"기간 · 시기 모음",head:["항목","기간 · 시기"],rows:[
+  ["산후출혈","출산 후 24시간 동안 500ml 이상"],
+  ["조기 / 만기 산후출혈","24시간 내 (<span class=\"red\">産後血暈</span>) / 24시간 이후 ~ 6주 (주로 6~10일)"],
+  ["산후혈훈","분만 후 수 시간 내"],
+  ["산후요통 관절 회복","골반관절·치골결합 이완은 분만 3~5개월 후까지 회복"],
+  ["<mark>산후 추나</mark>","<mark>4~12주 근막추나, 6개월까지 근육 강화 운동</mark>"],
+  ["분만 후 생리적 이뇨","분만 후 2~5일 (첫 3일은 수분·나트륨 저류)"],
+  ["초유 → 성숙유","분만 후 첫 며칠 초유 → 1~2주 이행유 → 2주 후 성숙유 · 모유수유 이상적 시기: 출생 30분~1시간 이내"],
+  ["결유","산후 2~3일부터 15일 이내 많이 발생 · 산후 12시간이면 수유 시작 가능"],
+  ["화농성 유선염","분만 1주 이전 드묾, 3~4주까지 잘 안 나타남 · 울체성 유선염은 수유 시작 후 6주 이내"],
+  ["유선염 항생제","최소 10~14일"]]}
+];
+
+const HEARTS=[["11","감염이면 국소 창상",1],["9", "전후경 ≤10cm 또는 가로직경 ≤12cm", 2], ["9", "빗앞뒤지름 ≤11.5cm", 3], ["9", "조기 양막파수", 1], ["9", "13.5cm", 1], ["9", "≤8cm", 1], ["9", "규칙적이나 연약·무력", 1], ["9", "獨蔘湯, 崔生如意散", 2], ["9", "어지럽고 심장 박동 급함", 1], ["9", "蔡松汀難産方", 2], ["9", "保産無憂散", 2], ["9", "극성·대칭성·규칙성 결여", 1], ["9", "정신적 억울·긴장", 1], ["9", "舒氣散 合 崔生飮, 崔生順氣飮", 1], ["9", "氣虛不運型", 1], ["9", "補中益氣湯 合 生化湯, 加蔘生化湯", 1], ["9", "寒凝血滯型", 1], ["9", "黑神散 合 桃紅四物湯", 1], ["9", "敗血壅滯型", 1], ["9", "奪命散 合 生化湯", 2], ["9", "産後三病", 1], ["9", "亡血傷津", 2], ["9", "産後三衝", 1], ["9", "十難救一", 2], ["9", "産後三急", 2], ["9", "産後三審", 1], ["9", "禁汗 · 禁下 · 禁利小便", 2], ["9", "新産後", 2], ["9", "産褥期", 2], ["9", "百日爲度", 1], ["9", "大滿月", 2], ["10", "3주를 초과해도", 2], ["10", "惡露不絶 外臺秘要", 1], ["10", "補中益氣湯 加 鹿角膠 艾葉(炭)", 3], ["10", "當歸生薑羊肉湯", 2], ["10", "擧元煎", 1], ["10", "保陰煎", 2], ["10", "兩地湯 合 二至丸", 3], ["10", "生化湯 加 蒲黃 花蕊石", 2], ["10", "佛手散 合 失笑散", 2], ["10", "香艾芎歸飮", 1], ["10", "聖愈湯", 1], ["10", "散結定疼湯", 1], ["10", "香桂散 合 失笑散", 1], ["10", "當歸建中湯", 1], ["10", "十全大補湯", 1], ["10", "산후통 (afterpains)", 1], ["10", "産後傷食腹痛", 1], ["10", "대변검사 적혈구·백혈구", 1], ["10", "호흡기 합병증(분만 후 24시간 내, 대부분 제왕절개 후)", 2], ["10", "질식분만 후 자궁염이 상대적으로 적음", 1], ["10", "질식분만: 태반 부착 부위, 탈락막, 인접 자궁근층", 1], ["10", "가장 중요 (감염 정도에 비례", 1], ["10", "90%가 48~72시간 이내 호전", 1], ["10", "淸營湯", 2], ["10", "桃紅消瘀湯, 生化湯", 1], ["10", "活絡效靈丹", 1], ["10", "荊防四物湯", 2], ["10", "銀翹散", 1], ["10", "지속적 미열(고열X), 오후에 현저", 1], ["10", "地骨皮飮", 2], ["10", "蒸乳", 1], ["11", "産後痙症", 1], ["11", "三甲復脈湯", 1], ["11", "撮風散", 1], ["11", "産後中風", 1], ["11", "3개월 이내 약 10%", 2], ["11", "예고 없이 갑자기", 2], ["11", "약 50%", 1], ["11", "양극성정동장애", 1], ["11", "대부분 입원", 1], ["11", "대부분 만성 정신병으로 진행", 2], ["11", "산과력·사회경제력·성격과 무관", 1], ["11", "滋榮益氣茯神湯", 2], ["11", "二陰煎", 2], ["11", "安神生化湯", 2], ["11", "生鐵落飮", 2], ["11", "養心湯", 1], ["11", "溫膽湯", 2], ["11", "逍遙散", 1], ["11", "四物湯 加 肉", 1], ["11", "麻子仁丸 加", 2], ["11", "滋腸五仁丸", 1], ["11", "養正通幽湯", 2], ["11", "黃芪湯", 1], ["11", "潤燥湯", 1], ["11", "玉燭散", 2], ["11", "蔘苓白朮散", 1], ["11", "藿香正氣散", 1], ["11", "葛根芩連湯", 1], ["11", "保和丸", 1], ["11", "四神丸", 1], ["12", "五淋散</span> 加 益母草", 2], ["12", "八正散", 2], ["12", "化陰煎", 2], ["12", "沈香散", 2], ["12", "補中益氣湯 加減", 3], ["12", "濟生腎氣丸", 1], ["12", "補中益氣湯 加 益智仁 金櫻子", 3], ["12", "黃芪當歸散 加 白芨", 1], ["12", "氣虛와 腎虛로 발생하는 경우가 많다", 2], ["12", "소변검사 이상 없음", 1], ["12", "소변 생성장애", 1], ["12", "통증형", 2], ["12", "감각장애형", 2], ["12", "6개월 이내", 1], ["13", "黃芪桂枝五物湯 加", 2], ["13", "獨活寄生湯", 1], ["13", "養榮壯腎湯", 2], ["13", "身痛逐瘀湯", 2], ["13", "六味地黃湯", 1], ["13", "八珍湯 加 玄胡索", 1], ["13", "五積散", 1], ["13", "蔘苓白朮散", 1], ["13", "補肝湯", 1], ["13", "芎歸調血飮", 1], ["13", "人蔘養營湯", 1], ["13", "淸離滋坎湯", 1], ["13", "大造丸", 1], ["13", "拯陽理勞湯", 2], ["13", "玉屛風散", 1], ["13", "四君子湯 加 蒼朮", 1], ["13", "補中利水湯", 1], ["13", "腎氣丸", 1], ["13", "小調中湯", 1], ["13", "小調經散", 1], ["13", "0.35", 1], ["13", "下乳通泉散", 2], ["13", "通肝生乳湯", 1], ["13", "猪蹄湯", 1], ["13", "瓜蔞牛蒡子湯", 1], ["13", "加味芷貝散", 1], ["13", "托裏消毒散", 1], ["13", "仙方活命飮", 1], ["13", "조기 / 만기", 1], ["13", "肝腎虛損型", 1], ["13", "血滯經絡型", 1], ["13", "氣血虛弱型", 1], ["13", "風寒侵襲型", 1], ["13", "胎氣旺盛", 1], ["13", "外吹乳癰", 1]];
+let tfilter="all";
+const stripT=x=>String(x).replace(/<[^>]+>/g,"");
+function hasRed(t){return /class="red"/.test(JSON.stringify(t).replace(/\\"/g,'"'))}
+function starredFor(t,r){const W=QUIZ[filter]||[];const out=[];
+  W.forEach((q,i)=>{if(!stars.has(q.id)||!q.rel)return;
+    if(q.rel.some(x=>{const k=x.indexOf("|");return stripT(t.title)===x.slice(0,k)&&stripT(r[0]).includes(stripT(x.slice(k+1)))}))out.push([q.id,i+1])});
+  return out}
+function heartify(c){c=String(c);if(c.includes("♥"))return c.replace(/♥+/g,m=>`<span class="hrt">${m}</span>`);
+  for(const [g,term,n] of HEARTS){if(g!==filter)continue;const i=c.indexOf(term);if(i<0)continue;const j=i+term.length;c=c.slice(0,j)+`<span class="hrt">${"♥".repeat(n)}</span>`+c.slice(j)}
+  return c}
+function hasHeart(t){return t.rows.some(r=>r.some(c=>heartify(c).includes('class="hrt"')))||String(t.note||"").includes("♥")}
+function renderTables(){
+  const ro=$("red-only").checked;
+  const T=TABLES.filter(t=>t.g===filter&&(!ro||hasRed(t))&&(!$("heart-only").checked||hasHeart(t)));
+  const hide=$("hide-cells").checked; $("tables").classList.toggle("hiding-cells",hide);
+  $("t-jump").innerHTML='<option value="">표 바로가기</option>'+T.map((t,i)=>`<option value="tb${TABLES.indexOf(t)}">${t.title}</option>`).join("");
+  if(!T.length){$("tables").innerHTML='<p class="empty">빨간 글씨가 들어간 표가 없습니다.</p>';return}
+  $("tables").innerHTML=T.map(t=>`<section class="tblock" id="tb${TABLES.indexOf(t)}"><h3>${rb(t.title)}${hasRed(t)?'<span class="rbadge">빨간 글씨</span>':''}${hasHeart(t)?'<span class="rbadge hb">♥ 기출</span>':''}</h3>${t.note?`<p class="tnote">${rb(heartify(t.note))}</p>`:""}<div class="tscroll"><table class="ctable" style="min-width:${Math.max(560,t.head.length*125)}px"><thead><tr>${t.head.map(h=>`<th>${rb(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>{const sq=starredFor(t,r);return `<tr${sq.length?' class="gold"':''}><th>${rb(heartify(r[0]))}${sq.length?'<br>'+sq.map(([id,n])=>`<button class="tq" type="button" data-q="${id}">★ ${n}번</button>`).join(""):""}</th>${r.slice(1).map(c=>`<td${hide?' class="hid"':''}>${rb(heartify(c))}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></section>`).join("");
+}
+$("tables").addEventListener("click",e=>{const tq=e.target.closest(".tq");if(tq){goQuiz(tq.dataset.q);return}const td=e.target.closest("td");if(td&&$("hide-cells").checked)td.classList.toggle("hid")});
+$("hide-cells").addEventListener("change",renderTables);
+$("red-only").addEventListener("change",renderTables);
+$("heart-only").addEventListener("change",renderTables);
+$("t-jump").addEventListener("change",e=>{const el=document.getElementById(e.target.value);if(el)el.scrollIntoView({behavior:"smooth"});e.target.value=""});
+function render(){
+  const L=list(); if(pos>=L.length)pos=0;
+  const none=!L.length; $("empty").hidden=!none; $("card").hidden=none; $("star").hidden=none;
+  document.querySelector(".memo.mbox").hidden=none;
+  if(none){$("count").textContent="0 / 0"; if(mode==="list")renderList(); return}
+  const c=CARDS[L[pos]];
+  $("star").textContent=stars.has(c.k)?"★":"☆"; $("star").setAttribute("aria-pressed",stars.has(c.k));
+  curKey=c.k; $("memo").value=memos[c.k]||""; setState(""); document.querySelector(".memo.mbox").classList.remove("open");
+  if(mode==="list") renderList();
+  card.style.transition="none"; card.classList.remove("flipped"); void card.offsetWidth; requestAnimationFrame(()=>{card.style.transition=""});
+  $("count").textContent=(pos+1)+" / "+L.length;
+  if(c.qa){
+    $("front").innerHTML=`
+      <span class="label">${c.cc}</span>
+      <span class="tagpill">${c.tag}</span>
+      <p class="q">${rb(c.q)}</p>
+      <span class="hint">탭해서 답 보기</span>`;
+    $("back").innerHTML=`
+      <span class="type">${c.cc} · ${rb(c.tag)}</span>
+      <div class="rx-item"><span class="rx-han">${c.ak?c.a:rb(c.a)}</span>${c.ak?`<span class="rx-kor">${c.ak}</span>`:""}</div>
+      ${c.note?`<div class="extra"><div>${rb(c.note)}</div></div>`:""}`;
+    return;
+  }
+  $("front").innerHTML=`
+    <span class="label">주소증</span>
+    <h2 class="complaint">${c.cc}<small>${rb(c.han)}</small></h2>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span class="label">임상증상</span>
+      <p class="sx">${c.sx}</p>
+    </div>
+    ${c.tg?`<div class="tongue">${rb(c.tg)}</div>`:""}
+    <span class="hint">탭해서 처방 보기</span>`;
+  $("back").innerHTML=`
+    <span class="type">${c.cc} · ${c.hl?"<mark>":""}${c.bt?"<span class=\"blue\">":""}${rb(c.type.split(" (")[0])}${c.bt?"</span>":""}${c.hl?"</mark>":""}</span>
+    <div class="rx${c.rx.length>=3?" many":""}">
+      ${c.rx.map((r,i)=>`${i?'<span class="rx-or">또는</span>':''}<div class="rx-item"><span class="rx-han">${c.hl?`<mark>${r[0]}</mark>`:r[0]}</span><span class="rx-kor">${r[1]}</span></div>`).join("")}
+    </div>
+    ${c.tx||c.note?`<div class="extra">${c.tx?`<div><b>치법</b> ${rb(c.tx)}</div>`:""}${c.note?`<div>${rb(c.note)}</div>`:""}</div>`:""}`;
+}
+function flip(){card.classList.toggle("flipped")}
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("next").addEventListener("click",()=>{pos=(pos+1)%list().length;render()});
+$("prev").addEventListener("click",()=>{const n=list().length;pos=(pos-1+n)%n;render()});
+$("shuffle").addEventListener("click",()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;render()});
+$("reset").addEventListener("click",()=>{order=CARDS.map((_,i)=>i);pos=0;render()});
+document.querySelectorAll(".wkc").forEach(b=>b.addEventListener("click",()=>{
+  scrollMem[mode+"|"+filter]=window.scrollY;
+  filter=b.dataset.f;pos=0;
+  document.querySelectorAll(".wkc").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render(); if(mode==="table")renderTables(); if(mode==="quiz")renderQuiz(); if(mode==="expl")renderExpl();
+  if(mode!=="card"){const y=scrollMem[mode+"|"+filter]||0;requestAnimationFrame(()=>window.scrollTo(0,y))}
+}));
+document.addEventListener("keydown",e=>{
+  const t=e.target; if(t&&(t.closest("textarea,input,select,[contenteditable]")))return;
+  if(mode!=="card")return;
+  if(e.key==="ArrowRight")$("next").click();
+  else if(e.key==="ArrowLeft")$("prev").click();
+  else if(e.key===" "&&e.target===document.body){e.preventDefault();flip()}
+});
+
+/* ---- 문제 / 해설 ---- */
+const NUM=["①","②","③","④","⑤"];
+function saveQuiz(){try{localStorage.setItem("sangwa-quiz",JSON.stringify(quizState))}catch(e){}
+  clearTimeout(quizTimer);quizTimer=setTimeout(()=>{if(memoCol)memoCol.doc("_quiz").set({data:JSON.stringify(quizState)}).catch(()=>{})},800)}
+function qListW(so){return (QUIZ[filter]||[]).map((q,i)=>[q,i+1]).filter(([q])=>!so||stars.has(q.id))}
+function exLine(q,j){const [ox,why]=q.e[j].split("|");return `<span class="ex"><span class="ox ${ox==="O"?"o":"x"}">${ox}</span>${rb(why||"")} <span>(p.${q.p})</span></span>`}
+function qHead(q,n){return `<div class="qh"><span class="qn">${n}</span><span class="qs">${rb(q.s)}</span><span>p.${q.p}</span>${q.g?'<span class="badge gi">기출</span>':''}${q.r?'<span class="badge rd">빨간 글씨</span>':''}${q.t==="m"?'<span class="badge mu">모두 고르기</span>':''}<button class="qstar" type="button" data-q="${q.id}" aria-pressed="${stars.has(q.id)}" aria-label="별표">${stars.has(q.id)?"★":"☆"}</button></div>${q.c?`<div class="qcase"><b>증례</b>${rb(q.c)}</div>`:""}<p class="qq">${rb(q.q)}</p>`}
+function qMemo(q,n){return `<div class="qmemo"><textarea class="qm-in" data-q="${q.id}" rows="2" aria-label="${n}번 메모" placeholder="메모 (링크 받은 사람도 볼 수 있음)">${esc(qmemos[q.id]||"")}</textarea><span class="memo-state"></span></div>`}
+function sameSet(a,b){return a.length===b.length&&a.every(x=>b.includes(x))}
+function qCard(q,n){const st=quizState[q.id]||{s:[]};const g=!!st.g;const sel=st.s||[];
+  const opts=q.o.map((o,j)=>{let cls="";if(g){if(q.a.includes(j))cls="ok";else if(sel.includes(j))cls="bad"}
+    return `<li><button class="opt ${cls}" type="button" data-q="${q.id}" data-j="${j}" aria-pressed="${sel.includes(j)}"><span class="on">${NUM[j]}</span><span>${rb(o)}${g?exLine(q,j):""}</span></button></li>`}).join("");
+  const right=g&&sameSet(sel,q.a);
+  return `<article class="qz${g?" graded":""}" id="qa-${q.id}">${qHead(q,n)}<ol class="opts">${opts}</ol>${g?`<p class="qres ${right?"right":"wrong"}">${right?"정답입니다":"오답 · 정답 "+q.a.map(x=>NUM[x]).join(" ")}</p>`:""}<div class="qact">${g?`<button class="btn" type="button" data-retry="${q.id}">다시 풀기</button>`:`<button class="btn primary" type="button" data-grade="${q.id}">채점</button>`}</div>${qMemo(q,n)}</article>`}
+function qProg(){const W=QUIZ[filter]||[];let d=0,r=0;W.forEach(q=>{const st=quizState[q.id];if(st&&st.g){d++;if(sameSet(st.s||[],q.a))r++}});return `${filter}주차 ${W.length}문항 · 채점 ${d} · 정답 ${r}`}
+function renderQuiz(){const L=qListW(qStarOnly);$("q-prog").textContent=qProg();
+  $("quiz").innerHTML=L.length?L.map(([q,n])=>qCard(q,n)).join(""):'<p class="empty">별표한 문제가 없습니다.</p>'}
+function renderExpl(){const so=$("e-star").getAttribute("aria-pressed")==="true";const L=qListW(so);$("e-prog").textContent=`${filter}주차 ${(QUIZ[filter]||[]).length}문항 · 정답과 선지별 해설`;
+  $("expl").innerHTML=L.length?L.map(([q,n])=>`<article class="qz graded" id="ex-${q.id}">${qHead(q,n)}<p class="ans-line">정답 ${q.a.map(x=>NUM[x]).join(" ")}</p><ol class="opts">${q.o.map((o,j)=>`<li><div class="opt ${q.a.includes(j)?"ok":""}"><span class="on">${NUM[j]}</span><span>${rb(o)}${exLine(q,j)}</span></div></li>`).join("")}</ol>${qMemo(q,n)}</article>`).join(""):'<p class="empty">별표한 문제가 없습니다.</p>'}
+function findQ(id){for(const w in QUIZ){const q=QUIZ[w].find(x=>x.id===id);if(q)return q}}
+function onQuizClick(e){
+  const sb=e.target.closest(".qstar");if(sb){toggleStar(sb.dataset.q);const on=stars.has(sb.dataset.q);sb.textContent=on?"★":"☆";sb.setAttribute("aria-pressed",on);return}
+  const ob=e.target.closest("button.opt");if(ob&&!ob.closest(".graded")){const q=findQ(ob.dataset.q),j=+ob.dataset.j;const st=quizState[q.id]||(quizState[q.id]={s:[]});
+    if(q.t==="m"){st.s=st.s.includes(j)?st.s.filter(x=>x!==j):[...st.s,j]}else{st.s=st.s.includes(j)?[]:[j]}
+    saveQuiz();ob.closest(".opts").querySelectorAll("button.opt").forEach(b=>b.setAttribute("aria-pressed",st.s.includes(+b.dataset.j)));return}
+  const gb=e.target.closest("[data-grade]");if(gb){const q=findQ(gb.dataset.grade);const st=quizState[q.id]||(quizState[q.id]={s:[]});st.g=1;saveQuiz();
+    const n=[...(QUIZ[filter]||[])].findIndex(x=>x.id===q.id)+1;const art=$("qa-"+q.id);art.outerHTML=qCard(q,n);$("q-prog").textContent=qProg();return}
+  const rb_=e.target.closest("[data-retry]");if(rb_){const q=findQ(rb_.dataset.retry);quizState[q.id]={s:[]};saveQuiz();const n=(QUIZ[filter]||[]).findIndex(x=>x.id===q.id)+1;$("qa-"+q.id).outerHTML=qCard(q,n);$("q-prog").textContent=qProg();return}
+}
+$("quiz").addEventListener("click",onQuizClick);$("expl").addEventListener("click",onQuizClick);
+function onQMemo(e){const t=e.target.closest(".qm-in");if(!t)return;const id=t.dataset.q,st=t.nextElementSibling,v=t.value;
+  qmemos[id]=v;try{localStorage.setItem("sangwa-qmemos",JSON.stringify(qmemos))}catch(err){}
+  st.textContent="저장 중…";clearTimeout(timers["q:"+id]);
+  timers["q:"+id]=setTimeout(async()=>{if(qmCol){try{await qmCol.doc(id).set({text:v});st.textContent="저장됨"}catch(err){st.textContent="이 기기에만 저장됨"}}else st.textContent="이 기기에만 저장됨";delete timers["q:"+id]},700)}
+$("quiz").addEventListener("input",onQMemo);$("expl").addEventListener("input",onQMemo);
+$("q-star").addEventListener("click",()=>{qStarOnly=!qStarOnly;$("q-star").setAttribute("aria-pressed",qStarOnly);renderQuiz()});
+$("e-star").addEventListener("click",()=>{const b=$("e-star");b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");renderExpl()});
+let resetArm=null;
+$("q-reset").addEventListener("click",()=>{const b=$("q-reset");
+  if(!resetArm){b.textContent="한 번 더 누르면 초기화";resetArm=setTimeout(()=>{resetArm=null;b.textContent="이 주차 초기화"},3000);return}
+  clearTimeout(resetArm);resetArm=null;b.textContent="이 주차 초기화";(QUIZ[filter]||[]).forEach(q=>delete quizState[q.id]);saveQuiz();renderQuiz()});
+function goQuiz(id){const w=id.slice(1,id.indexOf("-"));if(w!==filter){document.querySelector(`.wkc[data-f="${w}"]`).click()}
+  if(qStarOnly&&!stars.has(id)){qStarOnly=false;$("q-star").setAttribute("aria-pressed",false)}
+  setMode("quiz");setTimeout(()=>{const el=$("qa-"+id);if(el){el.scrollIntoView({block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}},60)}
+$("m-quiz").addEventListener("click",()=>setMode("quiz"));
+$("m-expl").addEventListener("click",()=>setMode("expl"));
+
+render();
+</script>
+
+</body></html>
