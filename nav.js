@@ -51,7 +51,10 @@
   hbtn.addEventListener('click', function () {
     save(); location.href = new URL('./', script ? script.src : location.href).href;
   });
-  function pos(b, top, right) { b.style.cssText = base + 'position:absolute;right:' + right + 'px;top:' + top + 'px;background:#fff;color:#1e3a8a;'; }
+  var bar = document.createElement('div');
+  var ROW = 'display:flex;justify-content:flex-end;gap:8px;padding:5px 10px 3px;z-index:9999;';
+  bar.style.cssText = ROW;
+  function pos(b) { b.style.cssText = base + 'position:static;background:#fff;color:#1e3a8a;'; }
   function findSticky() {
     var els = document.body.querySelectorAll('*'), n = Math.min(els.length, 400);
     for (var i = 0; i < n; i++) {
@@ -66,14 +69,13 @@
   }
   function place() {
     var s = findSticky();
+    pos(rbtn); pos(hbtn); btn.style.cssText = base + 'position:static;';
+    if (!bar.firstChild) { bar.appendChild(rbtn); bar.appendChild(btn); bar.appendChild(hbtn); }
     if (s) {
-      if (btn.parentNode !== s) {
-        btn.style.cssText = base + 'position:absolute;right:52px;top:8px;';
-        s.appendChild(btn); pos(hbtn, 8, 10); s.appendChild(hbtn); pos(rbtn, 8, 94); s.appendChild(rbtn);
-      }
+      if (bar.parentNode !== s) { bar.style.cssText = ROW; s.insertBefore(bar, s.firstChild); }
       return true;
     }
-    if (!btn.parentNode) { document.body.appendChild(btn); pos(rbtn, 10, 96); document.body.appendChild(rbtn); pos(hbtn, 10, 12); document.body.appendChild(hbtn); }
+    if (!bar.parentNode) { bar.style.cssText = ROW + 'position:absolute;top:6px;right:0;'; document.body.appendChild(bar); }
     return false;
   }
   function start() {
