@@ -5,7 +5,7 @@
     'buingwa': '2026-12-14T09:30', 'buingwa-final': '2026-12-14T09:30',
     'pibu': '2026-12-14T11:00', 'chimgu': '2026-12-18T09:30'
   };
-  var HASH = '4795c70869d035ae368b0f85e7f216faec7eb1a5122178f6e5254de74d55d17d', KEY = 'final32-unlock';
+  var HASH = 'ae5ce162888ee3ebe974976cac5ab94a3f55049f8515884883d579fb3fa378d2', KEY = 'final32-unlock';
   var m = location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/);
   if (!m || !START[m[1]]) return;
   var at = Date.parse(START[m[1]] + ':00+09:00'), shown = false;
