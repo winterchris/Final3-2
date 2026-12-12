@@ -49,40 +49,43 @@ section{margin-top:36px}
 .chim{--c:var(--a);--cs:var(--as)}
 .sb{--c:var(--b);--cs:var(--bs)}
 .pibu{--c:var(--p);--cs:var(--ps)}
+.day{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px}
+.day summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:60px;padding:12px 18px;cursor:pointer;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.day summary::after{content:"▾";margin-left:auto;color:var(--c);font-size:20px}
+.day:not([open]) summary::after{content:"▸"}
+.day summary h2{font:700 22px/1.3 "Noto Serif KR",serif;margin:0}
+.day summary span{color:var(--sub);font-size:15px}
+.day summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.subj{border-top:1px solid var(--line);padding:16px 18px 18px}
+.sname{font:700 19px/1.3 "Noto Serif KR",serif;margin:0}
+.subj .meta{margin:4px 0 12px}
+.subj .card{background:var(--bg)}
+.none{margin:0;color:var(--sub);font-size:14px}
 footer{margin-top:48px;color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>3-2 기말대비</h1>
-  <p class="lead">시험별로 만든 플래시카드와 문제집을 한곳에서 바로 엽니다.</p>
-  <nav class="jump" aria-label="시험 바로가기">
-    <a href="#chimgu">침구의학(김)</a>
-    <a href="#sanbu">산과 · 부인과</a>
-    <a href="#pibu">피부외과학</a>
+  <p class="lead">시험 날짜를 눌러 펴고 접습니다.</p>
+  <nav class="jump" aria-label="시험 날짜 바로가기">
+    <a href="#d1214">12/14 (월)</a>
+    <a href="#d1215">12/15 (화)</a>
+    <a href="#d1216">12/16 (수)</a>
+    <a href="#d1217">12/17 (목)</a>
+    <a href="#d1218">12/18 (금)</a>
+    <a href="#d1221">12/21 (월)</a>
+    <a href="#d1222">12/22 (화)</a>
+    <a href="#d1223">12/23 (수)</a>
   </nav>
 
-  <section id="chimgu" class="chim">
-    <div class="sh">
-      <h2>침구의학(김)</h2>
-      <div class="meta"><span><b>60분</b></span><span>주관식, 단답형 위주</span><span>답안은 되도록 한자로</span></div>
-    </div>
-    <div class="grid">
-      <a class="card" href="chimgu/">
-        <span class="kind">플래시카드</span>
-        <h3>침구의학 9~14주차 플래시카드</h3>
-        <p>증상을 보고 혈자리를 떠올리는 카드, 주차별로 골라 보기</p>
-        <span class="go">열기 →</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="sanbu" class="sb">
-    <div class="sh">
-      <h2>산과 · 부인과</h2>
-      <div class="meta"><span><b>50분</b> (한 시험)</span><span>부인과 20문항 · 산과 20문항</span><span>모두 고르시오, 답 개수 n개</span></div>
-    </div>
-    <div class="grid">
+  <details id="d1214" class="day chim">
+    <summary><h2>12월 14일 (월)</h2><span>산과·부인과 · 피부외과학</span></summary>
+    <div class="subj">
+      <h3 class="sname">부인과학 (산과 · 부인과)</h3>
+      <div class="meta"><span><b>09:30</b></span><span>50분</span><span>김동철/한상겸/노언지</span><span>부인과 20문항 · 산과 20문항</span><span>모두 고르시오, 답 개수 n개</span></div>
+      <div class="grid">
       <a class="card" href="sangwa/">
         <span class="kind">플래시카드</span>
         <h3>산과 플래시카드</h3>
@@ -107,25 +110,142 @@ footer{margin-top:48px;color:var(--sub);font-size:14px;border-top:1px solid var(
         <p>112문항 · 부인과 시험핵심 · 별표·메모</p>
         <span class="go">열기 →</span>
       </a>
+      </div>
     </div>
-  </section>
-
-  <section id="pibu" class="pibu">
-    <div class="sh">
-      <h2>피부외과학</h2>
-    </div>
-    <div class="grid">
+    <div class="subj">
+      <h3 class="sname">피부외과학</h3>
+      <div class="meta"><span><b>11:00</b></span><span>50분</span><span>지선영</span></div>
+      <div class="grid">
       <a class="card" href="pibu/">
         <span class="kind">플래시카드</span>
         <h3>피부외과학 기말 카드</h3>
         <p>기출 · 교수님 언급 문제, 카드 · 목록 · 시험 보기</p>
         <span class="go">열기 →</span>
       </a>
+      </div>
     </div>
-  </section>
+  </details>
+
+  <details id="d1215" class="day sb">
+    <summary><h2>12월 15일 (화)</h2><span>간계내과학 · 추나의학</span></summary>
+    <div class="subj">
+      <h3 class="sname">간계내과학</h3>
+      <div class="meta"><span><b>09:30</b></span><span>50분</span><span>김경순</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+    <div class="subj">
+      <h3 class="sname">추나의학</h3>
+      <div class="meta"><span><b>11:00</b></span><span>50분</span><span>우창훈/우창윤</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+  </details>
+
+  <details id="d1216" class="day chim">
+    <summary><h2>12월 16일 (수)</h2><span>소아과학 · 신계내과학</span></summary>
+    <div class="subj">
+      <h3 class="sname">소아과학</h3>
+      <div class="meta"><span><b>09:30</b></span><span>60분</span><span>조연수</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+    <div class="subj">
+      <h3 class="sname">신계내과학</h3>
+      <div class="meta"><span><b>11:00</b></span><span>50분</span><span>신현철/진동은</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+  </details>
+
+  <details id="d1217" class="day sb">
+    <summary><h2>12월 17일 (목)</h2><span>폐계내과학 · 약침학</span></summary>
+    <div class="subj">
+      <h3 class="sname">폐계내과학</h3>
+      <div class="meta"><span><b>09:30</b></span><span>50분</span><span>최해윤/김종대</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+    <div class="subj">
+      <h3 class="sname">약침학</h3>
+      <div class="meta"><span><b>11:00</b></span><span>50분</span><span>우상하</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+  </details>
+
+  <details id="d1218" class="day chim">
+    <summary><h2>12월 18일 (금)</h2><span>침구의학(김) · 비계내과학</span></summary>
+    <div class="subj">
+      <h3 class="sname">침구의학(김)</h3>
+      <div class="meta"><span><b>09:30</b></span><span>60분</span><span>김재수</span><span>주관식, 단답형 위주</span><span>답안은 되도록 한자로</span></div>
+      <div class="grid">
+      <a class="card" href="chimgu/">
+        <span class="kind">플래시카드</span>
+        <h3>침구의학 9~14주차 플래시카드</h3>
+        <p>증상을 보고 혈자리를 떠올리는 카드, 주차별로 골라 보기</p>
+        <span class="go">열기 →</span>
+      </a>
+      </div>
+    </div>
+    <div class="subj">
+      <h3 class="sname">비계내과학</h3>
+      <div class="meta"><span><b>11:00</b></span><span>30분</span><span>김대준</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+  </details>
+
+  <details id="d1221" class="day sb">
+    <summary><h2>12월 21일 (월)</h2><span>심계내과학 · 방사선학</span></summary>
+    <div class="subj">
+      <h3 class="sname">심계내과학</h3>
+      <div class="meta"><span><b>09:30</b></span><span>50분</span><span>장우석</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+    <div class="subj">
+      <h3 class="sname">방사선학</h3>
+      <div class="meta"><span><b>11:00</b></span><span>100분</span><span>정태영</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+  </details>
+
+  <details id="d1222" class="day chim">
+    <summary><h2>12월 22일 (화)</h2><span>안이비인후과학 · 재활의학</span></summary>
+    <div class="subj">
+      <h3 class="sname">안이비인후과학</h3>
+      <div class="meta"><span><b>09:30</b></span><span>60분</span><span>황보민</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+    <div class="subj">
+      <h3 class="sname">재활의학</h3>
+      <div class="meta"><span><b>11:00</b></span><span>50분</span><span>우창훈</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+  </details>
+
+  <details id="d1223" class="day sb">
+    <summary><h2>12월 23일 (수)</h2><span>신경정신과학 · 침구의학(이) · 사상의학</span></summary>
+    <div class="subj">
+      <h3 class="sname">신경정신과학</h3>
+      <div class="meta"><span><b>09:30</b></span><span>50분</span><span>김상호</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+    <div class="subj">
+      <h3 class="sname">침구의학(이)</h3>
+      <div class="meta"><span><b>11:00</b></span><span>60분</span><span>이윤규</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+    <div class="subj">
+      <h3 class="sname">사상의학</h3>
+      <div class="meta"><span><b>13:00</b></span><span>60분</span><span>김성태</span></div>
+      <div class="grid"><!-- 자료 카드 넣는 자리 --><p class="none">아직 자료 없음</p></div>
+    </div>
+  </details>
 
   <footer>메모와 별표는 지금 쓰는 기기(브라우저)에 저장됩니다.</footer>
 </div>
+<script>
+(function(){var K='days-open',s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+var now=new Date(),md=(now.getMonth()+1)*100+now.getDate(),ds=[].slice.call(document.querySelectorAll('details.day'));
+var next=ds.filter(function(d){var n=+d.id.slice(1);return now.getMonth()===11?n>=md:true})[0];
+ds.forEach(function(d){d.open=d.id in s?s[d.id]:d===next;
+d.querySelector('summary').addEventListener('click',function(){setTimeout(function(){s[d.id]=d.open;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}},0)})});
+document.querySelectorAll('.jump a').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d)d.open=true})});})();
+</script>
 <script src="nav.js" data-root="1" defer></script>
 </body>
 </html>
