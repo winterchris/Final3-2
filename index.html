@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3-2 기말대비</title>
-<meta name="claude:search" content="한의대 기말고사 대비 자료 링크를 시험별로 모은 목차 페이지입니다. 침구의학(김), 산과·부인과 시험마다 플래시카드와 문제집 카드를 눌러 바로 엽니다. 시험 형식 메모가 함께 있는 공부 자료 허브, 마스터북 같은 모음 페이지입니다.">
+<meta name="claude:search" content="한의대 기말고사 대비 자료 링크를 시험별로 모은 목차 페이지입니다. 침구의학(김), 산과·부인과, 피부외과학 시험마다 플래시카드와 문제집 카드를 눌러 바로 엽니다. 시험 형식 메모가 함께 있는 공부 자료 허브, 마스터북 같은 모음 페이지입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,8 @@ LAYOUT: 상단 시험 바로가기 칩, 아래 시험별 섹션, 태블릿에서
 --bg:light-dark(#f6f3f7,#141218);--paper:light-dark(#ffffff,#221e27);--ink:light-dark(#231c27,#efe9f2);
 --sub:light-dark(#6e6474,#a99fb0);--line:light-dark(#e3dbe6,#3a3340);
 --a:light-dark(#8a2d6b,#e08cc4);--as:light-dark(#f3e3ee,#3a2535);
---b:light-dark(#1f4f7a,#8cb8e0);--bs:light-dark(#e3edf6,#1c2a38)}
+--b:light-dark(#1f4f7a,#8cb8e0);--bs:light-dark(#e3edf6,#1c2a38);
+--p:light-dark(#7a3b2e,#f0a58f);--ps:light-dark(#f4e7e1,#3a2721)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
@@ -47,6 +48,7 @@ section{margin-top:36px}
 .go{margin-top:auto;font-weight:700;color:var(--c);font-size:15px}
 .chim{--c:var(--a);--cs:var(--as)}
 .sb{--c:var(--b);--cs:var(--bs)}
+.pibu{--c:var(--p);--cs:var(--ps)}
 footer{margin-top:48px;color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
 </style>
 </head>
@@ -57,6 +59,7 @@ footer{margin-top:48px;color:var(--sub);font-size:14px;border-top:1px solid var(
   <nav class="jump" aria-label="시험 바로가기">
     <a href="#chimgu">침구의학(김)</a>
     <a href="#sanbu">산과 · 부인과</a>
+    <a href="#pibu">피부외과학</a>
   </nav>
 
   <section id="chimgu" class="chim">
@@ -102,6 +105,20 @@ footer{margin-top:48px;color:var(--sub);font-size:14px;border-top:1px solid var(
         <span class="kind">시험핵심 · 기출</span>
         <h3>부인과학 시험핵심 + 기출 (112문항)</h3>
         <p>112문항 · 부인과 시험핵심 · 별표·메모</p>
+        <span class="go">열기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="pibu" class="pibu">
+    <div class="sh">
+      <h2>피부외과학</h2>
+    </div>
+    <div class="grid">
+      <a class="card" href="pibu/">
+        <span class="kind">플래시카드</span>
+        <h3>피부외과학 기말 카드</h3>
+        <p>기출 · 교수님 언급 문제, 카드 · 목록 · 시험 보기</p>
         <span class="go">열기 →</span>
       </a>
     </div>

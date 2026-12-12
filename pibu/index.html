@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>피부외과학 기말 카드</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f0ec,#151413);--card:light-dark(#fffdfa,#211f1d);--ink:light-dark(#1d1b19,#eeeae5);--mute:light-dark(#6f6a64,#a39d96);--line:light-dark(#ddd6ce,#37332f);--red:light-dark(#d0161b,#ff6b6b);--acc:light-dark(#7a3b2e,#f0a58f);--heart:light-dark(#d6336c,#ff7aa5);--prof:light-dark(#b25e00,#ffb35c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px clamp(12px,3vw,24px) 60px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:8px}
+h1{font-size:clamp(22px,4vw,28px);margin:0;text-wrap:balance}
+.cnt{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-size:15px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.sub{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.stage{perspective:1600px}
+.cardx{position:relative;min-height:min(62vh,520px);cursor:pointer}
+.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.cardx.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -18px #0006;padding:clamp(18px,4vw,36px);display:flex;flex-direction:column;overflow:auto}
+.back{transform:rotateY(180deg)}
+.lab{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hb{color:var(--heart);font-weight:700;letter-spacing:1px}.pb{color:var(--prof);font-weight:700}
+.q{font-size:clamp(22px,4.2vw,28px);font-weight:700;line-height:1.5;margin:auto 0;text-wrap:pretty}
+.hint{color:var(--mute);font-size:14px;text-align:center}
+.qs{font-size:15px;color:var(--mute);margin:6px 0 12px;font-weight:600}
+ul.a{margin:0;padding-left:1.1em;font-size:clamp(17px,3vw,20px);line-height:1.75}
+ul.a li{margin:4px 0}
+.k{color:var(--red);font-weight:700}
+ruby{ruby-position:under}rt{font-size:.56em;font-weight:400;color:light-dark(#8a5a2b,#d7a66f);letter-spacing:0}.k rt{color:var(--red);opacity:.85}
+.y{font-weight:600;background:linear-gradient(transparent 55%,light-dark(#ffe45c,#7a6400) 55%);padding:0 1px}
+ul.a{line-height:2.1}.q{line-height:1.9}
+.star{position:absolute;top:10px;right:14px;z-index:5;width:44px;height:44px;border:0;background:none;font-size:28px;color:var(--mute);cursor:pointer}.star.on{color:#e0a400}
+.chk{position:absolute;top:10px;right:58px;z-index:5;width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--mute);cursor:pointer;opacity:.55}.chk.on{color:#16a34a;opacity:1}
+.mk{font-size:13px;margin-left:6px}.mk.t{color:#16a34a}.mk.s{color:#e0a400}
+.ctl{display:flex;gap:10px;justify-content:center;padding:14px 0}
+.ctl button{min-height:46px;min-width:96px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.ctl .m{background:var(--acc);border-color:var(--acc);color:var(--card)}
+textarea{display:block;width:100%;min-height:70px;field-sizing:content;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.6 inherit;font-family:inherit;background:var(--card);color:var(--ink);resize:vertical}
+.ml{font-size:13px;color:var(--mute);margin-top:6px}
+.list .it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.list .iq{font-weight:700;font-size:18px;margin:4px 0 8px}
+.list ul.a{font-size:17px}
+.sec{margin:22px 0 10px;font-weight:700;color:var(--acc)}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.tq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px)}
+.tq .q{margin:10px 0 14px;font-size:clamp(20px,3.6vw,25px)}
+.tq textarea{min-height:120px;font-size:17px}
+.res{margin-top:14px;border-radius:12px;padding:14px 16px}
+.res.ok{background:light-dark(#e7f6ec,#163322);border:1px solid light-dark(#7cc596,#2f7a4b)}
+.res.mid{background:light-dark(#fff6d6,#3a3212);border:1px solid light-dark(#e3c15a,#8a7322)}
+.res.ng{background:light-dark(#fdecec,#3a1717);border:1px solid light-dark(#e79b9b,#8a3434)}
+.vd{font-weight:700;font-size:18px;margin-bottom:8px}
+.kc{display:inline-block;margin:3px 4px 3px 0;padding:2px 10px;border-radius:999px;font-size:14px;border:1px solid var(--line)}
+.kc.h{background:light-dark(#d9f2e2,#1d4a2f)}.kc.x{background:light-dark(#f7dada,#4a1d1d);text-decoration:none}
+.tsum .wl{padding:8px 0;border-bottom:1px dashed var(--line)}
+@media (prefers-reduced-motion:reduce){.in{transition:none}}
+header{padding-top:28px}
+</style></head><body><main>
+<header><h1>피부외과학 기말 카드</h1><span class="cnt" id="cnt"></span></header>
+<div class="bar" id="flt">
+ <button class="chip on" data-f="all">전체</button>
+ <button class="chip" data-f="h">♥ 기출</button>
+ <button class="chip" data-f="p">📌 교수님 언급</button>
+ <button class="chip" data-f="s">★ 별표</button>
+ <button class="chip" data-f="t">✔ 오늘 외울 것</button>
+</div>
+<div class="sub">
+ <button class="chip on" id="vCard">카드</button><button class="chip" id="vList">목록</button><button class="chip" id="vTest">✍️ 시험</button>
+ <span style="width:12px"></span>
+ <button class="chip" id="mix">섞기</button>
+ <button class="chip" id="tclr">✔ 체크 모두 해제</button>
+</div>
+<div class="prog"><i id="pg"></i></div>
+<div id="view"></div>
+<p class="ml" style="text-align:center">카드를 누르거나 Space로 뒤집기 · ←/→ 로 이동 · 빨간 글씨 = 핵심 키워드 · 노란 형광 = 그다음 중요</p>
+</main>
+<script>
+const D=[{"id": 0, "h": 5, "prof": 0, "g": "h", "q": "Raynaud&#x27;s disease에 대해 <ruby>說<rt>설</rt></ruby><ruby>明<rt>명</rt></ruby>", "a": ["<b class=\"k\">젊은 여성</b>에서 호발", "손발가락에 돌발적인 <b class=\"k\"><ruby>厥<rt>궐</rt></ruby><ruby>冷<rt>랭</rt></ruby></b>, <b class=\"y\"><ruby>靑<rt>청</rt></ruby><ruby>色<rt>색</rt></ruby></b>, <b class=\"y\"><ruby>蒼<rt>창</rt></ruby><ruby>白<rt>백</rt></ruby></b>, <b class=\"k\"><ruby>刺<rt>자</rt></ruby><ruby>痛<rt>통</rt></ruby></b>, <b class=\"k\"><ruby>麻<rt>마</rt></ruby><ruby>木<rt>목</rt></ruby><ruby>感<rt>감</rt></ruby></b>", "오래되면 <b class=\"y\">경화</b>로 인해 손발가락의 <b class=\"y\">굴신불리</b> 발생", "발작은 <b class=\"y\">수분~수시간</b>", "심한 경우 수차례 발작, 국소 <b class=\"y\">궤양과 괴사</b> 유발", "<b class=\"k\">정서적 자극, 한랭</b>으로 유발, <b class=\"y\">겨울철</b>에 심함", "완해되면 <b class=\"k\">정상으로 회복</b>"], "kw": [{"t": "젊은 여성", "u": [["젊은"], ["여자"]]}, {"t": "厥冷", "u": [["궐랭"]]}, {"t": "刺痛", "u": [["자통"]]}, {"t": "麻木感", "u": [["마목감"]]}, {"t": "정서적 자극, 한랭", "u": [["정서적"], ["자극"], ["한랭"]]}, {"t": "정상으로 회복", "u": [["정상으로"], ["회복"]]}]}, {"id": 1, "h": 3, "prof": 0, "g": "h", "q": "단순포진의 분류는?", "a": ["단순 포진 바이러스는 <b class=\"y\">1형과 2형</b>의 두 종류", "<b class=\"k\">I형</b> : <b class=\"k\">배꼽 상부</b>, 즉 주로 <b class=\"y\">입 주위</b>를 침범", "<b class=\"k\">II형</b> : <b class=\"k\">배꼽 하부</b>, 즉 주로 <b class=\"y\">성기 부위</b>를 침범", "피부 점막의 <b class=\"k\">물집</b>과 같은 가벼운 증상에서부터 <b class=\"k\">뇌염</b>과 같은 중증의 질환까지 다양한 증상"], "kw": [{"t": "I형", "u": [["1형"]]}, {"t": "배꼽 상부", "u": [["배꼽"], ["위"]]}, {"t": "II형", "u": [["2형"]]}, {"t": "배꼽 하부", "u": [["배꼽"], ["아래"]]}, {"t": "물집", "u": [["물집"]]}, {"t": "뇌염", "u": [["뇌염"]]}]}, {"id": 2, "h": 3, "prof": 0, "g": "h", "q": "<ruby>紅<rt>홍</rt></ruby><ruby>疫<rt>역</rt></ruby>의 <ruby>診<rt>진</rt></ruby><ruby>斷<rt>단</rt></ruby><ruby>上<rt>상</rt></ruby> 특징적인 증상", "a": ["<b class=\"k\">고열</b>, <b class=\"k\">Koplik&#x27;s spot</b>, 특징적인 코감기 증세(<b class=\"y\">콧물</b>), <b class=\"k\">피부발진</b>", "몹시 <b class=\"y\">눈물</b>을 흘리면서 울었다는 인상을 주는 것(<b class=\"k\">결막염</b>)이 특징"], "kw": [{"t": "고열", "u": [["고열"]]}, {"t": "Koplik's spot", "u": [["kopliks"], ["spot"]]}, {"t": "피부발진", "u": [["피부발진"]]}, {"t": "결막염", "u": [["결막염"]]}]}, {"id": 3, "h": 3, "prof": 0, "g": "h", "q": "<ruby>疥<rt>개</rt></ruby><ruby>瘡<rt>창</rt></ruby> 각각의 <ruby>原<rt>원</rt></ruby><ruby>因<rt>인</rt></ruby>(<ruby>五<rt>오</rt></ruby><ruby>疥<rt>개</rt></ruby>)", "a": ["① <b class=\"k\"><ruby>乾<rt>건</rt></ruby><ruby>疥<rt>개</rt></ruby></b> : <ruby>因<rt>인</rt></ruby><b class=\"k\"><ruby>肺<rt>폐</rt></ruby><ruby>經<rt>경</rt></ruby><ruby>之<rt>지</rt></ruby><ruby>燥<rt>조</rt></ruby><ruby>熱<rt>열</rt></ruby></b>, <b class=\"y\">피부건조</b>, 소양, <b class=\"y\">백색인설</b>", "② <b class=\"k\"><ruby>濕<rt>습</rt></ruby><ruby>疥<rt>개</rt></ruby></b> : <ruby>因<rt>인</rt></ruby><b class=\"k\"><ruby>脾<rt>비</rt></ruby><ruby>經<rt>경</rt></ruby><ruby>之<rt>지</rt></ruby><ruby>濕<rt>습</rt></ruby></b>, <b class=\"y\"><ruby>化<rt>화</rt></ruby><ruby>膿<rt>농</rt></ruby><ruby>腫<rt>종</rt></ruby><ruby>痛<rt>통</rt></ruby></b>, 터지면 <b class=\"y\">황색 삼출물</b>, 심하면 검은 즙이 흘러나옴", "③ <b class=\"k\"><ruby>砂<rt>사</rt></ruby><ruby>疥<rt>개</rt></ruby></b> : <ruby>因<rt>인</rt></ruby><b class=\"k\"><ruby>血<rt>혈</rt></ruby><ruby>液<rt>액</rt></ruby><ruby>凝<rt>응</rt></ruby><ruby>滯<rt>체</rt></ruby></b>, <b class=\"y\"><ruby>細<rt>세</rt></ruby><ruby>砂<rt>사</rt></ruby><ruby>狀<rt>상</rt></ruby></b>, <b class=\"y\">작열감</b>, 적색, 터지면 수분이 있음, 소양, 동통", "④ <b class=\"k\"><ruby>蟲<rt>충</rt></ruby><ruby>疥<rt>개</rt></ruby></b> : <ruby>因<rt>인</rt></ruby><b class=\"k\"><ruby>肝<rt>간</rt></ruby><ruby>經<rt>경</rt></ruby><ruby>之<rt>지</rt></ruby><ruby>風<rt>풍</rt></ruby></b>, <b class=\"y\">소양이 극심</b>하나 <b class=\"y\">동통은 없음</b>", "⑤ <b class=\"k\"><ruby>膿<rt>농</rt></ruby><ruby>疥<rt>개</rt></ruby></b> : <ruby>因<rt>인</rt></ruby><b class=\"k\"><ruby>腎<rt>신</rt></ruby><ruby>經<rt>경</rt></ruby><ruby>濕<rt>습</rt></ruby><ruby>熱<rt>열</rt></ruby></b> <ruby>或<rt>혹</rt></ruby> <b class=\"k\"><ruby>脾<rt>비</rt></ruby><ruby>經<rt>경</rt></ruby><ruby>之<rt>지</rt></ruby><ruby>濕<rt>습</rt></ruby></b>, <b class=\"y\"><ruby>豆<rt>두</rt></ruby><ruby>粒<rt>립</rt></ruby><ruby>狀<rt>상</rt></ruby></b>, <ruby>便<rt>변</rt></ruby><ruby>軟<rt>연</rt></ruby>, 고름은 담백색, 소양, 동통"], "kw": [{"t": "乾疥", "u": [["건개"]]}, {"t": "肺經之燥熱", "u": [["폐경지조열"]]}, {"t": "濕疥", "u": [["습개"]]}, {"t": "脾經之濕", "u": [["비경지습"]]}, {"t": "砂疥", "u": [["사개"]]}, {"t": "血液凝滯", "u": [["혈액응체"]]}, {"t": "蟲疥", "u": [["충개"]]}, {"t": "肝經之風", "u": [["간경지풍"]]}, {"t": "膿疥", "u": [["농개"]]}, {"t": "腎經濕熱", "u": [["신경습열"]]}]}, {"id": 4, "h": 3, "prof": 0, "g": "h", "q": "Burrow ink test", "a": ["<b class=\"y\">굴잉크 검사</b>라고도 하며, 의심되는 부위에 <b class=\"k\">잉크</b>를 발라 문지른 다음 <b class=\"k\">알코올 솜</b>으로 닦아낸다.", "옴에 감염된 경우 특징적인 <b class=\"k\">지그재그 모양의 선</b>이 나타나는데, 바로 <b class=\"y\">굴에 잉크가 스며들어</b> 보이게 되는 것"], "kw": [{"t": "잉크", "u": [["잉크"]]}, {"t": "알코올 솜", "u": [["알코올"], ["솜"]]}, {"t": "지그재그 모양의 선", "u": [["지그재그"], ["모양의"], ["선"]]}]}, {"id": 5, "h": 3, "prof": 1, "g": "h", "q": "Pellagra 설명(3D 증상)", "a": ["<b class=\"y\">만성 소모성</b> 경과를 보이는 <b class=\"y\">결핍성</b> 질환으로 <b class=\"y\">소화기관, 신경계 및 피부</b>를 침범하여", "특징적인 <b class=\"k\">3D 증상</b>(<b class=\"k\">diarrhea, dementia, dermatitis</b>)을 일으킨다."], "kw": [{"t": "3D 증상", "u": [["3d"], ["증상"]]}, {"t": "diarrhea, dementia, dermatitis", "u": [["diarrhea"], ["dementia"], ["dermatitis"]]}]}, {"id": 6, "h": 3, "prof": 0, "g": "h", "q": "<ruby>白<rt>백</rt></ruby><ruby>斑<rt>반</rt></ruby><ruby>症<rt>증</rt></ruby>과 <ruby>紫<rt>자</rt></ruby><ruby>白<rt>백</rt></ruby><ruby>癜<rt>전</rt></ruby><ruby>風<rt>풍</rt></ruby>, <ruby>白<rt>백</rt></ruby><ruby>癬<rt>선</rt></ruby><ruby>症<rt>증</rt></ruby>의 우드등 소견", "a": ["백반증 : 흰색 반점의 경계가 <b class=\"y\">뚜렷</b>, <b class=\"k\">밝은 청백색</b> 형광", "어루러기(<ruby>紫<rt>자</rt></ruby><ruby>白<rt>백</rt></ruby><ruby>癜<rt>전</rt></ruby><ruby>風<rt>풍</rt></ruby>) : 병변 부위가 <b class=\"y\">뚜렷하지 않으면서</b> <b class=\"k\">황금색</b> 형광이 특징적으로 나타남", "머리백선증 : <b class=\"k\">황녹색</b> 형광"], "kw": [{"t": "밝은 청백색", "u": [["밝은"], ["청백색"]]}, {"t": "황금색", "u": [["황금색"]]}, {"t": "황녹색", "u": [["황녹색"]]}]}, {"id": 7, "h": 3, "prof": 0, "g": "h", "q": "Tinel 징후, Phalen 검사 설명", "a": ["Tinel 징후는 손목 부위 <b class=\"k\">정중신경을 타진</b>했을 때 정중신경 지배부에 <b class=\"y\">방사통</b> 발생 여부를 관찰", "Phalen 검사는 손목을 약 <b class=\"k\">1분 동안 굴곡</b>시켜 정중신경 지배부에 <b class=\"y\">방사통과 감각 이상</b>을 관찰"], "kw": [{"t": "정중신경을 타진", "u": [["정중신경을"], ["타진"]]}, {"t": "1분 동안 굴곡", "u": [["1분"], ["동안"], ["굴곡"]]}]}, {"id": 8, "h": 3, "prof": 0, "g": "h", "q": "루푸스 진단기준 (6개 이상 적으시오.)", "a": ["1. <b class=\"k\">협부 발진</b> : 뺨에 <b class=\"y\">나비 모양 발진</b>이 생긴다.", "2. <b class=\"k\">광과민</b> : <b class=\"y\">자외선</b>에 노출되면 발진이 훨씬 쉽게 생긴다.", "3. <b class=\"k\">구강 궤양</b> : 구강 또는 <b class=\"y\">비인두</b>에 궤양이 잘 생긴다. <b class=\"y\">베체트병과 감별</b>.", "4. <b class=\"k\">장막염</b> : <b class=\"y\">흉막염, 심장막염</b> 등이 생기고, 그 안에 <b class=\"y\">물이 찰</b> 수도 있다.", "5. <b class=\"k\">신장 질환</b> : <b class=\"y\">단백뇨</b>가 있거나, 안에 <b class=\"y\">세포 cast</b>가 발생하는 증상", "6. <b class=\"k\">신경학적 이상</b> : <b class=\"y\">뇌전증 발작</b>", "→ <b class=\"k\">11개 항목 중 4항목 이상</b> 해당되면 SLE로 진단"], "kw": [{"t": "협부 발진", "u": [["협부"], ["발진"]]}, {"t": "광과민", "u": [["광과민"]]}, {"t": "구강 궤양", "u": [["구강"], ["궤양"]]}, {"t": "장막염", "u": [["장막염"]]}, {"t": "신장 질환", "u": [["신장"], ["질환"]]}, {"t": "신경학적 이상", "u": [["신경학적"], ["이상"]]}, {"t": "11개 항목 중 4항목 이상", "u": [["11개"], ["항목"], ["중"], ["4항목"], ["이상"]]}]}, {"id": 9, "h": 3, "prof": 0, "g": "h", "q": "두 <ruby>種<rt>종</rt></ruby><ruby>類<rt>류</rt></ruby>의 멜라닌세포를 <ruby>說<rt>설</rt></ruby><ruby>明<rt>명</rt></ruby>", "a": ["① <b class=\"k\">eumelanin</b> : 피부나 모발의 <b class=\"y\">갈색 및 검은색</b>의 근원", "② <b class=\"k\">pheomelanin</b> : 모발에 <b class=\"y\">황색 내지 적갈색</b>의 엷은 색조"], "kw": [{"t": "eumelanin", "u": [["eumelanin"]]}, {"t": "pheomelanin", "u": [["pheomelanin"]]}]}, {"id": 10, "h": 3, "prof": 0, "g": "h", "q": "<ruby>痤<rt>좌</rt></ruby><ruby>瘡<rt>창</rt></ruby>의 <ruby>機<rt>기</rt></ruby><ruby>轉<rt>전</rt></ruby> 설명", "a": ["<b class=\"k\">Androgen</b>이 <b class=\"y\">피지선을 비대</b>시키고 <b class=\"y\">피지 분비를 증가</b>시켜 <b class=\"k\">모낭벽 이상각화</b>와 <b class=\"k\">피지 정체</b> 유발", "<b class=\"k\">면포</b> 형성 : <b class=\"k\">개방면포(BH), 폐쇄면포(WH)</b>", "<b class=\"k\">P. acnes</b>가 증식해 <b class=\"k\">유리지방산</b>을 형성, <b class=\"k\">모낭벽 자극</b> 및 <b class=\"k\">염증 유발</b>로 <b class=\"y\">구진·농포·결절</b> 발생", "<b class=\"y\">스트레스</b>와 <b class=\"y\">스테로이드 약물</b>, <b class=\"y\">화장품</b> 사용도 여드름을 악화시킴"], "kw": [{"t": "Androgen", "u": [["androgen"]]}, {"t": "모낭벽 이상각화", "u": [["모낭벽"], ["이상각화"]]}, {"t": "피지 정체", "u": [["피지"], ["정체"]]}, {"t": "면포", "u": [["면포"]]}, {"t": "개방면포(BH), 폐쇄면포(WH)", "u": [["bh", "개방면포", "개방면포bh"], ["wh", "폐쇄면포", "폐쇄면포wh"]]}, {"t": "P. acnes", "u": [["p"], ["acnes"]]}, {"t": "유리지방산", "u": [["유리지방산"]]}, {"t": "모낭벽 자극", "u": [["모낭벽"], ["자극"]]}, {"t": "염증 유발", "u": [["염증"], ["유발"]]}]}, {"id": 11, "h": 3, "prof": 1, "g": "h", "q": "<ruby>男<rt>남</rt></ruby><ruby>性<rt>성</rt></ruby><ruby>型<rt>형</rt></ruby> <ruby>脫<rt>탈</rt></ruby><ruby>毛<rt>모</rt></ruby>를 일으키는 세 가지 인자", "a": ["<b class=\"k\">유전적 소인</b>, <b class=\"k\">연령</b>, <b class=\"k\">남성 hormone</b>의 3 인자"], "kw": [{"t": "유전적 소인", "u": [["유전적"], ["소인"]]}, {"t": "연령", "u": [["연령"]]}, {"t": "남성 hormone", "u": [["남성"], ["hormone"]]}]}, {"id": 12, "h": 3, "prof": 0, "g": "h", "q": "<ruby>口<rt>구</rt></ruby><ruby>糜<rt>미</rt></ruby>의 <ruby>原<rt>원</rt></ruby><ruby>因<rt>인</rt></ruby> 네 가지", "a": ["① <b class=\"k\"><ruby>實<rt>실</rt></ruby><ruby>火<rt>화</rt></ruby><ruby>鬱<rt>울</rt></ruby><ruby>滯<rt>체</rt></ruby></b> : 갑자기 <b class=\"y\">구취, <ruby>便<rt>변</rt></ruby><ruby>利<rt>리</rt></ruby></b> 발생", "② <b class=\"k\"><ruby>虛<rt>허</rt></ruby><ruby>火<rt>화</rt></ruby></b> : <b class=\"y\">화병</b> 혹 <b class=\"y\">질병 치료 후</b>", "③ <b class=\"k\"><ruby>脾<rt>비</rt></ruby><ruby>氣<rt>기</rt></ruby><ruby>虛<rt>허</rt></ruby><ruby>弱<rt>약</rt></ruby>, <ruby>陽<rt>양</rt></ruby><ruby>氣<rt>기</rt></ruby><ruby>缺<rt>결</rt></ruby><ruby>乏<rt>핍</rt></ruby></b>", "④ <b class=\"k\"><ruby>相<rt>상</rt></ruby><ruby>火<rt>화</rt></ruby><ruby>妄<rt>망</rt></ruby><ruby>動<rt>동</rt></ruby></b> → <b class=\"y\"><ruby>損<rt>손</rt></ruby><ruby>氣<rt>기</rt></ruby>, <ruby>胃<rt>위</rt></ruby><ruby>口<rt>구</rt></ruby><ruby>熏<rt>훈</rt></ruby><ruby>蒸<rt>증</rt></ruby></b>"], "kw": [{"t": "實火鬱滯", "u": [["실화울체"]]}, {"t": "虛火", "u": [["허화"]]}, {"t": "脾氣虛弱, 陽氣缺乏", "u": [["비기허약"], ["양기결핍"]]}, {"t": "相火妄動", "u": [["상화망동"]]}]}, {"id": 13, "h": 3, "prof": 0, "g": "h", "q": "Behcet&#x27;s syndrome을 진단하기 위한 주증상 4가지는?", "a": ["① <b class=\"k\">재발성 구강 궤양</b>", "② <b class=\"k\">피부 증상</b> : <b class=\"y\">결절 홍반양 발진</b>, <b class=\"y\">피하 혈전성 정맥염</b>, 피부의 자극성 항진", "③ <b class=\"k\">안 증상</b> : <b class=\"y\">재발성 전방 축농</b>, <b class=\"y\">홍채염</b>, 홍채모양체염, 맥락망막염", "④ <b class=\"k\">외음부 궤양</b>"], "kw": [{"t": "재발성 구강 궤양", "u": [["재발성"], ["구강"], ["궤양"]]}, {"t": "피부 증상", "u": [["피부"], ["증상"]]}, {"t": "안 증상", "u": [["안"], ["증상"]]}, {"t": "외음부 궤양", "u": [["외음부"], ["궤양"]]}]}, {"id": 14, "h": 0, "prof": 1, "g": "p", "q": "<ruby>疥<rt>개</rt></ruby><ruby>癬<rt>선</rt></ruby>(Scabies)의 원인, 진단 특이점", "a": ["원인 : <b class=\"k\">Sarcoptes scabiei</b>. <b class=\"y\">옴진드기</b> 혹은 소양진드기(itch mite)라 불린다.", "진단 특이점 : 약간 융기된 <b class=\"y\">회색, 암갈색</b>의 <b class=\"y\">굴곡된 선</b>, 즉 <b class=\"k\">수도(burrow)</b>"], "kw": [{"t": "Sarcoptes scabiei", "u": [["sarcoptes"], ["scabiei"]]}, {"t": "수도(burrow)", "u": [["burrow", "수도", "수도burrow"]]}]}, {"id": 15, "h": 0, "prof": 1, "g": "p", "q": "<ruby>白<rt>백</rt></ruby><ruby>斑<rt>반</rt></ruby><ruby>症<rt>증</rt></ruby>의 원인설", "a": ["① 자신의 면역기능이 자신의 색소세포를 <b class=\"y\">이물질로 잘못 인식하고 파괴</b>시킨다는 <b class=\"k\">자가면역설</b>", "② 비정상적인 기능을 가진 신경세포가 <b class=\"y\">화학물질을 분비</b>하여 주변의 색소세포에 손상을 일으킨다는 <b class=\"k\">신경체액설</b>", "③ 멜라닌 세포가 <b class=\"y\">스스로 파괴</b>되어 백반증이 생긴다고 하는 <b class=\"k\">멜라닌세포 자가파괴설</b>"], "kw": [{"t": "자가면역설", "u": [["자가면역설"]]}, {"t": "신경체액설", "u": [["신경체액설"]]}, {"t": "멜라닌세포 자가파괴설", "u": [["멜라닌세포"], ["자가파괴설"]]}]}, {"id": 16, "h": 0, "prof": 1, "g": "p", "q": "Raynaud&#x27;s syndrome에서의 특징적인 색깔의 변화", "a": ["<b class=\"y\">허혈발작</b>으로 혈관의 마비 및 <b class=\"k\"><ruby>蒼<rt>창</rt></ruby><ruby>白<rt>백</rt></ruby>, <ruby>靑<rt>청</rt></ruby><ruby>色<rt>색</rt></ruby><ruby>症<rt>증</rt></ruby>, <ruby>紅<rt>홍</rt></ruby><ruby>斑<rt>반</rt></ruby><ruby>症<rt>증</rt></ruby>(<ruby>發<rt>발</rt></ruby><ruby>赤<rt>적</rt></ruby>)</b>"], "kw": [{"t": "蒼白, 靑色症, 紅斑症(發赤)", "u": [["창백"], ["청색증"], ["발적", "홍반증", "홍반증발적"]]}]}, {"id": 17, "h": 0, "prof": 1, "g": "p", "q": "<ruby>圓<rt>원</rt></ruby><ruby>形<rt>형</rt></ruby><ruby>脫<rt>탈</rt></ruby><ruby>毛<rt>모</rt></ruby><ruby>症<rt>증</rt></ruby>의 진단을 내릴 수 있는 <ruby>診<rt>진</rt></ruby><ruby>斷<rt>단</rt></ruby>기준", "a": ["<b class=\"k\">1~수 개의 원형 탈모반</b>(환부는 <b class=\"y\"><ruby>光<rt>광</rt></ruby><ruby>滑<rt>활</rt></ruby></b>)", "병변 가장자리 <b class=\"k\">감탄 부호 모발</b>", "<b class=\"k\">염증 증상 없음</b>"], "kw": [{"t": "1~수 개의 원형 탈모반", "u": [["1"], ["수"], ["개의"], ["원형"], ["탈모반"]]}, {"t": "감탄 부호 모발", "u": [["감탄"], ["부호"], ["모발"]]}, {"t": "염증 증상 없음", "u": [["염증"], ["증상"], ["없음"]]}]}, {"id": 18, "h": 0, "prof": 1, "g": "p", "q": "어린 아기가 젖을 빨지 않고 자꾸 울며 보채기만 한다. 가능한 경우 네 가지", "a": ["① <b class=\"k\"><ruby>滯<rt>체</rt></ruby></b>한 경우", "② <b class=\"k\"><ruby>熱<rt>열</rt></ruby></b>", "③ <b class=\"k\"><ruby>驚<rt>경</rt></ruby><ruby>氣<rt>기</rt></ruby></b>", "④ <b class=\"k\"><ruby>鵝<rt>아</rt></ruby><ruby>口<rt>구</rt></ruby><ruby>瘡<rt>창</rt></ruby></b>"], "kw": [{"t": "滯", "u": [["체"]]}, {"t": "熱", "u": [["열"]]}, {"t": "驚氣", "u": [["경기"]]}, {"t": "鵝口瘡", "u": [["아구창"]]}]}];
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY='pibu_cards_v1';
+let st=LS.get(KEY,{stars:[],memo:{}});const stars=new Set(st.stars);const today=new Set(st.today||[]);
+const save=()=>{st.stars=[...stars];st.today=[...today];LS.set(KEY,st)};
+const inF=c=>flt==='all'||(flt==='s'?stars.has(c.id):flt==='t'?today.has(c.id):c.g===flt);
+let flt='all',mix=false,view='card',list=[],cur=0,flipped=false;
+const SECN={h:'♥ 기출 (하트 많은 순)',p:'📌 교수님 언급 (빨간 글씨)',o:'나머지'};
+const ord=D.slice().sort((a,b)=>({h:0,p:1,o:2}[a.g]-{h:0,p:1,o:2}[b.g])||(b.h-a.h)||(a.id-b.id));
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){if(view==='test'){T=null}let L=ord.filter(inF);list=mix?shuf(L):L;cur=0;flipped=false;render()}
+const badge=c=>(c.h?`<span class="hb">${'♥'.repeat(c.h)}</span>`:'')+(c.prof?'<span class="pb">📌 교수님 언급</span>':'');
+const ans=c=>`<ul class="a">${c.a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+const HM={"發": "발", "蟲": "충", "紅": "홍", "血": "혈", "診": "진", "乾": "건", "利": "리", "種": "종", "赤": "적", "疫": "역", "胃": "위", "火": "화", "蒸": "증", "男": "남", "滑": "활", "痤": "좌", "濕": "습", "風": "풍", "型": "형", "上": "상", "便": "변", "疥": "개", "動": "동", "因": "인", "性": "성", "之": "지", "癜": "전", "光": "광", "驚": "경", "鵝": "아", "妄": "망", "形": "형", "靑": "청", "圓": "원", "缺": "결", "虛": "허", "滯": "체", "麻": "마", "損": "손", "痛": "통", "症": "증", "機": "기", "氣": "기", "狀": "상", "原": "원", "刺": "자", "感": "감", "癬": "선", "燥": "조", "脫": "탈", "轉": "전", "實": "실", "斷": "단", "凝": "응", "化": "화", "腎": "신", "蒼": "창", "毛": "모", "熱": "열", "斑": "반", "腫": "종", "熏": "훈", "細": "세", "豆": "두", "乏": "핍", "說": "설", "鬱": "울", "肺": "폐", "明": "명", "木": "목", "膿": "농", "砂": "사", "白": "백", "糜": "미", "五": "오", "粒": "립", "經": "경", "脾": "비", "軟": "연", "類": "류", "相": "상", "厥": "궐", "紫": "자", "陽": "양", "瘡": "창", "弱": "약", "口": "구", "冷": "랭", "肝": "간", "或": "혹", "液": "액", "色": "색"};
+const SYN=[['ⅱ','2'],['ⅰ','1'],['ii형','2형'],['i형','1형'],['상부','위'],['하부','아래'],['여성','여자'],['겨울철','겨울']];
+const nrm=t=>{let x=[...t].map(ch=>HM[ch]||ch).join('').toLowerCase().replace(/[^0-9a-z가-힣<>%ⅰⅱ]/g,'');SYN.forEach(([a,b])=>{x=x.split(a).join(b)});return x};
+let T=null;
+function tstart(){const L=ord.filter(inF);T={set:mix?shuf(L):L.slice(),i:0,res:{},graded:false};trender()}
+function grade(c,ans){const A=nrm(ans);let tot=0,got=0;const det=c.kw.map(k=>{const hit=k.u.map(alts=>alts.some(a=>A.includes(a)));const r=hit.filter(Boolean).length/hit.length;tot+=1;got+=r;return {t:k.t,r}});const sc=tot?got/tot:0;return {sc,det}}
+function trender(){
+ if(!T){$('view').innerHTML='<div class="tq"><div class="vd">✍️ 시험 보기</div><p>위쪽 필터(전체 · ♥ 기출 · 📌 교수님 언급 · ★ 별표 · ✔ 오늘 외울 것)와 「섞기」 설정대로 문제가 나옵니다. 답을 서술형으로 적고 채점을 누르세요.</p><p class="ml">채점은 빨간 키워드가 답에 얼마나 들어 있는지로 봅니다. 띄어쓰기·문장부호는 무시하고, 한자 키워드는 한글 음으로 써도 맞습니다. 키워드의 60% 이상이면 정답, 35% 이상이면 부분 정답이고, 채점이 억울하면 직접 「맞음 처리」할 수 있습니다.</p><div class="ctl" style="justify-content:flex-start"><button class="m" id="tgo">시작</button></div></div>';$('tgo').onclick=tstart;$('cnt').textContent='';return}
+ if(!T.set.length){$('view').innerHTML='<div class="empty">문제가 없습니다. 필터를 바꿔 주세요.</div>';return}
+ if(T.i>=T.set.length){const ok=T.set.filter(c=>T.res[c.id]==='ok').length,mid=T.set.filter(c=>T.res[c.id]==='mid').length;const W=T.set.filter(c=>T.res[c.id]!=='ok');
+  $('cnt').textContent='결과';$('pg').style.width='100%';
+  $('view').innerHTML=`<div class="tq tsum"><div class="vd">${ok} / ${T.set.length} 정답${mid?` · 부분 정답 ${mid}`:''}</div>${W.length?'<div class="ml">다시 볼 문제</div>'+W.map(c=>`<div class="wl">${T.res[c.id]==='mid'?'△':'✗'} ${c.q}</div>`).join(''):'<p>전부 맞혔습니다!</p>'}<div class="ctl" style="justify-content:flex-start">${W.length?'<button class="m" id="twr">틀린 것만 다시</button>':''}<button id="tre">처음부터 다시</button></div></div>`;
+  if(W.length)$('twr').onclick=()=>{T={set:mix?shuf(W):W,i:0,res:{},graded:false};trender()};$('tre').onclick=tstart;return}
+ const c=T.set[T.i];$('cnt').textContent=`${T.i+1} / ${T.set.length}`;$('pg').style.width=((T.i+1)/T.set.length*100)+'%';
+ $('view').innerHTML=`<div class="tq"><div class="lab">문제 ${badge(c)}</div><div class="q">${c.q}</div><textarea id="tin" placeholder="답을 적어 보세요 (Ctrl+Enter 채점)"></textarea><div class="ctl" style="justify-content:flex-start"><button class="m" id="tgr">채점</button><button id="tsk">모르겠음</button></div><div id="tres"></div></div>`;
+ $('tin').focus();$('tgr').onclick=()=>tgrade(false);$('tsk').onclick=()=>tgrade(true);
+ $('tin').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();T.graded?tnext():tgrade(false)}});
+}
+function tgrade(skip){const c=T.set[T.i];const g=grade(c,skip?'':$('tin').value);const v=skip?'ng':g.sc>=0.6?'ok':g.sc>=0.35?'mid':'ng';T.res[c.id]=v;T.graded=true;
+ const lab={ok:'정답',mid:'부분 정답',ng:'오답'};
+ $('tres').innerHTML=`<div class="res ${v}"><div class="vd">${lab[v]} · 키워드 ${Math.round(g.sc*100)}%</div>${g.det.map(d=>`<span class="kc ${d.r>=0.5?'h':'x'}">${d.r>=0.5?'✓':'✗'} ${d.t}</span>`).join('')}<div style="margin-top:12px">${ans(c)}</div><div class="ctl" style="justify-content:flex-start">${v!=='ok'?'<button id="tok">맞음 처리</button>':'<button id="tng">틀림 처리</button>'}<button class="m" id="tnx">다음 →</button></div></div>`;
+ const tk=$('tok'),tn=$('tng');if(tk)tk.onclick=()=>{T.res[c.id]='ok';tk.textContent='맞음으로 처리함';tk.disabled=true};if(tn)tn.onclick=()=>{T.res[c.id]='ng';tn.textContent='틀림으로 처리함';tn.disabled=true};
+ $('tnx').onclick=tnext;$('tgr').disabled=true;$('tsk').disabled=true;$('tnx').focus()}
+function tnext(){T.i++;T.graded=false;trender()}
+
+function render(){
+ if(view==='test'){trender();return}
+ $('cnt').textContent=list.length?(view==='card'?`${cur+1} / ${list.length}`:`${list.length}문항`):'0';
+ $('pg').style.width=list.length?((cur+1)/list.length*100)+'%':'0';
+ if(!list.length){$('view').innerHTML='<div class="empty">'+(flt==='s'?'별표한 카드가 없습니다.':flt==='t'?'오늘 외울 것으로 체크한 카드가 없습니다.':'카드가 없습니다.')+'</div>';return}
+ if(view==='list'){let h='',g='';list.forEach(c=>{if(!mix&&c.g!==g){g=c.g;h+=`<div class="sec">${SECN[g]}</div>`}h+=`<div class="it"><div class="lab">${badge(c)}${today.has(c.id)?'<span class="mk t">✔</span>':''}${stars.has(c.id)?'<span class="mk s">★</span>':''}</div><div class="iq">${c.q}</div>${ans(c)}</div>`});$('view').innerHTML='<div class="list">'+h+'</div>';return}
+ const c=list[cur];
+ $('view').innerHTML=`<div class="stage"><div class="cardx${flipped?' f':''}" id="cx"><button class="chk${today.has(c.id)?' on':''}" id="chk" aria-label="오늘 외울 것" title="오늘 외울 것">✔</button><button class="star${stars.has(c.id)?' on':''}" id="star" aria-label="별표">${stars.has(c.id)?'★':'☆'}</button><div class="in"><div class="face"><div class="lab">문제 ${badge(c)}</div><div class="q">${c.q}</div><div class="hint">떠올린 뒤 눌러서 정답 확인</div></div><div class="face back"><div class="lab">정답 ${badge(c)}</div><div class="qs">${c.q}</div>${ans(c)}</div></div></div></div>
+ <div class="ctl"><button id="pv">← 이전</button><button class="m" id="fl">뒤집기</button><button id="nx">다음 →</button></div>
+ <div class="ml">암기법 메모 (자동 저장)</div><textarea id="memo" placeholder="외우는 방법을 적어 두세요">${(st.memo[c.id]||'').replace(/</g,'&lt;')}</textarea>`;
+ $('cx').onclick=e=>{if(e.target.closest('#star,#chk'))return;flip()};
+ $('chk').onclick=e=>{e.stopPropagation();today.has(c.id)?today.delete(c.id):today.add(c.id);save();render()};
+ $('star').onclick=e=>{e.stopPropagation();stars.has(c.id)?stars.delete(c.id):stars.add(c.id);save();render()};
+ $('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);$('fl').onclick=flip;
+ $('memo').oninput=e=>{st.memo[c.id]=e.target.value;save()};
+}
+function flip(){flipped=!flipped;const x=$('cx');if(x)x.classList.toggle('f',flipped)}
+function go(i){if(!list.length)return;cur=(i+list.length)%list.length;flipped=false;render()}
+document.querySelectorAll('#flt .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#flt .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');flt=b.dataset.f;build()});
+$('tclr').onclick=()=>{if(!today.size)return;if(!confirm('오늘 외울 것 체크를 모두 지울까요?'))return;today.clear();save();build()};
+$('mix').onclick=()=>{mix=!mix;$('mix').classList.toggle('on',mix);$('mix').textContent=mix?'섞는 중 (순서대로 보기)':'섞기';build()};
+const setV=v=>{view=v;['vCard','vList','vTest'].forEach(id=>$(id).classList.toggle('on',id==={card:'vCard',list:'vList',test:'vTest'}[v]));if(v==='test')T=null;render()};
+$('vCard').onclick=()=>setV('card');$('vList').onclick=()=>setV('list');$('vTest').onclick=()=>setV('test');
+addEventListener('keydown',e=>{if(view!=='card'||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}else if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+build();
+</script>
+<script src="../nav.js" defer></script></body></html>
