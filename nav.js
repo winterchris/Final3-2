@@ -25,6 +25,44 @@
     restore(); setTimeout(restore, 300); setTimeout(restore, 1000);
   });
 
+
+  /* 내 필기(.mynote) 편집: 왼쪽 ✎ 를 누르면 고칠 수 있고, 이 기기 브라우저에 저장됨 */
+  function initNotes() {
+    var nk = 'mynote:' + location.pathname, saved = {};
+    try { saved = JSON.parse(localStorage.getItem(nk) || '{}') || {}; } catch (e) {}
+    var seen = {};
+    document.querySelectorAll('.mynote').forEach(function (el) {
+      if (el.getAttribute('data-ed')) return;
+      var orig = el.textContent.replace(/^\s*✎\s*/, '');
+      seen[orig] = (seen[orig] || 0) + 1;
+      var key = orig + '#' + seen[orig];
+      el.setAttribute('data-ed', '1');
+      el.textContent = '';
+      var ico = document.createElement('span'), tx = document.createElement('span');
+      ico.textContent = '✎'; ico.style.cssText = 'cursor:pointer;padding:0 4px 0 0;';
+      ico.setAttribute('role', 'button'); ico.setAttribute('aria-label', '필기 수정');
+      tx.textContent = (key in saved) ? saved[key] : orig;
+      if (key in saved && saved[key] === '') el.style.display = 'none';
+      el.appendChild(ico); el.appendChild(tx);
+      function commit() {
+        tx.contentEditable = 'false'; ico.textContent = '✎'; el.style.background = '';
+        var v = tx.textContent.replace(/\s+/g, ' ').trim(); tx.textContent = v;
+        try { var m = JSON.parse(localStorage.getItem(nk) || '{}') || {}; m[key] = v; localStorage.setItem(nk, JSON.stringify(m)); } catch (e) {}
+        if (v === '') el.style.display = 'none';
+      }
+      ico.addEventListener('mousedown', function (e) { if (tx.isContentEditable) e.preventDefault(); });
+      ico.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (tx.isContentEditable) { commit(); return; }
+        tx.contentEditable = 'true'; ico.textContent = '✓'; el.style.background = '#fef9c3'; tx.focus();
+        var r = document.createRange(); r.selectNodeContents(tx); var s2 = getSelection(); s2.removeAllRanges(); s2.addRange(r);
+      });
+      tx.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); commit(); } });
+      tx.addEventListener('blur', function () { setTimeout(function () { if (tx.isContentEditable) commit(); }, 150); });
+    });
+  }
+  if (document.readyState !== 'loading') initNotes(); else document.addEventListener('DOMContentLoaded', initNotes);
+
   if (isRoot) return;
   var btn = document.createElement('button');
   btn.type = 'button';
