@@ -30,10 +30,10 @@
   btn.type = 'button';
   btn.textContent = '← 이전';
   btn.setAttribute('aria-label', '이전 페이지로');
-  btn.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999;' +
-    'padding:8px 14px;border-radius:999px;border:1px solid #1e3a8a;' +
-    'background:#1e3a8a;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;' +
-    'box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;';
+  btn.style.cssText = 'position:absolute;right:12px;top:10px;z-index:9999;' +
+    'padding:6px 12px;border-radius:999px;border:1px solid #1e3a8a;' +
+    'background:#1e3a8a;color:#fff;font:700 13px/1 "Noto Sans KR",sans-serif;' +
+    'box-shadow:0 1px 4px rgba(0,0,0,.2);opacity:.9;cursor:pointer;';
   btn.addEventListener('click', function () {
     save();
     if (history.length > 1) history.back();
