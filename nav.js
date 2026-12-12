@@ -52,7 +52,7 @@
     save(); location.href = new URL('./', script ? script.src : location.href).href;
   });
   var bar = document.createElement('div');
-  var ROW = 'display:flex;justify-content:flex-end;gap:8px;padding:5px 10px 3px;z-index:9999;';
+  var ROW = 'display:flex;justify-content:flex-end;gap:8px;padding:5px 10px 3px;z-index:9999;flex:0 0 100%;width:100%;box-sizing:border-box;';
   bar.style.cssText = ROW;
   function pos(b) { b.style.cssText = base + 'position:static;background:#fff;color:#1e3a8a;'; }
   function findSticky() {
@@ -72,7 +72,11 @@
     pos(rbtn); pos(hbtn); btn.style.cssText = base + 'position:static;';
     if (!bar.firstChild) { bar.appendChild(rbtn); bar.appendChild(btn); bar.appendChild(hbtn); }
     if (s) {
-      if (bar.parentNode !== s) { bar.style.cssText = ROW; s.insertBefore(bar, s.firstChild); }
+      if (bar.parentNode !== s) {
+        bar.style.cssText = ROW; s.insertBefore(bar, s.firstChild);
+        var pt = parseFloat(getComputedStyle(s).paddingTop) || 0;
+        s.style.paddingTop = (pt + 26) + 'px';
+      }
       return true;
     }
     if (!bar.parentNode) { bar.style.cssText = ROW + 'position:absolute;top:6px;right:0;'; document.body.appendChild(bar); }
