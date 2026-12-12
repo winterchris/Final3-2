@@ -30,15 +30,43 @@
   btn.type = 'button';
   btn.textContent = '← 이전';
   btn.setAttribute('aria-label', '이전 페이지로');
-  btn.style.cssText = 'position:absolute;right:12px;top:10px;z-index:9999;' +
-    'padding:6px 12px;border-radius:999px;border:1px solid #1e3a8a;' +
+  var base = 'z-index:9999;padding:6px 12px;border-radius:999px;border:1px solid #1e3a8a;' +
     'background:#1e3a8a;color:#fff;font:700 13px/1 "Noto Sans KR",sans-serif;' +
-    'box-shadow:0 1px 4px rgba(0,0,0,.2);opacity:.9;cursor:pointer;';
+    'box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer;';
+  btn.style.cssText = base + 'position:absolute;right:12px;top:10px;';
   btn.addEventListener('click', function () {
     save();
     if (history.length > 1) history.back();
-    else location.href = new URL(script ? script.src : './', location.href).href.replace(/[^/]*$/, '') ;
+    else location.href = new URL(script ? script.src : './', location.href).href.replace(/[^/]*$/, '');
   });
-  function add() { document.body.appendChild(btn); }
-  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+  function findSticky() {
+    var els = document.body.querySelectorAll('*'), n = Math.min(els.length, 400);
+    for (var i = 0; i < n; i++) {
+      var e = els[i];
+      if (e === btn) continue;
+      var cs = getComputedStyle(e);
+      if ((cs.position === 'sticky' || cs.position === 'fixed') && parseFloat(cs.top) < 5 &&
+          e.getBoundingClientRect().width > window.innerWidth * 0.6 && e.getBoundingClientRect().height < 400)
+        return e;
+    }
+    return null;
+  }
+  function place() {
+    var s = findSticky();
+    if (s) {
+      if (btn.parentNode !== s) {
+        btn.style.cssText = base + 'position:absolute;right:10px;top:8px;';
+        s.appendChild(btn);
+      }
+      return true;
+    }
+    if (!btn.parentNode) document.body.appendChild(btn);
+    return false;
+  }
+  function start() {
+    var tries = 0;
+    place();
+    var iv = setInterval(function () { tries++; if (place() || tries > 25) clearInterval(iv); }, 200);
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
