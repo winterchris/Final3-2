@@ -189,6 +189,113 @@
     save(); location.href = new URL('./', script ? script.src : location.href).href;
   });
   var bar = document.createElement('div');
+  /* 페이지 안 검색: ⋯ 왼쪽 입력칸, Enter = 다음, Shift+Enter = 이전. 한자는 달린 한글 음으로도 찾음 */
+  var sbox = document.createElement('span'), sin = document.createElement('input'), scnt = document.createElement('button');
+  sbox.style.cssText = 'display:flex;align-items:center;gap:4px;flex:0 1 210px;min-width:0;';
+  sin.type = 'search'; sin.placeholder = '🔍 검색'; sin.setAttribute('aria-label', '페이지에서 검색'); sin.enterKeyHint = 'search';
+  sin.style.cssText = 'flex:1 1 auto;min-width:0;width:100%;height:28px;padding:0 10px;border-radius:999px;border:1px solid #1e3a8a;' +
+    'background:#fff;color:#1e3a8a;font:600 14px/1 "Noto Sans KR",sans-serif;outline:none;box-sizing:border-box;';
+  scnt.type = 'button'; scnt.setAttribute('aria-label', '다음 검색 결과');
+  scnt.style.cssText = 'display:none;flex:0 0 auto;padding:0 6px;height:28px;border:0;background:none;color:#1e3a8a;font:700 12px/1 "Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap;';
+  sbox.appendChild(sin); sbox.appendChild(scnt);
+  var hasHL = !!(window.CSS && CSS.highlights && window.Highlight);
+  if (hasHL) {
+    var hs = document.createElement('style');
+    hs.textContent = '::highlight(navsAll){background:#fde047;color:#111}::highlight(navsCur){background:#fb923c;color:#111}';
+    document.head.appendChild(hs);
+  }
+  var hits = [], hi = -1, lastQ = '';
+  function skip(el) {
+    for (; el && el !== document.body; el = el.parentElement) {
+      var t = el.tagName;
+      if (el === bar || el === menu || t === 'SCRIPT' || t === 'STYLE' || t === 'TEXTAREA' || t === 'INPUT' || t === 'NOSCRIPT' || t === 'TITLE') return true;
+    }
+    return false;
+  }
+  function collect() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, A = [], vis = new Map();
+    while ((n = w.nextNode())) {
+      var pe = n.parentElement; if (!pe || !n.nodeValue.trim()) continue;
+      if (!vis.has(pe)) vis.set(pe, !skip(pe) && pe.getClientRects().length > 0 && getComputedStyle(pe).visibility !== 'hidden');
+      if (vis.get(pe)) A.push(n);
+    }
+    return A;
+  }
+  /* mode 0 = 글자 그대로(한글 음 rt 제외), mode 1 = 한자 대신 한글 음 */
+  function index(nodes, mode) {
+    var str = '', map = [];
+    nodes.forEach(function (n) {
+      var pe = n.parentElement, inRt = !!pe.closest('rt,rp'), isBase = !inRt && !!pe.closest('ruby');
+      if (pe.closest('rp')) return;
+      if (mode === 0 && inRt) return;
+      if (mode === 1 && isBase) return;
+      var v = n.nodeValue;
+      for (var i = 0; i < v.length; i++) { if (/\s/.test(v[i])) continue; str += v[i].toLowerCase(); map.push([n, i]); }
+    });
+    return { s: str, m: map };
+  }
+  function search(q) {
+    var Q = q.replace(/\s+/g, '').toLowerCase(), out = [], seen = {};
+    if (!Q) return out;
+    var nodes = collect();
+    [0, 1].forEach(function (mode) {
+      var ix = index(nodes, mode), p = 0;
+      while ((p = ix.s.indexOf(Q, p)) >= 0) {
+        var a = ix.m[p], b = ix.m[p + Q.length - 1];
+        var r = document.createRange(); r.setStart(a[0], a[1]); r.setEnd(b[0], b[1] + 1);
+        var ra = a[0].parentElement.closest('rt') && a[0].parentElement.closest('ruby'), rb = b[0].parentElement.closest('rt') && b[0].parentElement.closest('ruby');
+        if (ra) r.setStartBefore(ra); if (rb) r.setEndAfter(rb);
+        var top = r.getBoundingClientRect(), k = Math.round(top.top + scrollY) + ':' + Math.round(top.left);
+        if (!seen[k]) { seen[k] = 1; out.push(r); }
+        p += Q.length;
+      }
+    });
+    out.sort(function (x, y) { var c = x.compareBoundaryPoints(Range.START_TO_START, y); return c; });
+    return out;
+  }
+  function paint() {
+    if (hasHL) {
+      CSS.highlights.set('navsAll', new Highlight(...hits));
+      if (hits[hi]) CSS.highlights.set('navsCur', new Highlight(hits[hi])); else CSS.highlights.delete('navsCur');
+    }
+    scnt.style.display = sin.value.trim() ? 'block' : 'none';
+    scnt.textContent = hits.length ? (hi + 1) + '/' + hits.length : '0';
+  }
+  function go(step) {
+    var q = sin.value;
+    if (!q.trim()) { clearS(); return; }
+    var prev = hits[hi];
+    hits = search(q);
+    if (q !== lastQ || !prev) hi = hits.length ? 0 : -1;
+    else if (hits.length) {
+      var j = hits.findIndex(function (r) { return r.compareBoundaryPoints(Range.START_TO_START, prev) === 0; });
+      hi = ((j < 0 ? 0 : j + step) % hits.length + hits.length) % hits.length;
+    } else hi = -1;
+    lastQ = q; paint();
+    if (!hits.length && !go.tried) {
+      /* 카드 한 장만 보이는 화면이면 목록(한눈에 보기)으로 바꿔서 다시 찾기 */
+      var lb = [].find.call(document.querySelectorAll('button'), function (x) {
+        var t = x.textContent.trim(); return (t === '목록' || t === '한눈에 보기') && x.getClientRects().length && x.getAttribute('aria-pressed') !== 'true' && !/\bon\b/.test(x.className);
+      });
+      if (lb) { lb.click(); go.tried = 1; setTimeout(function () { lastQ = ''; go(0); go.tried = 0; }, 200); return; }
+    }
+    var r = hits[hi]; if (!r) return;
+    var el = r.startContainer.parentElement;
+    if (!hasHL) { var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function clearS() { hits = []; hi = -1; lastQ = ''; if (hasHL) { CSS.highlights.delete('navsAll'); CSS.highlights.delete('navsCur'); } paint(); }
+  var st2 = null;
+  sin.addEventListener('input', function () { clearTimeout(st2); st2 = setTimeout(function () { lastQ = ''; go(0); }, 250); });
+  sin.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); clearTimeout(st2); go(e.shiftKey ? -1 : 1); }
+    else if (e.key === 'Escape') { sin.value = ''; clearS(); sin.blur(); }
+    e.stopPropagation();
+  });
+  sin.addEventListener('keyup', function (e) { e.stopPropagation(); });
+  sin.addEventListener('click', function (e) { e.stopPropagation(); });
+  scnt.addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+
   var ROW = 'display:flex;justify-content:flex-end;gap:8px;padding:5px 10px 3px;z-index:9999;flex:0 0 100%;width:100%;box-sizing:border-box;';
   bar.style.cssText = ROW;
   function pos(b) { b.style.cssText = base + 'position:static;background:#fff;color:#1e3a8a;'; }
@@ -207,7 +314,7 @@
   function place() {
     var s = findSticky();
     pos(more); pos(rbtn); pos(hbtn); btn.style.cssText = base + 'position:static;';
-    if (!bar.firstChild) { bar.appendChild(more); document.body.appendChild(menu); bar.appendChild(rbtn); bar.appendChild(btn); bar.appendChild(hbtn); }
+    if (!bar.firstChild) { bar.appendChild(sbox); bar.appendChild(more); document.body.appendChild(menu); bar.appendChild(rbtn); bar.appendChild(btn); bar.appendChild(hbtn); }
     if (s) {
       if (bar.parentNode !== s) {
         bar.style.cssText = ROW; s.insertBefore(bar, s.firstChild);
