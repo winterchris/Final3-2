@@ -197,7 +197,15 @@
     'background:#fff;color:#1e3a8a;font:600 14px/1 "Noto Sans KR",sans-serif;outline:none;box-sizing:border-box;';
   scnt.type = 'button'; scnt.setAttribute('aria-label', '다음 검색 결과');
   scnt.style.cssText = 'display:none;flex:0 0 auto;padding:0 6px;height:28px;border:0;background:none;color:#1e3a8a;font:700 12px/1 "Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap;';
-  sbox.appendChild(sin); sbox.appendChild(scnt);
+  function arrow(t, lab, step) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', lab);
+    b.style.cssText = 'display:none;flex:0 0 auto;width:28px;height:28px;padding:0;border-radius:999px;border:1px solid #1e3a8a;background:#fff;color:#1e3a8a;font:700 13px/1 "Noto Sans KR",sans-serif;cursor:pointer;';
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function (e) { e.stopPropagation(); go(step); });
+    return b;
+  }
+  var sprev = arrow('◀', '이전 검색 결과', -1), snext = arrow('▶', '다음 검색 결과', 1);
+  sbox.appendChild(sprev); sbox.appendChild(snext); sbox.appendChild(sin); sbox.appendChild(scnt);
   var hasHL = !!(window.CSS && CSS.highlights && window.Highlight);
   if (hasHL) {
     var hs = document.createElement('style');
@@ -259,6 +267,7 @@
       if (hits[hi]) CSS.highlights.set('navsCur', new Highlight(hits[hi])); else CSS.highlights.delete('navsCur');
     }
     scnt.style.display = sin.value.trim() ? 'block' : 'none';
+    sprev.style.display = snext.style.display = hits.length > 1 ? 'block' : 'none';
     scnt.textContent = hits.length ? (hi + 1) + '/' + hits.length : '0';
   }
   function go(step) {
