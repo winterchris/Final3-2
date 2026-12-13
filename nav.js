@@ -63,7 +63,106 @@
   }
   if (document.readyState !== 'loading') initNotes(); else document.addEventListener('DOMContentLoaded', initNotes);
 
-  if (isRoot) return;
+  if (isRoot || window.__exported) return;
+
+  /* HTML 내보내기 · 메모 내보내기/불러오기 */
+  var folder = (location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/) || [])[1] || 'page';
+  var PREFIX = { sangwa: 'sangwa-', chimgu: 'chimgu9-', buingwa: 'gyn-', pibu: 'pibu_cards_' }[folder] || 'gichul:' + folder + ':';
+  var NOTE = 'mynote:' + location.pathname;
+  function mine(k) { return k === 'mynote' || k === NOTE || (k.indexOf(PREFIX) === 0 && k.indexOf('seed') < 0); }
+  function download(name, text, type) {
+    var u = URL.createObjectURL(new Blob([text], { type: type })), a = document.createElement('a');
+    a.href = u; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1000);
+  }
+  function exportMemo() {
+    var data = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (mine(k)) data[k === NOTE ? 'mynote' : k] = localStorage.getItem(k);
+      }
+    } catch (e) {}
+    if (!Object.keys(data).length) { alert('내보낼 메모나 기록이 아직 없습니다.'); return; }
+    download(folder + '-메모.json', JSON.stringify({ site: 'final3-2', page: folder, data: data }), 'application/json');
+  }
+  /* 지금 기기의 기록은 남기고 파일 내용을 합침 (겹치면 파일 쪽) */
+  function merge(a, b) {
+    if (Array.isArray(a) && Array.isArray(b)) return a.concat(b.filter(function (x) { return a.indexOf(x) < 0; }));
+    if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+      var o = Object.assign({}, a);
+      Object.keys(b).forEach(function (k) { o[k] = k in a ? merge(a[k], b[k]) : b[k]; });
+      return o;
+    }
+    return b === '' || b == null ? a : b;
+  }
+  function importMemo() {
+    var f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json';
+    f.style.display = 'none'; document.body.appendChild(f);
+    f.onchange = function () {
+      var r = new FileReader();
+      r.onload = function () {
+        var d;
+        try { d = JSON.parse(r.result); } catch (e) {}
+        if (!d || d.site !== 'final3-2' || !d.data) { alert('⬇메모 버튼으로 만든 파일이 아닙니다.'); return; }
+        if (d.page !== folder) { alert('다른 과목(' + d.page + ')의 메모 파일입니다.'); return; }
+        try {
+          Object.keys(d.data).forEach(function (k) {
+            if (!mine(k)) return;
+            var key = k === 'mynote' ? NOTE : k, v = d.data[k], old = localStorage.getItem(key);
+            if (old != null) { try { v = JSON.stringify(merge(JSON.parse(old), JSON.parse(v))); } catch (e) {} }
+            localStorage.setItem(key, v);
+          });
+        } catch (e) { alert('저장하지 못했습니다.'); return; }
+        alert('불러왔습니다.'); location.reload();
+      };
+      r.readAsText(f.files[0]); f.remove();
+    };
+    f.click();
+  }
+  /* 공용 css·js 를 파일 안에 넣어 HTML 한 장으로 저장 */
+  function exportHtml() {
+    function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(); return r.text(); }); }
+    get(location.href).then(function (html) {
+      html = html.replace(/<script[^>]*src="\.\.\/lock\.js"[^>]*><\/script>/g, '')
+        .replace(/<link[^>]*href="\.\.\/(?:favicon|apple-touch-icon)[^>]*>/g, '');
+      var re = /<script[^>]*src="(\.\.\/[^"]+\.js[^"]*)"[^>]*><\/script>|<link[^>]*href="(\.\.\/[^"]+\.css[^"]*)"[^>]*>/g;
+      var tags = html.match(re) || [];
+      return Promise.all(tags.map(function (t) {
+        var u = t.match(/(?:src|href)="([^"]+)"/)[1];
+        return get(u).then(function (body) {
+          var code = u.indexOf('.css') > 0 ? '<style>' + body + '</style>'
+            : '<script>' + (u.indexOf('nav.js') >= 0 ? 'window.__exported=1;' : '') + body.replace(/<\/script/gi, '<\\/script') + '<\/script>';
+          html = html.replace(t, function () { return code; });
+        });
+      })).then(function () {
+        var name = (document.title || folder).replace(/[^0-9A-Za-z가-힣 ._-]/g, ' ').replace(/\s+/g, ' ').trim();
+        download(name + '.html', html, 'text/html');
+      });
+    }).catch(function () { alert('HTML을 내보내지 못했습니다. 새로고침 후 다시 눌러 주세요.'); });
+  }
+  var more = document.createElement('button'), menu = document.createElement('span');
+  more.type = 'button'; more.textContent = '⋯'; more.setAttribute('aria-label', '내보내기·불러오기'); more.setAttribute('aria-expanded', 'false');
+  menu.style.cssText = 'display:none;position:fixed;z-index:10000;flex-direction:column;min-width:170px;padding:6px;border-radius:14px;' +
+    'background:#fff;border:1px solid #1e3a8a;box-shadow:0 8px 24px rgba(0,0,0,.25);';
+  function show(on) {
+    if (on) {
+      var r = more.getBoundingClientRect();
+      menu.style.top = (r.bottom + 6) + 'px';
+      menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 186)) + 'px';
+    }
+    menu.style.display = on ? 'flex' : 'none'; more.setAttribute('aria-expanded', String(on));
+  }
+  [['HTML 내보내기', exportHtml], ['메모 내보내기', exportMemo], ['메모 불러오기', importMemo]].forEach(function (x) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = x[0];
+    b.style.cssText = 'min-height:44px;padding:0 12px;border:0;background:none;color:#1e3a8a;font:700 15px/1 "Noto Sans KR",sans-serif;text-align:left;cursor:pointer;';
+    b.addEventListener('click', function (e) { e.stopPropagation(); show(false); x[1](); });
+    menu.appendChild(b);
+  });
+  more.addEventListener('click', function (e) { e.stopPropagation(); show(menu.style.display === 'none'); });
+  document.addEventListener('click', function () { show(false); });
+  window.addEventListener('scroll', function () { show(false); }, { passive: true });
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.textContent = '←';
@@ -107,8 +206,8 @@
   }
   function place() {
     var s = findSticky();
-    pos(rbtn); pos(hbtn); btn.style.cssText = base + 'position:static;';
-    if (!bar.firstChild) { bar.appendChild(rbtn); bar.appendChild(btn); bar.appendChild(hbtn); }
+    pos(more); pos(rbtn); pos(hbtn); btn.style.cssText = base + 'position:static;';
+    if (!bar.firstChild) { bar.appendChild(more); document.body.appendChild(menu); bar.appendChild(rbtn); bar.appendChild(btn); bar.appendChild(hbtn); }
     if (s) {
       if (bar.parentNode !== s) {
         bar.style.cssText = ROW; s.insertBefore(bar, s.firstChild);
