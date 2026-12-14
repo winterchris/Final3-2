@@ -5,18 +5,32 @@
   css.textContent =
     'body.jh-mode #sec0{display:none!important}' +
     'body.jh-mode .theory-block>*:not(.jh){display:none!important}' +
+    'body.jh-mode .theory-block ul.jh-part>li:not(.jh-li){display:none!important}' +
     'body.jh-mode:not(.exam-only-mode) .gq-slot{display:none!important}' +
     'body.jh-mode:not(.exam-only-mode) .sec-card.no-jh{display:none!important}' +
     'body.jh-mode.exam-only-mode .theory-block{display:block!important}' +
     'body.jh-mode.exam-only-mode .theory-block:not(.has-jh){display:none!important}';
   document.head.appendChild(css);
 
+  /* 제목에 증후·변증·시치가 있으면 소단원 전체, 아니면 그 안의 변증·처방(탕) 표·항목만 */
+  var HEAD = /증후(?!군)|(?<!경)변증|시치/, ITEM = /(?<!경)변증|辨證|처방|[가-힣]탕(?![가-힣])|湯/;
   function mark() {
     [].forEach.call(document.querySelectorAll('.theory-block'), function (tb) {
-      var on = false, any = false;
+      if (tb.closest('#sec0')) return;
+      var all = false, head = null, any = false;
       [].forEach.call(tb.children, function (c) {
-        if (c.classList.contains('sub-head')) on = /증후\s*및\s*치료/.test(c.textContent);
-        if (on) { c.classList.add('jh'); any = true; }
+        if (c.classList.contains('sub-head')) { head = c; all = HEAD.test(c.textContent); if (all) { c.classList.add('jh'); any = true; } return; }
+        if (all) { c.classList.add('jh'); return; }
+        var hit = false;
+        if (c.classList.contains('tbl-wrap')) {
+          var r = c.querySelector('tr'); hit = !!(r && /(?<!경)변증|처방/.test(r.textContent));
+        } else if (c.tagName === 'UL' && !c.classList.contains('pred-list')) {
+          [].forEach.call(c.children, function (li) { if (ITEM.test(li.textContent)) { li.classList.add('jh-li'); hit = true; } });
+          if (hit) c.classList.add('jh-part');
+        } else if (c.classList.contains('pred-list')) {
+          hit = /(?<!경)변증|처방|[가-힣]탕(?![가-힣])|湯/.test(c.textContent);
+        }
+        if (hit) { c.classList.add('jh'); if (head) head.classList.add('jh'); any = true; }
       });
       if (any) tb.classList.add('has-jh');
     });
@@ -33,7 +47,7 @@
     mark();
     var ex = document.querySelector('.gq-bar [data-t=examOnly]');
     var b = document.createElement('button');
-    b.id = 'jh-btn'; b.type = 'button'; b.className = 'gq-pill tog'; b.textContent = '🌿 증후 및 치료만';
+    b.id = 'jh-btn'; b.type = 'button'; b.className = 'gq-pill tog'; b.textContent = '🌿 증후·변증만';
     b.addEventListener('click', function (e) { e.stopPropagation(); set(!document.body.classList.contains('jh-mode')); window.scrollTo({ top: 0 }); });
     if (ex) ex.parentNode.insertBefore(b, ex.nextSibling);
     var on = false; try { on = localStorage.getItem(KEY) === '1'; } catch (e) {}
