@@ -63,6 +63,21 @@
   }
   if (document.readyState !== 'loading') initNotes(); else document.addEventListener('DOMContentLoaded', initNotes);
 
+  /* 문제 메모 칸: 쓰는 만큼 높이가 늘어남 */
+  (function () {
+    var SEL = '.gq-memo textarea';
+    var st = document.createElement('style');
+    st.textContent = SEL + '{overflow:hidden;resize:none}';
+    document.head.appendChild(st);
+    function fit(t) { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+    function all() { [].forEach.call(document.querySelectorAll(SEL), fit); }
+    document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches(SEL)) fit(e.target); });
+    document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(SEL)) fit(e.target); });
+    document.addEventListener('click', function () { setTimeout(all, 0); });
+    window.addEventListener('resize', all);
+    window.addEventListener('load', function () { all(); setTimeout(all, 500); });
+  })();
+
   if (isRoot || window.__exported) return;
 
   /* HTML 내보내기 · 메모 내보내기/불러오기 */
