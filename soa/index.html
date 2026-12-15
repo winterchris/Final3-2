@@ -3442,5 +3442,28 @@ $("mbk-exp").onclick=()=>{const t=JSON.stringify(exp());$("mbk-ta").value=t;
   setTimeout(all,300);setTimeout(all,1500);
 })();
 </script>
+<script>
+/* 보던 위치(단원·보기 방식·카드·스크롤) 기억 */
+(function(){
+  const KEY="soa-view";
+  function save(){try{const L=list();const c=L.length?CARDS[L[pos]]:null;
+    localStorage.setItem(KEY,JSON.stringify({f:filter,m:mode,k:c?c.k:null,y:Math.round(window.scrollY)}))}catch(e){}}
+  let st=null;try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(st){
+    const chip=document.querySelector(`.wkc[data-f="${st.f}"]`);
+    if(chip&&st.f!==filter)chip.click();
+    if(st.k){const L=list();const i=L.findIndex(n=>CARDS[n].k===st.k);if(i>=0){pos=i;render()}}
+    if(st.m&&st.m!=="card"&&document.getElementById("m-"+st.m)&&!document.getElementById("m-"+st.m).hidden)setMode(st.m);
+    const go=()=>window.scrollTo(0,st.y||0);
+    setTimeout(go,350);setTimeout(go,900);
+  }
+  let t=0;window.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(save,250)},{passive:true});
+  document.addEventListener("click",()=>setTimeout(save,50),true);
+  document.addEventListener("keydown",()=>setTimeout(save,50),true);
+  window.addEventListener("pagehide",save);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
+  ["touchend"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(save,300),{passive:true}));
+})();
+</script>
 <script src="../nav.js" defer></script>
 </body></html>
