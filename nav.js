@@ -2,6 +2,7 @@
   if (window.__navLoaded) return; window.__navLoaded = true;
   var script = document.currentScript;
   var isRoot = script && script.getAttribute('data-root') === '1';
+  var noSearch = script && script.getAttribute('data-nosearch') === '1';
   var key = 'navpos:' + location.pathname;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -343,7 +344,7 @@
   function place() {
     var s = findSticky();
     pos(more); pos(rbtn); pos(hbtn); btn.style.cssText = base + 'position:static;';
-    if (!bar.firstChild) { bar.appendChild(sbox); bar.appendChild(more); document.body.appendChild(menu); bar.appendChild(rbtn); bar.appendChild(btn); bar.appendChild(hbtn); }
+    if (!bar.firstChild) { if (!noSearch) bar.appendChild(sbox); bar.appendChild(more); document.body.appendChild(menu); bar.appendChild(rbtn); bar.appendChild(btn); bar.appendChild(hbtn); }
     if (s) {
       if (bar.parentNode !== s) {
         bar.style.cssText = ROW; s.insertBefore(bar, s.firstChild);
