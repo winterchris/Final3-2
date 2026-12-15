@@ -12,6 +12,9 @@
 .ctable td.hid .key{background:transparent}.ctable td.hid .red{color:transparent}
 .ctable small.sub{font-family:var(--sans);font-size:.72rem;color:var(--muted);font-weight:400}
 .up{color:#dc2626}.dn{color:#2563eb}.ctable td.hid .up,.ctable td.hid .dn{color:transparent}
+.tnote{font-size:1.02rem!important;color:var(--fg)!important;background:var(--accent-soft);border:2px solid var(--accent);border-radius:12px;padding:10px 14px!important;margin:6px 0 10px!important;line-height:2.15!important;font-weight:500}
+.tnote .tlab{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:1px 10px;font-size:.8rem;margin-right:6px;vertical-align:middle}
+.ttrap{font-size:.96rem!important;border:2px solid #f59e0b!important;border-left-width:6px!important}
 </style></head><body>
 <title>소아과학 플래시카드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -100,7 +103,7 @@ body.memo-tap .mbox:not(.open) textarea,body.memo-tap .mbox:not(.open) .memo-sta
 body.tmode .wk-only{display:none}
 .t-opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:.92rem;color:var(--muted);margin:10px 0}
 #t-jump{font:inherit;font-size:.92rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:100%}
-.tblock{margin:0 0 26px;scroll-margin-top:12px}
+.tblock{margin:0 0 26px;scroll-margin-top:210px}
 .tblock h3{font-family:var(--serif);font-size:1.15rem;margin:0 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .tblock h3 .wk{font-family:var(--sans);font-size:.75rem;font-weight:500;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
 .tnote{font-size:.85rem;color:var(--muted);margin:0 0 8px;line-height:1.6}
@@ -3272,7 +3275,7 @@ function renderTables(){
   const hide=$("hide-cells").checked; $("tables").classList.toggle("hiding-cells",hide);
   $("t-jump").innerHTML='<option value="">표 바로가기</option>'+T.map((t,i)=>`<option value="tb${TABLES.indexOf(t)}">${t.title}</option>`).join("");
   if(!T.length){$("tables").innerHTML='<p class="empty">조건에 맞는 비교표가 없습니다.</p>';return}
-  $("tables").innerHTML=T.map(t=>`<section class="tblock" id="tb${TABLES.indexOf(t)}"><h3>${rb(t.title)}${hasRed(t)?'<span class="rbadge">빨간 글씨</span>':''}${t.trap?'<span class="rbadge tr">⚠ 헷갈림</span>':''}</h3>${t.note?`<p class="tnote">${rb(heartify(t.note))}</p>`:""}${t.trap?`<p class="ttrap"><b>⚠ 섞어 내면 헷갈리는 점</b> ${rb(t.trap)}</p>`:""}<div class="tscroll"><table class="ctable" style="min-width:${Math.max(560,t.head.length*125)}px"><thead><tr>${t.head.map(h=>`<th>${rb(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>{const sq=starredFor(t,r);return `<tr${sq.length?' class="gold"':''}><th>${rb(heartify(r[0]))}${sq.length?'<br>'+sq.map(([id,n])=>`<button class="tq" type="button" data-q="${id}">★ ${n}번</button>`).join(""):""}</th>${r.slice(1).map(c=>`<td${hide?' class="hid"':''}>${rb(heartify(c))}</td>`).join("")}</tr>`}).join("")}</tbody></table></div><div class="tmemo mbox"><button class="mrev" type="button">메모 보기</button><textarea class="tm-in" data-k="t_${t.id}" rows="2" aria-label="${stripT(t.title)} 메모" placeholder="이 표 메모 (헷갈린 점, 암기법)">${esc(memos["t_"+t.id]||"")}</textarea><span class="memo-state"></span></div></section>`).join("");
+  $("tables").innerHTML=T.map(t=>`<section class="tblock" id="tb${TABLES.indexOf(t)}"><h3>${rb(t.title)}${hasRed(t)?'<span class="rbadge">빨간 글씨</span>':''}${t.trap?'<span class="rbadge tr">⚠ 헷갈림</span>':''}</h3>${t.note?`<p class="tnote"><b class="tlab">📌 핵심</b> ${rb(heartify(t.note))}</p>`:""}${t.trap?`<p class="ttrap"><b>⚠ 섞어 내면 헷갈리는 점</b> ${rb(t.trap)}</p>`:""}<div class="tscroll"><table class="ctable" style="min-width:${Math.max(560,t.head.length*125)}px"><thead><tr>${t.head.map(h=>`<th>${rb(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>{const sq=starredFor(t,r);return `<tr${sq.length?' class="gold"':''}><th>${rb(heartify(r[0]))}${sq.length?'<br>'+sq.map(([id,n])=>`<button class="tq" type="button" data-q="${id}">★ ${n}번</button>`).join(""):""}</th>${r.slice(1).map(c=>`<td${hide?' class="hid"':''}>${rb(heartify(c))}</td>`).join("")}</tr>`}).join("")}</tbody></table></div><div class="tmemo mbox"><button class="mrev" type="button">메모 보기</button><textarea class="tm-in" data-k="t_${t.id}" rows="2" aria-label="${stripT(t.title)} 메모" placeholder="이 표 메모 (헷갈린 점, 암기법)">${esc(memos["t_"+t.id]||"")}</textarea><span class="memo-state"></span></div></section>`).join("");
 }
 $("tables").addEventListener("click",e=>{const tq=e.target.closest(".tq");if(tq){goQuiz(tq.dataset.q);return}const td=e.target.closest("td");if(td&&$("hide-cells").checked)td.classList.toggle("hid")});
 $("hide-cells").addEventListener("change",renderTables);
