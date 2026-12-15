@@ -1,7 +1,7 @@
 /* 시험 시작 시각이 지난 과목 페이지는 비밀번호를 물어봄 (가벼운 잠금) */
 (function () {
   var START = {
-    'sangwa': '2026-12-14T09:30', 'sangwa-final': '2026-12-14T09:30',
+    'sangwa': '2026-12-14T09:30', 'soa': '2026-12-16T09:30', 'sangwa-final': '2026-12-14T09:30',
     'buingwa': '2026-12-14T09:30', 'buingwa-final': '2026-12-14T09:30',
     'pibu': '2026-12-14T11:00', 'gangye-final': '2026-12-15T09:30',
     'chuna-final': '2026-12-15T11:00', 'chuna-quiz': '2026-12-15T11:00', 'singye-final': '2026-12-16T11:00', 'pyegye-final': '2026-12-17T09:30', 'yakchim-final': '2026-12-17T11:00', 'chimgu': '2026-12-18T09:30', 'simgye-final': '2026-12-21T09:30'

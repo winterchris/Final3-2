@@ -1,0 +1,3423 @@
+<!doctype html><html><head>
+<link rel="icon" type="image/png" href="../favicon.png?v=1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=1"><script src="../lock.js" charset="utf-8"></script>
+<meta name="robots" content="noindex,nofollow">
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.back .red{color:#ff9db0}.rx-han .red{color:#ff9db0;font-weight:inherit}
+</style></head><body>
+<title>소아과학 플래시카드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+/* Layout: one centered card, tap to flip, controls underneath — tuned for tablet */
+:root{
+  --bg:#f3f1ee; --surface:#ffffff; --surface-2:#f7f4f1; --fg:#24201d; --muted:#6f665f;
+  --line:#e2dbd4; --accent:#a8324a; --accent-soft:#f6e6ea; --back:#2b2f3a; --back-fg:#f4efe9; --back-muted:#b9b2aa; --gold:#e7c38b; --hl:#fff07a; --blue:#1d5fc4; --blue-back:#9cc2ff;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --serif:"Noto Serif KR","Apple Myungjo",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17181c; --surface:#22242a; --surface-2:#1c1e23; --fg:#ece7e1; --muted:#a39b93;
+  --line:#34363d; --accent:#e07a8f; --accent-soft:#3a2229; --back:#30283a; --back-fg:#f4efe9; --back-muted:#c2b8c9; --gold:#e7c38b; --hl:rgba(255,226,60,.32); --blue:#8fb8ff; --blue-back:#9cc2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17181c; --surface:#22242a; --surface-2:#1c1e23; --fg:#ece7e1; --muted:#a39b93;
+  --line:#34363d; --accent:#e07a8f; --accent-soft:#3a2229; --back:#30283a; --back-fg:#f4efe9; --back-muted:#c2b8c9; --gold:#e7c38b; --hl:rgba(255,226,60,.32); --blue:#8fb8ff; --blue-back:#9cc2ff; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+h1{font-family:var(--serif);font-size:1.35rem;margin:0;text-wrap:balance}
+.count{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.scene{perspective:1600px}
+.card{position:relative;width:100%;min-height:420px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1);border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;display:grid}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;min-height:420px;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(40,25,20,.07)}
+.back{background:var(--back);color:var(--back-fg);transform:rotateY(180deg)}
+.back mark{background:rgba(255,226,60,.3)}
+.cc{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
+.complaint{font-family:var(--serif);font-size:1.9rem;color:var(--accent);margin:0}
+.complaint small{font-size:1rem;color:var(--muted);font-family:var(--sans);font-weight:400;margin-left:6px}
+.label{font-size:.78rem;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.sx{font-size:1.08rem;line-height:1.85;margin:0}
+.tongue{background:var(--surface-2);border-radius:10px;padding:10px 14px;font-size:1rem;line-height:1.7}
+.hint{margin-top:auto;font-size:.82rem;color:var(--muted)}
+.back .label{color:var(--back-muted)}
+.type{font-size:1rem;color:var(--back-muted)}
+.rx{display:flex;flex-direction:column;gap:14px}
+.rx-item{display:flex;flex-direction:column;gap:2px}
+.rx-han{font-family:var(--serif);font-size:2rem;line-height:1.3;color:var(--gold)}
+.rx-kor{font-size:1.05rem;color:var(--back-fg)}
+.rx-or{font-size:.85rem;color:var(--back-muted)}
+.extra{border-top:1px solid rgba(255,255,255,.15);padding-top:14px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;line-height:1.65;color:var(--back-muted)}
+.extra b{color:var(--back-fg);font-weight:500}
+.tagpill{align-self:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:500}
+.q{font-family:var(--serif);font-size:1.4rem;line-height:1.75;margin:0;text-wrap:pretty}
+.bl{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--accent);margin:0 2px}
+.back>:first-child{margin-top:auto}.back>:last-child{margin-bottom:auto}
+.rx.many{gap:8px}.rx.many .rx-han{font-size:1.45rem}.rx.many .rx-kor{font-size:.95rem}
+.row .ra .ans-s{color:inherit;font-size:1rem;font-family:var(--sans)}
+.ans-s{font-family:var(--sans);font-size:1.15rem;line-height:1.9;color:var(--back-fg)}
+ruby{ruby-position:under;-webkit-ruby-position:after;ruby-align:center}
+rt{font-size:.5em;font-family:var(--sans);font-weight:400;color:var(--muted);letter-spacing:0}
+.back rt{color:var(--back-muted)}
+.row .ra rt{color:var(--muted)}
+.row .ra.hid rt{color:transparent}
+.tongue,.q,.extra{line-height:2.1}
+.mrev{display:none;align-self:flex-start;border:1px dashed var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+body.memo-tap .mbox:not(.open) .mrev{display:block}
+body.memo-tap .mbox:not(.open) textarea,body.memo-tap .mbox:not(.open) .memo-state{display:none}
+.scene{position:relative}
+.star{position:absolute;top:10px;right:12px;z-index:5;border:0;background:none;font-size:1.7rem;line-height:1;color:var(--gold);cursor:pointer;padding:6px}
+.star[aria-pressed="false"]{color:var(--muted)}
+.rstar{display:block;border:0;background:none;font-size:1.3rem;line-height:1;color:var(--gold);cursor:pointer;padding:6px 0 0}
+.rstar[aria-pressed="false"]{color:var(--muted)}
+.chip.starf[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2b2f3a}
+.empty{color:var(--muted);text-align:center;padding:40px 10px;margin:0;list-style:none}
+.export-wrap{display:flex;flex-direction:column;gap:6px}
+#export-box{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:10px;font:12px/1.5 ui-monospace,monospace}
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.sync.bad{color:var(--accent)}
+.sync-btn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.stickybar{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;gap:6px;padding:8px 0 0;margin:0 -4px;padding-left:4px;padding-right:4px}
+.stickybar .weeks .chip{padding:7px 16px}
+.qz,.tblock{scroll-margin-top:120px}
+.rw{white-space:nowrap}
+body.tmode .wk-only{display:none}
+.t-opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:.92rem;color:var(--muted);margin:10px 0}
+#t-jump{font:inherit;font-size:.92rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:100%}
+.tblock{margin:0 0 26px;scroll-margin-top:12px}
+.tblock h3{font-family:var(--serif);font-size:1.15rem;margin:0 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tblock h3 .wk{font-family:var(--sans);font-size:.75rem;font-weight:500;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.tnote{font-size:.85rem;color:var(--muted);margin:0 0 8px;line-height:1.6}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ctable{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem;line-height:1.75}
+.ctable th,.ctable td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+.ctable thead th{background:var(--surface-2);font-size:.8rem;color:var(--muted);font-weight:500;white-space:nowrap;position:sticky;top:0}
+.ctable tbody th{font-family:var(--serif);color:var(--accent);font-weight:600;min-width:6.5em;max-width:10em;background:var(--surface)}
+.ctable tr:last-child>*{border-bottom:0}
+.ctable td.hid{color:transparent;background:var(--surface-2);cursor:pointer}
+.ctable td.hid rt{color:transparent}
+.ctable td.hid mark,.row .ra.hid mark{background:transparent}
+.hiding-cells .ctable td{cursor:pointer}
+.memo{display:flex;flex-direction:column;gap:6px}
+.memo textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;line-height:1.6;resize:vertical}
+.memo textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.memo-state{font-size:.8rem;color:var(--muted);min-height:1em}
+.weeks{display:flex;gap:8px;flex-wrap:wrap}
+.weeks .chip{font-size:1.02rem;padding:10px 20px;font-weight:500}
+.viewtabs{display:flex;border-bottom:1px solid var(--line);gap:4px;overflow-x:auto}
+.vt{border:0;background:none;color:var(--muted);font:inherit;font-size:.98rem;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.vt[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--accent);font-weight:500}
+.vt:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.blue{color:var(--blue)}
+.red{color:var(--accent);font-weight:500}
+.back .blue{color:var(--blue-back)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip.mode[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.list-opts{font-size:.92rem;color:var(--muted);margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:2.2em 1fr;gap:4px 10px}
+#hide-ans:checked~* .ra,.list.hiding .ra{cursor:pointer}
+.row .n{grid-row:span 4;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem;padding-top:2px}
+.row .meta{font-size:.78rem;color:var(--muted)}
+.row .rq{font-size:.98rem;line-height:1.7;min-width:0}
+.row .ra{font-family:var(--serif);font-size:1.1rem;color:var(--accent);line-height:1.6}
+.row .ra.hid{color:transparent;background:var(--surface-2);border-radius:6px}
+.rm-wrap{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rm-in{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--accent-soft);color:var(--fg);border-radius:8px;padding:8px 10px;font:inherit;font-size:.92rem;line-height:1.55;resize:vertical;cursor:text}
+.rm-in:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row .rm{font-size:.9rem;color:var(--fg);background:var(--accent-soft);border-radius:8px;padding:6px 10px;white-space:pre-wrap}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:14px 10px;font:inherit;font-size:1rem;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:focus-visible,.chip:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sub{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sub .btn{padding:10px 16px;font-size:.92rem}
+@media (max-width:480px){.face{padding:20px}.complaint{font-size:1.55rem}.rx-han{font-size:1.6rem}.card{min-height:480px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0}
+.qbar .prog{font-size:.9rem;color:var(--muted)}
+.qbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.qz{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin:0 0 14px;scroll-margin-top:12px}
+.qz.flash{outline:3px solid var(--gold);outline-offset:2px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.qh .qn{font-family:var(--serif);font-size:1.15rem;color:var(--fg);font-weight:600;margin-right:4px}
+.qh .qs{background:var(--surface-2);border-radius:999px;padding:2px 10px}
+.badge{border-radius:999px;padding:2px 9px;font-weight:500}
+.badge.gi{background:var(--gold);color:#2b2f3a}
+.badge.rd{background:var(--accent-soft);color:var(--accent)}
+.badge.mu{border:1px solid var(--line)}
+.qh .qstar{margin-left:auto;border:0;background:none;font-size:1.45rem;line-height:1;color:var(--gold);cursor:pointer;padding:2px 4px}
+.qh .qstar[aria-pressed="false"]{color:var(--muted)}
+.qcase{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:.95rem;line-height:2;margin:0 0 8px}
+.qcase b{font-family:var(--sans);font-size:.78rem;color:var(--accent);margin-right:6px}
+.qq{font-size:1.02rem;line-height:2;margin:0 0 8px;font-weight:500}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:9px 12px;font:inherit;font-size:.96rem;line-height:1.95;cursor:pointer}
+.opt .on{flex:none;font-family:var(--serif);color:var(--muted);min-width:1.2em}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .on{color:var(--accent);font-weight:700}
+.graded .opt{cursor:default}
+.opt.ok{border-color:#2f8f5b;background:rgba(47,143,91,.12)}
+.opt.ok .on{color:#2f8f5b;font-weight:700}
+.opt.bad{border-color:var(--accent);background:var(--accent-soft)}
+.opt .ex{display:block;font-size:.84rem;color:var(--muted);line-height:1.8;margin-top:2px}
+.opt .ex .ox{font-weight:700;margin-right:4px}
+.opt .ex .ox.o{color:#2f8f5b}.opt .ex .ox.x{color:var(--accent)}
+.qres{font-size:.92rem;font-weight:600;margin:8px 0 0}
+.qres.right{color:#2f8f5b}.qres.wrong{color:var(--accent)}
+.qact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.qact .btn{padding:9px 18px;font-size:.92rem}
+.qmemo{margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.qmemo textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--accent-soft);color:var(--fg);border-radius:8px;padding:8px 10px;font:inherit;font-size:.9rem;line-height:1.55;resize:vertical}
+.ans-line{font-size:.92rem;margin:4px 0 8px;color:#2f8f5b;font-weight:600}
+.ctable tr.gold>*{background:rgba(214,170,60,.18)}
+.tq{display:inline-block;margin:4px 4px 0 0;border:1px solid var(--gold);background:var(--gold);color:#2b2f3a;border-radius:999px;padding:1px 8px;font:inherit;font-size:.72rem;cursor:pointer;white-space:nowrap}
+.tblock h3 .rbadge{font-family:var(--sans);font-size:.72rem;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px}
+.hrt{color:#e0245e;font-size:.82em;letter-spacing:-1px;margin:0 2px;white-space:nowrap}
+.tblock h3 .rbadge.hb{color:#e0245e;border-color:#e0245e;margin-left:4px}
+.hiding-cells td.hid .hrt{color:transparent}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>소아과학 플래시카드</h1>
+    <span class="count" id="count"></span>
+  </header>
+  <div class="sync" id="sync"><span id="sync-msg">계정과 연결 중…</span><button class="sync-btn" id="sync-retry" type="button" hidden>다시 연결</button></div>
+  <header hidden>
+  </header>
+  <div class="stickybar">
+  <nav class="weeks" role="tablist" aria-label="단원">
+    <button class="chip wkc" id="f-w15" data-f="15" aria-pressed="true">15장 간담계</button>
+    <button class="chip wkc" id="f-w16" data-f="16" aria-pressed="false">16장 비뇨생식</button>
+    <button class="chip wkc" id="f-w18" data-f="18" aria-pressed="false">18장 면역</button>
+    <button class="chip wkc" id="f-w19" data-f="19" aria-pressed="false">19장 근골격</button>
+    <button class="chip wkc" id="f-w20" data-f="20" aria-pressed="false">20장 내분비</button>
+    <button class="chip wkc" id="f-w21" data-f="21" aria-pressed="false">21장 종양</button>
+    <button class="chip wkc" id="f-w22" data-f="22" aria-pressed="false">22장 피부</button>
+    <button class="chip wkc" id="f-w23" data-f="23" aria-pressed="false">23장 안질환</button>
+  </nav>
+  <div class="viewtabs" role="group" aria-label="보기 방식">
+    <button class="vt mode" id="m-card" aria-pressed="true">카드</button>
+    <button class="vt mode" id="m-list" aria-pressed="false">한눈에 보기</button>
+    <button class="vt mode" id="m-table" aria-pressed="false" hidden>비교표</button>
+    <button class="vt mode" id="m-quiz" aria-pressed="false" hidden>문제</button>
+    <button class="vt mode" id="m-expl" aria-pressed="false" hidden>해설</button>
+  </div>
+  </div>
+  <div class="filters wk-only" role="group" aria-label="카드 옵션">
+    <button class="chip mode starf" id="f-star" aria-pressed="false">★ 별표만</button>
+    <span class="label" style="align-self:center;margin-left:6px">암기법</span>
+    <button class="chip mode" id="v-show" aria-pressed="true">항상 보이기</button>
+    <button class="chip mode" id="v-tap" aria-pressed="false">눌러서 보기</button>
+  </div>
+  <div id="cardview" style="display:flex;flex-direction:column;gap:16px">
+  <div class="scene"><button class="star" id="star" type="button" aria-pressed="false" aria-label="별표">☆</button>
+  <p class="empty" id="empty" hidden>별표한 카드가 없습니다. 카드 오른쪽 위 ☆를 눌러 별표하세요.</p>
+    <button class="card" id="card" aria-label="카드 뒤집기">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </button>
+  </div>
+  <div class="memo mbox">
+    <label for="memo" class="label">암기법 메모</label>
+    <button class="mrev" type="button">암기법 보기</button>
+    <textarea id="memo" rows="3" placeholder="이 카드 외우는 방법을 적어 두세요"></textarea>
+    <span class="memo-state" id="memo-state"></span>
+  </div>
+  <div class="controls">
+    <button class="btn" id="prev">← 이전</button>
+    <button class="btn primary" id="flip">뒤집기</button>
+    <button class="btn" id="next">다음 →</button>
+  </div>
+  <div class="sub">
+    <button class="btn" id="shuffle">섞기</button>
+    <button class="btn" id="reset">순서대로</button>
+    <button class="btn" id="export">메모·별표 복사</button>
+  </div>
+  </div>
+  <div class="export-wrap" id="export-wrap" hidden><span class="memo-state" id="export-msg"></span><textarea id="export-box" rows="4" readonly></textarea></div>
+  <div id="tableview" hidden>
+    <div class="t-opts"><label><input type="checkbox" id="hide-cells"> 칸 가리기 (칸을 탭하면 보이고, 다시 탭하면 가려짐)</label><label><input type="checkbox" id="red-only"> 빨간 글씨 표만</label><label><input type="checkbox" id="heart-only"> ♥ 기출 표만</label>
+      <select id="t-jump" aria-label="표 바로가기"></select></div>
+    <div id="tables"></div>
+  </div>
+  <div id="quizview" hidden>
+    <div class="qbar"><span class="prog" id="q-prog"></span><div class="acts"><button class="chip mode starf" id="q-star" aria-pressed="false">★ 별표만</button><button class="chip" id="q-reset" type="button">이 주차 초기화</button></div></div>
+    <div id="quiz"></div>
+  </div>
+  <div id="explview" hidden>
+    <div class="qbar"><span class="prog" id="e-prog"></span><div class="acts"><button class="chip mode starf" id="e-star" aria-pressed="false">★ 별표만</button></div></div>
+    <div id="expl"></div>
+  </div>
+  <div id="listview" hidden>
+    <div class="list-opts"><label><input type="checkbox" id="hide-ans"> 답 가리기 (답을 탭하면 보이고, 다시 탭하면 가려짐)</label></div>
+    <ol class="list" id="list"></ol>
+  </div>
+</div>
+
+<script>
+const CARDS=[
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 황달",
+"tag": "시험 출제 언급",
+"q": "신생아 황달(胎黃)의 한의학적 원인 4가지는?",
+"a": "<span class=\"ans-s\">胎稟濕蘊 / 濕熱鬱蒸 / 寒濕阻滯 / 氣滯血瘀</span>",
+"note": "야마: 「한의학적 원인 – 시험에 잘 출제할 수 있다」"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 황달",
+"tag": "★★ 출현 시기별 원인",
+"q": "황달이 <b>생후 24시간 이내</b>에 나타날 때 원인은?",
+"a": "<span class=\"ans-s\">태아적혈모구증(erythroblastosis) – ABO 부적합, Rh 부적합, 패혈증</span>",
+"note": "「황달 출현 시기에 따른 원인 중요★★ 외우기 – 어느 시점에 나타나느냐 중요」"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 황달",
+"tag": "★★ 출현 시기별 원인",
+"q": "황달이 <b>생후 2~3일</b>에 나타날 때 원인은?",
+"a": "<span class=\"ans-s\">생리적 황달 (서서히 시작, 가장 흔함, 1주일 피크)</span>",
+"note": "「황달 출현 시기에 따른 원인 중요★★ 외우기 – 어느 시점에 나타나느냐 중요」"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 황달",
+"tag": "★★ 출현 시기별 원인",
+"q": "황달이 <b>생후 3일 이후 1주 내</b>에 나타날 때 원인은?",
+"a": "<span class=\"ans-s\">패혈증 및 기타 감염(선천매독, toxoplasmosis 등), 내출혈</span>",
+"note": "「황달 출현 시기에 따른 원인 중요★★ 외우기 – 어느 시점에 나타나느냐 중요」"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 황달",
+"tag": "★★ 출현 시기별 원인",
+"q": "황달이 <b>생후 1주 이후</b>에 나타날 때 원인은?",
+"a": "<span class=\"ans-s\">패혈증, 담도폐쇄, 간염, galactosemia, 약물에 의한 용혈, 빈혈, 모유황달</span>",
+"note": "「황달 출현 시기에 따른 원인 중요★★ 외우기 – 어느 시점에 나타나느냐 중요」"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 황달",
+"tag": "★★ 출현 시기별 원인",
+"q": "황달이 <b>생후 1개월 이상 지속</b>에 나타날 때 원인은?",
+"a": "<span class=\"ans-s\">농축성 담즙 증후군(Inspissated bile syndrome), 간염, 선천매독, 담도폐쇄, galactosemia</span>",
+"note": "「황달 출현 시기에 따른 원인 중요★★ 외우기 – 어느 시점에 나타나느냐 중요」"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 황달",
+"tag": "모유황달",
+"q": "조기 모유황달과 후기 모유황달의 차이는? (모유 수유 지속 여부)",
+"a": "<span class=\"ans-s\">조기: 1주일 이내, 모유 수유가 불충분해서(탈수·칼로리 부족) → 밤에도 수유하도록 티칭(수유 지속)<br>후기: 1주일 이후, 모유가 포합작용을 경쟁적으로 방해 → 1~2일간 모유 중단</span>",
+"note": "「두 가지가 이유가 다름. 모유 수유 지속 여부 중요」"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 황달",
+"tag": "변증시치",
+"q": "신생아 황달 변증시치: 濕熱 黃疸 · 寒濕 黃疸 · 瘀積 黃疸의 치법과 처방은?",
+"a": "<span class=\"ans-s\">濕熱 – 淸熱利濕 – 茵陳蒿湯加減<br>寒濕 – 健脾溫中化濕 – 茵陳理中湯加減<br>瘀積 – 化瘀消積 – 血府逐瘀湯加減</span>",
+"note": "치료: 淸熱, 解毒, 滲濕 · 生地黃湯, 犀角散"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 황달",
+"tag": "陽黃·陰黃 처방",
+"q": "陽黃의 表實 / 裏實 / 表裏無證, 陰黃의 溫脾退黃 / 溫腎退黃 처방은?",
+"a": "<span class=\"ans-s\">陽黃 表實(身熱, 無汗, 惡寒) – 發汗 – 茵陳麻黃湯<br>陽黃 裏實(腹滿, 便秘, 小便澁少) – 茵陳蒿湯<br>陽黃 表裏無證 – 利水退黃 – 茵陳五苓散<br>陰黃 溫脾退黃 – 理中湯加 茵陳(茵陳理中湯)<br>陰黃 溫腎退黃 – 茵陳四逆湯</span>",
+"note": "야마 표기는 ‘茵陳龐黃湯’ · 陽黃: 眼目黃染, 全身皮膚黃如橘色 / 陰黃: 眼目暗黃, 暗如烟熏"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "신생아 용혈 질환",
+"tag": "대표 증상",
+"q": "태아적혈모구증: 태아의 적혈구가 파괴되어 나타나는 대표적 증상 3가지는?",
+"a": "<span class=\"ans-s\"><span class=\"red\">빈혈, 황달, 태아수종</span></span>",
+"note": "Rh 부적합: 빈도 낮지만 더 위험 · ABO 부적합: 자주 생기지만 심각도 낮음"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "A형 간염",
+"tag": "반드시 기억",
+"q": "ALP와 5′NT로 간질환과 뼈 성장을 어떻게 감별하나?",
+"a": "<span class=\"ans-s\">ALP↑ + 5′NT <span class=\"red\">정상</span> → 뼈 성장 때문 (간질환 X)<br>ALP↑ + 5′NT↑ → 간질환</span>",
+"note": "ALP는 성장기 뼈 성장 시에도 증가할 수 있어 감별 필요"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "B형 간염",
+"tag": "혈청 marker",
+"q": "Anti-HBc IgM / IgG의 의미와, HBeAg 양성의 의미는?",
+"a": "<span class=\"ans-s\">Anti-HBc: Ig<span class=\"red\">M</span> 급성(window 시기) / Ig<span class=\"red\">G</span> 만성·이전 감염의 흔적<br>HB<span class=\"red\">e</span>Ag: 감염성 있는 상태, 전파력이 높아 주의</span>",
+"note": "HBsAg: 감염성 · Anti-HBs: 예방접종 또는 이전 감염 · Anti-HBe: 증식 감소"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "간염",
+"tag": "★★ 무조건 출제",
+"q": "간염 변증: 황달이 선명하면 <span class=\"bl\">　　</span>, 연기에 그을린 듯 흐리면 <span class=\"bl\">　　</span>. 치료원칙은 疏<span class=\"bl\">　　</span>, 健<span class=\"bl\">　　</span>, 補<span class=\"bl\">　　</span>",
+"a": "<span class=\"ans-s\">陽(濕熱) / 陰(寒濕) / 肝 / 脾 / 腎</span>",
+"note": "「간비신이 중요하다 꼭 기억! 시험에 무조건 낸다」 · 陽黃: 열>습 / 陰黃: 열<습"
+},
+{
+"wk": 15,
+"cc": "급성 황달성 간염",
+"han": "陽黃",
+"type": "陽黃 熱重於濕",
+"sx": "身目俱黃, 黃色鮮明, 身重神疲, 腹脹脅痛, 心中懊憹, 口乾口苦, 納呆, 噁心嘔吐, 尿色黃, 大便乾結 (發熱, 口渴 등 熱重於濕)",
+"tg": "舌質紅 · 苔黃膩 · 脈弦數",
+"rx": [
+[
+"茵陳蒿湯",
+"인진호탕"
+]
+],
+"tx": "清熱解毒, 化濁利濕",
+"note": "급성 황달성 간염은 대부분 陽黃의 범주"
+},
+{
+"wk": 15,
+"cc": "급성 황달성 간염",
+"han": "陽黃",
+"type": "陽黃 濕重於熱",
+"sx": "身目俱黃, 但不如熱者鮮明, 伴頭身困重, 胸脘痞滿, 食慾減退, 噁心嘔, 腹脹便溏",
+"tg": "苔厚膩偏黃 · 脈弦滑或濡緩",
+"rx": [
+[
+"茵陳五苓散",
+"인진오령산"
+]
+],
+"tx": "利濕化濁, 佐以淸熱",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "급성 황달성 간염",
+"han": "陰黃",
+"type": "陰黃",
+"sx": "身目俱黃, 黃色晦黯, 納呆脘痞, 腹脹, 大便溏軟, 口淡不渴, 精神疲憊, 畏寒",
+"tg": "舌質淡紅 · 苔白膩 · 脈濡緩或沉遲",
+"rx": [
+[
+"茵陳四逆湯",
+"인진사역탕"
+]
+],
+"tx": "溫陽化濕, 健脾和胃",
+"note": "급성 간염 중 소수에서 陰黃"
+},
+{
+"wk": 15,
+"cc": "급성 무황달성 간염",
+"han": "無黃",
+"type": "濕阻脾胃",
+"sx": "肢體困重, 脘腹脹滿, 食慾減退, 口中粘膩, 或見水腫, 大便溏瀉",
+"tg": "苔白膩 · 脈濡緩",
+"rx": [
+[
+"平胃散",
+"평위산"
+]
+],
+"tx": "醒脾化濕",
+"note": "무황달형은 ‘脇痛’ 범주 · 病이 氣分(陽黃은 血分)"
+},
+{
+"wk": 15,
+"cc": "급성 무황달성 간염",
+"han": "無黃",
+"type": "肝鬱氣滯",
+"sx": "脇肋疼痛, 走竄不定, 疼痛隨情志變化而增減, 食慾減退, 喜嘆息, 噯氣",
+"tg": "舌苔薄 · 脈弦",
+"rx": [
+[
+"柴胡疏肝散",
+"시호소간산"
+]
+],
+"tx": "疏肝理氣",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "만성 간염",
+"han": "慢性肝炎",
+"type": "濕熱中阻",
+"sx": "兩脅脹痛, 惡心, 納呆, 身目發黃, 色澤不晦, 口粘口苦, 肢體困重, 尿黃, 大便稠糊狀",
+"tg": "苔黃膩 · 脈滑數",
+"rx": [
+[
+"茵陳蒿湯",
+"인진호탕"
+]
+],
+"tx": "清化濕熱, 調和脾胃",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "만성 간염",
+"han": "慢性肝炎",
+"type": "肝鬱脾虛",
+"sx": "脇肋脹滿疼痛, 喜嘆息, 精神抑鬱(간울), 納呆脘痞, 口淡乏味, 神疲懶言, 面色萎黃, 大便溏泄(비허) 或食穀不化, 每因飮食不調而加重",
+"tg": "舌質淡邊有齒印 · 苔白 · 脈沉弦",
+"rx": [
+[
+"柴芍六君子湯",
+"시작육군자탕"
+]
+],
+"tx": "疏肝解鬱, 健脾化濕",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "만성 간염",
+"han": "慢性肝炎",
+"type": "肝腎陰虛",
+"sx": "右脅隱痛, 腰膝酸軟, 五心煩熱, 失眠多夢, 頭暈目眩, 口乾口燥",
+"tg": "舌紅少津 · 脈細數",
+"rx": [
+[
+"一貫煎",
+"일관전"
+]
+],
+"tx": "養血柔肝, 滋陰補腎",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "만성 간염",
+"han": "慢性肝炎",
+"type": "瘀血阻絡",
+"sx": "脇肋刺痛, 面色晦黯, 肝掌, 蜘蛛痣(간문맥압 항진), 臍下有癥塊(肝脾腫大)",
+"tg": "舌質黯或有瘀斑 · 脈沉細澀",
+"rx": [
+[
+"復元活血湯",
+"복원활혈탕"
+]
+],
+"tx": "祛瘀通絡",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "만성 간염",
+"han": "慢性肝炎",
+"type": "脾腎陽虛",
+"sx": "만성 간염에서 脾腎陽虛의 증후 – 병정이 위중, 陰黃으로 변증하여 치료",
+"tg": "",
+"rx": [
+[
+"朮附湯",
+"출부탕"
+],
+[
+"四逆湯",
+"사역탕"
+]
+],
+"tx": "",
+"note": "황달 없으면 朮附湯·四逆湯 / 황달 있으면 茵陳朮附湯·茵陳四逆湯"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "Wilson 병",
+"tag": "★★ 부위 중요",
+"q": "Wilson 병에서 구리가 침착되는 부위는?",
+"a": "<span class=\"ans-s\">간, 뇌(BG), 각막(Kayser-Fleischer ring), 신장, 적혈구</span>",
+"note": "Ceruloplasmin이 만들어지지 않아 구리 배출이 안 됨 · 간질환 5세 이후 / 신경정신 15세 이후"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "Wilson 병",
+"tag": "출제 언급",
+"q": "Wilson 병의 가장 좋은 선별 검사는?",
+"a": "<span class=\"ans-s\">혈청 ceruloplasmin (20mg/dl, 95% 환자)</span>",
+"note": "「가장 좋은 선별검사는? 의 문제를 출제하기 좋다」 · 24시간 소변 구리 100μg 이상 · 간생검 250μg/g 이상"
+},
+{
+"wk": 15,
+"cc": "Wilson 병",
+"han": "",
+"type": "熱毒內熾",
+"sx": "突然黃疸, 口渴, 煩燥發熱, 尿赤, 神昏譫語, 搐搦, 便血, 皮膚出血",
+"tg": "舌紅絳苔黃 · 脈滑數",
+"rx": [
+[
+"茵陳五苓散 合 黃連解毒湯",
+"인진오령산 합 황련해독탕"
+]
+],
+"tx": "清熱利濕, 涼血解毒",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "Wilson 병",
+"han": "",
+"type": "肝鬱氣滯",
+"sx": "피로, 권태감, 腹痛, 腹脹",
+"tg": "舌苔薄白 · 脈弦",
+"rx": [
+[
+"茵陳淸肝湯 合 柴胡疏肝散",
+"인진청간탕 합 시호소간산"
+]
+],
+"tx": "淸熱利濕, 疏肝理氣",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "Wilson 병",
+"han": "",
+"type": "血虛生風",
+"sx": "眩暈, 面黃, 視物模糊, 嚥下困難, 震顫, 痙攣",
+"tg": "舌質淡 · 脈弦細",
+"rx": [
+[
+"四物湯",
+"사물탕"
+]
+],
+"tx": "補肝養血 疏風熄風",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "Reye 증후군",
+"han": "",
+"type": "邪毒攻心型",
+"sx": "外感風寒으로 頭痛, 身痛, 項强, 或發熱, 惡寒, 咳嗽, 咽痛, 惡心, 嘔吐, 胸悶",
+"tg": "舌苔白 · 脈浮緊",
+"rx": [
+[
+"牛黃丸",
+"우황환"
+],
+[
+"犀角地黃湯",
+"서각지황탕"
+],
+[
+"清溫敗毒散",
+"청온패독산"
+]
+],
+"tx": "祛邪淸熱開心竅",
+"note": "관장을 시행한 후 瀉靑丸을 투여"
+},
+{
+"wk": 15,
+"cc": "Reye 증후군",
+"han": "",
+"type": "陰竭陽脫型",
+"sx": "脫水, 陰液耗損, 脾陽不振, 嘔吐, 全身陽脫, 四肢厥逆, 呼吸短促, 昏粘不醒",
+"tg": "舌淡苔白 · 脈欲絕",
+"rx": [
+[
+"生脈散",
+"생맥산"
+]
+],
+"tx": "回陽固脫, 大補脾土",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "담낭염",
+"han": "膽囊炎",
+"type": "氣滯",
+"sx": "右上腹部(脇肋間)의 극렬한 絞痛, 少食, 噯氣, 惡食, 嘔吐",
+"tg": "舌苔薄白 薄而黃膩 · 脈弦緊帶數",
+"rx": [
+[
+"大柴胡湯 合 金鈴子散",
+"대시호탕 합 금령자산"
+]
+],
+"tx": "疏肝理氣, 淸熱化濕",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "담낭염",
+"han": "膽囊炎",
+"type": "濕熱",
+"sx": "右上腹部 극렬한 絞痛 혹은 脹痛, 口苦, 少食, 胸悶, 惡心嘔吐, 高熱畏寒, 大便秘結, 小便短赤, 右上腹部 腫塊 觸知",
+"tg": "舌苔黃膩 · 脈弦滑數",
+"rx": [
+[
+"大柴胡湯 合 茯苓滲濕湯",
+"대시호탕 합 복령삼습탕"
+],
+[
+"大柴胡湯 合 茵陳蒿湯",
+"대시호탕 합 인진호탕"
+]
+],
+"tx": "淸熱解毒, 疏肝和解",
+"note": ""
+},
+{
+"wk": 15,
+"cc": "담낭염",
+"han": "膽囊炎",
+"type": "火毒",
+"sx": "中腹·上腹 絞痛 혹은 脹痛, 寒戰高熱, 口渴, 便秘, 小便短赤, 黃疸明瞭, 神昏譫語 혹은 精神萎靡, 肢冷自汗, 血壓降下 (梗阻 化膿性膽管炎)",
+"tg": "舌苔黃燥 · 舌質紅絳 · 脈弦滑數",
+"rx": [
+[
+"茵陳蒿湯 合 黃連解毒湯",
+"인진호탕 합 황련해독탕"
+]
+],
+"tx": "瀉火解毒, 養陰淸熱",
+"note": ""
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "췌장염",
+"tag": "통증 구분 중요",
+"q": "췌장염과 담낭염의 통증은 어떻게 다른가?",
+"a": "<span class=\"ans-s\">췌장염: 명치~좌상복부, 등으로 관통하는 것 같은 통증 → 구부리려고·웅크리려고 함(바로 못 누움)<br>담낭염: 퍼지는(방사되는) 통증, 우측 어깨로 전파</span>",
+"note": "「통증 구분 중요하다 하셨습니다」"
+},
+{
+"wk": 15,
+"qa": 1,
+"cc": "약인성 간손상",
+"tag": "기준 잘 기억",
+"q": "약인성 간손상(DILI) 판단의 LFT 기준은?",
+"a": "<span class=\"ans-s\">① ALT, TB 중 한 가지가 2배 이상<br>② ALP, AST, TB 중 한 가지가 2배 이상이면서 나머지 항목이 동반 상승</span>",
+"note": "간세포형: ALT 상승 / 담즙정체형: ALP 상승 · 급성 vs 만성: 3개월 기준"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "부종",
+"tag": "시험 출제 언급",
+"q": "부종의 위치에 따른 원인과 치료원칙은? (腰部 以上 / 腰部 以下 / 上下 전체)",
+"a": "<span class=\"ans-s\">腰部 以上 – 外感風邪 – 發汗<br>腰部 以下 – 濕熱 – 利水<br>上下 전체 水腫 – 風濕兩傷 – 外散內利</span>",
+"note": "예후: 복부→사지 = 경증·순증 / 사지→복부 = 중증·역증"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "부종",
+"tag": "陽水·陰水",
+"q": "陽水와 陰水의 구별은?",
+"a": "<span class=\"ans-s\">陽水: 實, 外感所致 – 心煩, 小便短赤, 大便秘結, 發熱, 口渴 (風水, 濕水, 濕熱)<br>陰水: 虛, 內傷所致 – 遍身腫脹, 身無熱象, 不煩渴, 二便不實 (脾虛, 肺虛, 腎虛)</span>"
+},
+{
+"wk": 16,
+"cc": "부종",
+"han": "浮腫",
+"type": "風水腫",
+"sx": "汗出當風 → 肺氣不宣 · 頭面腫, 腰部以上의 浮腫이 현저하며 손으로 누르면 들어가고, 惡寒, 發熱, 咳嗽氣急",
+"tg": "",
+"rx": [
+[
+"越婢加朮湯",
+"월비가출탕"
+]
+],
+"tx": "疏風發汗",
+"note": "부종 원인별 분류 – 「시험 출제하기 좋다」"
+},
+{
+"wk": 16,
+"cc": "부종",
+"han": "浮腫",
+"type": "濕水腫",
+"sx": "脾濕 → 運化 못함 · 腰部 以下 浮腫이 뚜렷하며 男兒는 陰囊이 모두 붓고, 腹滿, 小便短少黃赤",
+"tg": "",
+"rx": [
+[
+"沈香琥珀丸",
+"침향호박환"
+],
+[
+"補中治濕湯",
+"보중치습탕"
+],
+[
+"實脾散",
+"실비산"
+],
+[
+"加減胃苓湯",
+"가감위령탕"
+]
+],
+"tx": "利水滲濕",
+"note": "加減胃苓湯 – 부종 관련해서 많이 쓰는 처방이니 눈여겨볼 것"
+},
+{
+"wk": 16,
+"cc": "부종",
+"han": "浮腫",
+"type": "風濕腫",
+"sx": "痰飮內停 + 風邪 外感, 風濕相搏 · 全身이 浮腫",
+"tg": "",
+"rx": [
+[
+"滲濕湯",
+"삼습탕"
+],
+[
+"疏鑿飮子",
+"소착음자"
+],
+[
+"茯苓導水湯",
+"복령도수탕"
+]
+],
+"tx": "上下를 나누고 外散內利",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "부종",
+"han": "浮腫",
+"type": "脾虛水腫",
+"sx": "身倦, 少氣懶言, 腰以下浮腫甚, 腹脹, 食慾不振, 大便溏薄, 小便短少",
+"tg": "",
+"rx": [
+[
+"實脾飮",
+"실비음"
+],
+[
+"蔘苓白朮散",
+"삼령백출산"
+]
+],
+"tx": "健脾益氣 行水消腫",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "부종",
+"han": "浮腫",
+"type": "肺虛水腫",
+"sx": "面色㿠白, 足背部浮腫甚, 呼吸短促하며 움직이면 甚해짐, 聲低, 畏冷, 心悸",
+"tg": "舌淡 · 苔白",
+"rx": [
+[
+"補肺湯",
+"보폐탕"
+]
+],
+"tx": "健肺益氣 消腫",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "부종",
+"han": "浮腫",
+"type": "腎虛水腫",
+"sx": "寒狀, 陰囊腫大, 面色㿠白, 喘咳, 不能平臥",
+"tg": "舌淡胖有齒痕 · 脈沈細",
+"rx": [
+[
+"眞武湯",
+"진무탕"
+]
+],
+"tx": "溫腎扶陽 化氣行水",
+"note": ""
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "소변백탁",
+"tag": "형광펜",
+"q": "소변백탁(小便白濁)의 특징은? (임증과의 차이)",
+"a": "<span class=\"ans-s\">小便白如泔漿, 色混濁不淸, 但尿時<span class=\"red\">無痛</span></span>",
+"note": "「통증이 없다는 것 특히 강조」 · cf. 임증: 통증 O · 尿白 또는 尿濁 · 積滯, 蟲積, 疳症의 證候 중"
+},
+{
+"wk": 16,
+"cc": "소변백탁",
+"han": "小便白濁",
+"type": "乳食積滯",
+"sx": "尿白如米泔樣, 不思乳食, 或嘔吐餿食, 腹部脹實, 夜臥不安, 手心煩熱, 大便臭穢 (蟲積: 腹痛, 嗜食, 異食, 肢體羸瘦, 狀若疳證)",
+"tg": "舌苔厚膩 · 脈滑有力",
+"rx": [
+[
+"保和丸",
+"보화환"
+],
+[
+"茯苓散",
+"복령산"
+]
+],
+"tx": "消食除積, 通利膀胱",
+"note": "蟲積을 겸하여 疳症 형성 – 消疳理脾湯, 追蟲丸, 化蟲丸, 肥兒丸"
+},
+{
+"wk": 16,
+"cc": "소변백탁",
+"han": "小便白濁",
+"type": "濕熱下注",
+"sx": "小便初出時微赤, 小便色米泔樣白色, 尿時阻滯感 灼熱感, 口苦 (통증에 대한 표현은 없다)",
+"tg": "舌苔黃膩 · 脈滑數",
+"rx": [
+[
+"導赤散",
+"도적산"
+],
+[
+"萆薢分淸飮",
+"비해분청음"
+]
+],
+"tx": "淸熱利濕, 通利膀胱",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "소변백탁",
+"han": "小便白濁",
+"type": "脾虛氣陷",
+"sx": "尿白反復發作, 尿色混濁如白漿, 少腹脹墜(소복이 쳐져 있다), 尿意不暢, 食少便溏, 身倦短氣, 面色無華",
+"tg": "舌淡苔白 · 脈細軟",
+"rx": [
+[
+"補中益氣湯",
+"보중익기탕"
+],
+[
+"四君子湯",
+"사군자탕"
+],
+[
+"五味異功散",
+"오미이공산"
+]
+],
+"tx": "調理脾胃, 補氣升淸",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "소변백탁",
+"han": "小便白濁",
+"type": "腎虛不固",
+"sx": "尿白遷延日久, 小便乳白如凝脂, 精神萎靡, 消瘦無力, 腰膝痠軟, 頭暈耳鳴 (陽虛: 面色㿠白, 畏寒肢冷 / 陰虛: 虛熱)",
+"tg": "",
+"rx": [
+[
+"六味地黃湯",
+"육미지황탕"
+],
+[
+"六味地黃湯 合 兎絲子丸",
+"육미지황탕 합 토사자환"
+]
+],
+"tx": "補腎固攝",
+"note": ""
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "혈뇨",
+"tag": "시험 – 감별 문제",
+"q": "혈뇨(血尿)와 血淋은 어떻게 감별하나?",
+"a": "<span class=\"ans-s\">혈뇨: 下焦에 熱이 聚結하여 血熱妄行 (溺血, 溲血) – 통증 X<br>血淋: 小便時에 淋漓하고 澁痛</span>"
+},
+{
+"wk": 16,
+"cc": "혈뇨",
+"han": "血尿",
+"type": "膀胱濕熱",
+"sx": "皮膚에 <span class=\"red\">瘡瘍</span>, 尿血, 평상시에 濕熱이 있는 아이",
+"tg": "苔黃厚膩 · 脈滑數",
+"rx": [
+[
+"小薊飮子",
+"소계음자"
+]
+],
+"tx": "",
+"note": "皮膚 瘡瘍 「기억할 것」 – 사구체신염 혈뇨가 피부 감염과 관련된 경우와 연결"
+},
+{
+"wk": 16,
+"cc": "혈뇨",
+"han": "血尿",
+"type": "心火亢盛",
+"sx": "尿血, 心煩口渴, 口舌生瘡, 夜臥不寧",
+"tg": "舌尖紅赤",
+"rx": [
+[
+"導赤散 加 黃連",
+"도적산 가 황련"
+]
+],
+"tx": "淸心瀉火",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "혈뇨",
+"han": "血尿",
+"type": "脾腎陽虛",
+"sx": "尿血色淡紅不鮮明, 形體消瘦, 身倦乏力, 形寒肢冷, 腰膝痠軟, 耳鳴, 大便溏薄",
+"tg": "脈沈細弱",
+"rx": [
+[
+"補中益氣湯 合 無比山藥丸",
+"보중익기탕 합 무비산약환"
+]
+],
+"tx": "",
+"note": ""
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "융폐",
+"tag": "개념",
+"q": "癃閉에서 癃과 閉의 차이는?",
+"a": "<span class=\"ans-s\">癃: 병세가 비교적 완만<br>閉: 병세가 비교적 급 (완전히 막힌 것)</span>",
+"note": "변증시치를 낸다면 융폐보다는 혈뇨나 소변백탁에서 출제할 확률이 높다고 하심"
+},
+{
+"wk": 16,
+"cc": "융폐",
+"han": "癃閉",
+"type": "膀胱濕熱",
+"sx": "小便滴瀝而下 甚則小便不通, 尿少短赤, 口乾口苦口粘, 渴欲飮水, 或腹脹便祕",
+"tg": "舌質紅 · 苔黃膩 · 脈數",
+"rx": [
+[
+"八正散",
+"팔정산"
+]
+],
+"tx": "淸熱利濕 通利小便",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "융폐",
+"han": "癃閉",
+"type": "痰濁內閉",
+"sx": "尿少或尿閉, 面色灰滯, 神疲納呆, 口中尿臭, 胸悶心煩, 惡心嘔吐, 甚至神志昏憒",
+"tg": "舌質紅 · 苔濁膩 · 脈弦滑",
+"rx": [
+[
+"黃連溫膽湯",
+"황련온담탕"
+]
+],
+"tx": "淸心降逆 和胃泄濁",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "융폐",
+"han": "癃閉",
+"type": "肺熱氣壅",
+"sx": "小便不暢 或點滴不通, 發熱咽乾, 煩渴欲飮, 呼吸急促, 或有咳嗽 喀痰 痰黃而粘",
+"tg": "舌紅 · 苔薄黃 · 脈數",
+"rx": [
+[
+"麻杏甘石湯 合 淸肺飮",
+"마행감석탕 합 청폐음"
+]
+],
+"tx": "淸泄肺熱 宣通肺氣",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "융폐",
+"han": "癃閉",
+"type": "心經熱盛",
+"sx": "小腹急迫 小便不通 點滴不能出, 舌紅面赤 或口舌生瘡, 心煩口渴欲飮 飮後에 더욱 급해진다",
+"tg": "舌尖紅赤 · 苔薄黃 · 脈細數",
+"rx": [
+[
+"導赤散",
+"도적산"
+]
+],
+"tx": "淸心瀉火 通利小便",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "융폐",
+"han": "癃閉",
+"type": "氣虛水停",
+"sx": "小腹墮脹 時欲小便而不得出(소변을 보고 싶은데 나오지 않음), 或量少而不爽利, 神疲乏力, 面色蒼白, 氣短聲微, 食慾不振",
+"tg": "舌淡苔薄白 · 脈沈細無力",
+"rx": [
+[
+"春澤湯",
+"춘택탕"
+]
+],
+"tx": "益氣升淸 行氣利水",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "융폐",
+"han": "癃閉",
+"type": "腎氣不充",
+"sx": "小便不通或點滴不爽, 排出無力, 神氣怯弱, 腰膝酸軟, 或耳鳴不聰 (陽虛: 面色㿠白, 手足淸冷, 畏寒 / 陰虛: 兩顴潮紅, 口乾咽燥, 手足心熱)",
+"tg": "",
+"rx": [
+[
+"濟生腎氣丸",
+"제생신기환"
+],
+[
+"知柏地黃丸",
+"지백지황환"
+]
+],
+"tx": "腎陽不足: 溫補腎陽 – 濟生腎氣丸 / 腎陰不足: 滋陰潛陽 – 知柏地黃丸",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "융폐",
+"han": "癃閉",
+"type": "瘀滯內阻",
+"sx": "初起自覺排尿不暢, 漸致滴瀝不暢或時通時阻, 或尿如細線, 小腹脹滿 隱隱作痛, 面色紫暗",
+"tg": "脈沈澁",
+"rx": [
+[
+"王不留行散 合 三金湯",
+"왕불류행산 합 삼금탕"
+]
+],
+"tx": "化瘀散結 通利小便",
+"note": ""
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "급성 사구체신염",
+"tag": "형광펜",
+"q": "사슬알균 감염 후 급성 사구체신염(APSGN)의 특징은?",
+"a": "<span class=\"ans-s\">· 소아에서 사구체로부터 발생하는 혈뇨의 가장 흔한 원인 중 하나<br>· 겨울철에는 인두염 발생 후, 따뜻한 날씨에는 피부 감염 후 발생<br>· 합병증으로 급성 신부전</span>",
+"note": "5~12세 · 잠복기 1~2주(피부 감염은 3~6주) · 부종은 눈 주위에 가장 현저 · 류마티스: 상기도 감염, 항생제 효과 O"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "급성 사구체신염",
+"tag": "치료원칙",
+"q": "급성 사구체신염의 급성기와 회복기 치료원칙은?",
+"a": "<span class=\"ans-s\">급성기: 發汗, 利水消腫, 淸熱解毒<br>회복기: 淸熱利濕, 健脾固腎</span>",
+"note": "「급성기/회복기 분류에 맞는 치료원칙을 잘 봐두라」"
+},
+{
+"wk": 16,
+"cc": "급성 사구체신염 (초기 급성기)",
+"han": "",
+"type": "風水證",
+"sx": "發病急, 初期 惡寒發熱, 咳嗽, 眼瞼浮腫, 全身浮腫, 尿少",
+"tg": "舌質淡 · 苔薄白 · 脈浮緊 或浮數",
+"rx": [
+[
+"越婢加朮湯",
+"월비가출탕"
+],
+[
+"麻黃連翹赤小豆湯",
+"마황연교적소두탕"
+],
+[
+"防己黃芪湯",
+"방기황기탕"
+]
+],
+"tx": "消風淸熱 宣肺利水",
+"note": "변증시치를 시험에 종종 출제 – 변증명과 몇 가지 처방만 언급"
+},
+{
+"wk": 16,
+"cc": "급성 사구체신염 (초기 급성기)",
+"han": "",
+"type": "風熱證",
+"sx": "發熱汗出, 咽喉紅腫疼痛, 口渴喜飮, 尿少而赤, 頭面眼瞼輕度浮腫",
+"tg": "舌質紅 · 苔薄黃 · 脈滑數或浮數",
+"rx": [
+[
+"銀翹散",
+"은교산"
+],
+[
+"凉膈散",
+"양격산"
+]
+],
+"tx": "辛凉透表, 淸熱利水",
+"note": "변증시치를 시험에 종종 출제 – 변증명과 몇 가지 처방만 언급"
+},
+{
+"wk": 16,
+"cc": "급성 사구체신염 (초기 급성기)",
+"han": "",
+"type": "風寒證",
+"sx": "發熱惡風寒, 熱不甚高, 頭痛, 項背不適, 遍體骨節酸痛, 鼻塞, 嘔逆, 咳嗽, 顔面及眼瞼浮腫, 小便短少",
+"tg": "舌苔薄白 · 脈浮緊或浮緩",
+"rx": [
+[
+"麻黃湯 合 五苓散",
+"마황탕 합 오령산"
+],
+[
+"胃苓湯 合 五皮飮",
+"위령탕 합 오피음"
+]
+],
+"tx": "辛溫解表, 通陽利水",
+"note": "변증시치를 시험에 종종 출제 – 변증명과 몇 가지 처방만 언급"
+},
+{
+"wk": 16,
+"cc": "급성 사구체신염 (초기 급성기)",
+"han": "",
+"type": "熱毒證",
+"sx": "肢體浮腫, 小便短赤, 色如濃茶, 口渴神煩或發熱, 皮膚瘡毒, 腹脹脘悶, 大便乾",
+"tg": "舌質紅 · 苔黃厚或黃燥 · 脈滑數",
+"rx": [
+[
+"五味消毒飮",
+"오미소독음"
+]
+],
+"tx": "淸熱解毒, 利濕消腫",
+"note": "熱毒證: 五味消毒飮 加 白花蛇舌草, 茅根, 玉米鬚, 大靑葉"
+},
+{
+"wk": 16,
+"cc": "급성 사구체신염 (초기 급성기)",
+"han": "",
+"type": "濕熱證",
+"sx": "發熱或不發熱, 頭痛身重, 面目及全身浮腫, 尿少而黃, 倦怠無力, 脘悶腹脹, 口苦口粘, 大便溏而不爽",
+"tg": "苔黃膩 · 脈沈數",
+"rx": [
+[
+"三仁湯",
+"삼인탕"
+],
+[
+"茵蔯蒿湯",
+"인진호탕"
+],
+[
+"甘露消毒丹",
+"감로소독단"
+],
+[
+"小薊飮子",
+"소계음자"
+]
+],
+"tx": "淸熱除濕, 健脾利水",
+"note": "변증시치를 시험에 종종 출제 – 변증명과 몇 가지 처방만 언급"
+},
+{
+"wk": 16,
+"cc": "급성 사구체신염 (초기 급성기)",
+"han": "",
+"type": "寒濕證",
+"sx": "面黃腹脹, 肢體浮腫或下半身腫甚, 倦怠乏力, 胃納欠佳, 小便短少",
+"tg": "舌質淡 · 苔白膩 · 脈濡緩",
+"rx": [
+[
+"五苓散 合 五皮飮",
+"오령산 합 오피음"
+]
+],
+"tx": "滲濕利水 溫胃消腫",
+"note": "변증시치를 시험에 종종 출제 – 변증명과 몇 가지 처방만 언급"
+},
+{
+"wk": 16,
+"cc": "급성 사구체신염 (회복기)",
+"han": "",
+"type": "脾氣虛弱",
+"sx": "身倦乏力, 納少便溏, 面色蒼黃, 自汗盜汗",
+"tg": "舌淡苔薄白 · 脈緩弱",
+"rx": [
+[
+"四君子湯 合 補中益氣湯",
+"사군자탕 합 보중익기탕"
+],
+[
+"蔘苓白朮散",
+"삼령백출산"
+]
+],
+"tx": "健脾益氣, 固腎補虛",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "급성 사구체신염 (회복기)",
+"han": "",
+"type": "腎陰不足",
+"sx": "神倦頭暈, 腰腿酸軟, 手足心熱",
+"tg": "舌紅少苔 · 脈細數",
+"rx": [
+[
+"六味地黃丸",
+"육미지황환"
+],
+[
+"左歸飮",
+"좌귀음"
+]
+],
+"tx": "補益腎陰",
+"note": ""
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "신증후군",
+"tag": "반드시 기억",
+"q": "신증후군의 4가지 증상은?",
+"a": "<span class=\"ans-s\">① 중증 단백뇨<br>② 저알부민혈증 (< 2.5g/dL)<br>③ 고지혈증 (콜레스테롤 > 200mg/dL)<br>④ 부종</span>",
+"note": "1차성: 소아 신증후군의 90%, 남아 2~6세 · 스테로이드 · 단백질은 통상의 양, 침상안정 필요 X"
+},
+{
+"wk": 16,
+"cc": "신증후군",
+"han": "",
+"type": "脾虛濕困",
+"sx": "面色萎黃, 神倦肢冷, 疲乏無力, 心悸氣短, 肢體浮腫, 納少便溏, 小便短少",
+"tg": "舌質淡 · 舌苔滑 · 脈沈緩或細弱",
+"rx": [
+[
+"實脾飮",
+"실비음"
+],
+[
+"防己茯苓湯 合 蔘苓白朮散",
+"방기복령탕 합 삼령백출산"
+]
+],
+"tx": "益氣健脾, 利水消腫",
+"note": "「변증시치 잘 기억해두라」"
+},
+{
+"wk": 16,
+"cc": "신증후군",
+"han": "",
+"type": "脾腎陽虛",
+"sx": "形寒肢冷, 面色㿠白, 精神不振, 水腫明顯, 胸水腹水, 納少便溏, 惡心嘔吐",
+"tg": "舌體胖 或有齒痕 · 舌質淡 · 脈沈細無力",
+"rx": [
+[
+"眞武湯 合 五皮飮",
+"진무탕 합 오피음"
+]
+],
+"tx": "溫陽利水",
+"note": "眞武湯 合 五皮飮 加 黃芪, 甘草"
+},
+{
+"wk": 16,
+"cc": "신증후군",
+"han": "",
+"type": "肝腎陰虛",
+"sx": "頭痛頭暈, 面色潮紅, 煩躁不安, 手足心熱, 或有潮熱, 腰痠腿軟",
+"tg": "舌質紅苔少或剝苔 · 脈弦細數",
+"rx": [
+[
+"知栢地黃丸",
+"지백지황환"
+],
+[
+"杞菊地黃丸",
+"기국지황환"
+]
+],
+"tx": "養陰滋腎, 平肝潛陽",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "신증후군",
+"han": "",
+"type": "氣滯血瘀",
+"sx": "面色晦暗或黧黑, 脣色紫暗, 皮膚乾枯無光澤, 有瘀點 或瘀斑",
+"tg": "舌質紫暗 · 苔少 · 脈澁 或弦",
+"rx": [
+[
+"桃紅四物湯",
+"도홍사물탕"
+]
+],
+"tx": "行氣活血祛瘀",
+"note": "桃紅四物湯 加 丹蔘, 益母草, 蒲黃, 琥珀"
+},
+{
+"wk": 16,
+"cc": "신증후군",
+"han": "",
+"type": "氣陰兩虛",
+"sx": "面色晦滯而浮腫, 體疲乏力, 汗出, 易感冒, 眩暈耳鳴, 口乾咽燥, 或長期咽痛, 咽部暗紅, 手足心熱",
+"tg": "舌稍紅 · 苔少 · 脈細弱",
+"rx": [
+[
+"六味地黃丸 加 黃芪",
+"육미지황환 가 황기"
+]
+],
+"tx": "扶正降濁",
+"note": ""
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "IgA 신병증",
+"tag": "시험에 잘 출제",
+"q": "IgA 신병증의 특징과 APSGN과의 감별점은?",
+"a": "<span class=\"ans-s\">· 현미경적 혹은 육안적 혈뇨 · 사구체 혈관사이세포에 IgA 침착(확진)<br>· 상기도 또는 위장관 감염 시작 후 1~2일 이내 (APSGN: 잠복기 1주일 이상)<br>· 혈청 C3 대개 정상 (APSGN: C3 감소)</span>",
+"note": "소아에서 가장 흔한 무증상성 현미경적 혈뇨를 보이는 만성 사구체 질환 · 10~20대 · 20~30% 신부전 진행"
+},
+{
+"wk": 16,
+"cc": "IgA 신병증",
+"han": "",
+"type": "風熱擾絡 (급성기)",
+"sx": "發熱, 咽痛(상기도 감염 관련), 咳嗽, 腰痠, 尿赤, 血尿",
+"tg": "苔薄白 · 脈浮數",
+"rx": [
+[
+"桑菊飮 合 銀翹散",
+"상국음 합 은교산"
+]
+],
+"tx": "疏風淸熱",
+"note": "IgA 신병증 임상적 접근 – 「시험에 출제하기 좋다」"
+},
+{
+"wk": 16,
+"cc": "IgA 신병증",
+"han": "",
+"type": "下焦濕熱 (급성기)",
+"sx": "腰痠, 尿赤, 血尿, 尿頻不爽(소변을 자주 보는데 시원하지 않다), 脘悶納呆",
+"tg": "苔黃膩 · 脈細數",
+"rx": [
+[
+"小薊飮子",
+"소계음자"
+]
+],
+"tx": "淸熱利濕",
+"note": "IgA 신병증 임상적 접근 – 「시험에 출제하기 좋다」"
+},
+{
+"wk": 16,
+"cc": "IgA 신병증",
+"han": "",
+"type": "心火亢盛 (급성기)",
+"sx": "心煩失眠, 尿赤, 血尿, 尿頻, 腰痠口苦",
+"tg": "舌尖紅 · 苔薄白 · 脈細數",
+"rx": [
+[
+"導赤散",
+"도적산"
+]
+],
+"tx": "淸心瀉火",
+"note": "IgA 신병증 임상적 접근 – 「시험에 출제하기 좋다」"
+},
+{
+"wk": 16,
+"cc": "IgA 신병증",
+"han": "",
+"type": "陰虛火旺 (만성기)",
+"sx": "腰膝痠軟無力, 咽喉乾痛不適, 消瘦顴紅, 咽黯紅",
+"tg": "脈細數",
+"rx": [
+[
+"知柏地黃湯",
+"지백지황탕"
+],
+[
+"豬苓湯",
+"저령탕"
+]
+],
+"tx": "滋陰淸熱",
+"note": "IgA 신병증 임상적 접근 – 「시험에 출제하기 좋다」"
+},
+{
+"wk": 16,
+"cc": "IgA 신병증",
+"han": "",
+"type": "氣不攝血 (만성기)",
+"sx": "神疲乏力, 面色無華, 鏡下血尿不斷(현미경적으로 혈뇨가 끊이지 않는다), 勞累後加劇",
+"tg": "舌淡白邊有齒痕 · 脈沈細",
+"rx": [
+[
+"歸脾湯",
+"귀비탕"
+]
+],
+"tx": "益氣攝血",
+"note": "IgA 신병증 임상적 접근 – 「시험에 출제하기 좋다」"
+},
+{
+"wk": 16,
+"cc": "IgA 신병증",
+"han": "",
+"type": "氣滯血瘀 (만성기)",
+"sx": "病程日久, 腰部刺痛, 面色黧黑, 血尿不斷",
+"tg": "舌邊瘀紫 · 脈細澁",
+"rx": [
+[
+"補陽還五湯",
+"보양환오탕"
+],
+[
+"桃紅四物湯",
+"도홍사물탕"
+]
+],
+"tx": "益氣活血",
+"note": "IgA 신병증 임상적 접근 – 「시험에 출제하기 좋다」"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "급성 신부전",
+"tag": "형광펜",
+"q": "급성 신부전증(ARF)의 정의와 주증상은?",
+"a": "<span class=\"ans-s\">급속한 신기능의 저하로 체액의 항상성을 유지할 수 없는 상태<br>주증상: 핍뇨 (cf. 비핍뇨성: 신독성 약물, 신생아기의 가사, 호흡곤란 등)</span>"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "만성 신질환",
+"tag": "암기",
+"q": "소아 만성 신질환(CKD)의 원인 순서는?",
+"a": "<span class=\"ans-s\">사구체신염 > 만성 신우신염 > 신형성 이상 및 신형성 저하 > 유전 신질환</span>",
+"note": "5세 미만: 선천성 기형 / 5세 이후: 사구체신염, 용혈성 요독 증후군, 알포트병, 다낭신"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "임증",
+"tag": "암기",
+"q": "임증(淋症)의 특징과 五淋 · 八淋은?",
+"a": "<span class=\"ans-s\">尿道澁痛, 欲解難出, 閉塞不通, 小腹急痛引臍 / 尿意頻數, 淋漓不斷<br>五淋: 勞淋, 血淋, 熱淋, 氣淋, 石淋<br>八淋: 五淋 + 膏淋, 沙淋, 冷淋</span>",
+"note": "「五淋, 八淋 암기」"
+},
+{
+"wk": 16,
+"cc": "임증",
+"han": "淋症",
+"type": "寒淋 (冷淋)",
+"sx": "風寒의 邪가 膀胱에 侵入(冷氣入胞) · 小便閉塞, 脹痛難忍, 牽引少腹作痛, 小便淋漓不暢, 遇寒痛劇, 得熱痛減, 四肢淸冷, 先戰慄 然後尿",
+"tg": "",
+"rx": [
+[
+"五苓散加味",
+"오령산가미"
+]
+],
+"tx": "溫陽散寒, 止痛利水",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "임증",
+"han": "淋症",
+"type": "熱淋",
+"sx": "濕熱蘊結于下焦 · 小便頻數 急迫疼痛, 尿黃赤混濁, 甚하면 小便赤澁, 小腹脹滿 或牽引臍作痛, 大便秘結, 遇熱則發",
+"tg": "",
+"rx": [
+[
+"十味導赤散",
+"십미도적산"
+],
+[
+"八正散",
+"팔정산"
+]
+],
+"tx": "淸熱利水通淋",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "임증",
+"han": "淋症",
+"type": "石淋",
+"sx": "濕熱이 太盛하여 오래되어 沙石으로 변함 · 小便刺痛困難, 有時尿路中斷, 尿時挾有砂石, 腰痛腹痛, 小便短赤, 有時血尿",
+"tg": "",
+"rx": [
+[
+"葵子散",
+"규자산"
+],
+[
+"益元散",
+"익원산"
+],
+[
+"蟠蔥散",
+"반총산"
+]
+],
+"tx": "淸熱化濕, 通淋排石",
+"note": "蟠蔥散 加 小茴香, 沙蔘"
+},
+{
+"wk": 16,
+"cc": "임증",
+"han": "淋症",
+"type": "血淋",
+"sx": "濕熱下注膀胱, 迫血妄行 · 小便熱澁刺痛, 血尿, 尿色紫紅 或暗紅 (實: 脈數有力, 舌苔黃 / 虛: 痛症 弱, 小便 淡紅色, 脈細數)",
+"tg": "",
+"rx": [
+[
+"小薊飮子",
+"소계음자"
+],
+[
+"五淋散",
+"오림산"
+]
+],
+"tx": "凉血止血 淸熱化濕通淋",
+"note": "實과 虛의 脈·舌이 다르다"
+},
+{
+"wk": 16,
+"cc": "임증",
+"han": "淋症",
+"type": "膏淋",
+"sx": "만성적으로 재발이 쉬움 · 實: 小便混濁如米泔水, 尿中有滑膩之物, 尿道熱澁疼痛 / 虛: 反復發作, 淋出如脂, 消瘦, 頭昏, 神疲乏力",
+"tg": "",
+"rx": [
+[
+"萆薢分淸飮 (實)",
+"비해분청음"
+],
+[
+"加味六味地黃丸 (虛)",
+"가미육미지황환"
+]
+],
+"tx": "實: 淸利濕熱, 分淸泌濁 / 虛: 補腎固澁",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "임증",
+"han": "淋症",
+"type": "勞淋",
+"sx": "諸淋日久, 過服寒凉, 或久病體虛, 過于疲勞, 脾腎陽虛 · 小便不甚赤澁, 淋瀝不已, 時作時止, 遇勞則發, 精神疲乏",
+"tg": "",
+"rx": [
+[
+"補中益氣湯",
+"보중익기탕"
+],
+[
+"無比山藥丸",
+"무비산약환"
+]
+],
+"tx": "補中益氣, 健脾益腎",
+"note": ""
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "요로감염",
+"tag": "형광펜",
+"q": "소아 요로감염(UTI)의 특징은?",
+"a": "<span class=\"ans-s\">· 淋症, 癃閉 범주 · 소아에서 가장 흔한 세균 질환<br>· 1세 미만 영아에게 가장 흔하다 (기저귀 통해 감염)<br>· 방광염(하부), 신우염(상부) · 소아 발열 시 주의</span>",
+"note": "발열 있는데 상기도 질환 없을 때 의심 · 신생아·영아기 남>여, 6개월 이후 여>남 · E. coli 80% 이상"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "소변빈삭",
+"tag": "임증과 구분",
+"q": "소변빈삭(小便頻數)과 임증의 차이는?",
+"a": "<span class=\"ans-s\">배뇨의 횟수는 증가하나 <span class=\"red\">통증은 없는 경우</span> (단순히 횟수만 증가된 상태)</span>",
+"note": "d/t 腎氣虛, 形體의 發育不良, 病後 形氣不足 (虛症) · 심리적 긴장, 요로감염, 잦은 음수"
+},
+{
+"wk": 16,
+"cc": "소변빈삭",
+"han": "小便頻數",
+"type": "濕熱下注",
+"sx": "濕熱醞釀 下注膀胱 · 小便頻數短赤, 尿道灼熱疼痛, 尿液混濁, 尿頻 尿急痛, 或 發熱 煩渴",
+"tg": "",
+"rx": [
+[
+"八正散",
+"팔정산"
+]
+],
+"tx": "淸熱利濕 通利膀胱",
+"note": "<span class=\"red\">습열하주의 가장 대표적 처방</span> · 소변빈삭 변증 「시험에 잘 낼 수 있음」"
+},
+{
+"wk": 16,
+"cc": "소변빈삭",
+"han": "小便頻數",
+"type": "氣虛證",
+"sx": "腎陽虛弱, 下元不固 · 小便滴瀝不禁(소변이 방울방울 흩어져 나옴), 納呆, 少氣懶言(기허 표현)",
+"tg": "舌質淡 · 苔薄白 · 脈細弱",
+"rx": [
+[
+"家韭子丸",
+"가구자환"
+],
+[
+"桑螵蛸散",
+"상표초산"
+]
+],
+"tx": "溫腎壯陽, 固攝小便",
+"note": "<span class=\"red\">비뇨계에서 특수하게 사용되는 처방. 잘 기억할 것</span> · 야마 본문 표기 ‘桑螵帩散’"
+},
+{
+"wk": 16,
+"cc": "소변빈삭",
+"han": "小便頻數",
+"type": "陰虛證",
+"sx": "陰虛內熱 水不得寧 · 小便頻頻不能自禁, 夜熱口乾",
+"tg": "舌質紅 · 苔薄黃 · 脈細數",
+"rx": [
+[
+"拯陰理勞湯",
+"증음이로탕"
+],
+[
+"知柏地黃丸",
+"지백지황환"
+]
+],
+"tx": "滋陰淸熱益腎",
+"note": ""
+},
+{
+"wk": 16,
+"cc": "소변빈삭",
+"han": "小便頻數",
+"type": "心腎不交",
+"sx": "<span class=\"red\">心理的 緊張</span> (예: “긴장되는 상황에서 소변 횟수가 증가했다”)",
+"tg": "",
+"rx": [
+[
+"歸脾湯",
+"귀비탕"
+],
+[
+"交感丹",
+"교감단"
+]
+],
+"tx": "",
+"note": "「이 표현이 명확하게 제시됨」"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "과민 방광",
+"tag": "개념",
+"q": "과민 방광은 어떤 증상을 가지는 것을 총칭하나?",
+"a": "<span class=\"ans-s\"><span class=\"red\">급박뇨의 증상</span></span>",
+"note": "5세 이상 하루 8회 이상 배뇨 · 배뇨 지연 행위(여아 발뒤꿈치로 회음부 누르기, 남아 바지춤 잡기) · 저령탕(요로감염), 소건중탕(변비)"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "유뇨증",
+"tag": "정의 잘 기억",
+"q": "유뇨증의 정의 (나이 · 빈도 · 기간)는?",
+"a": "<span class=\"ans-s\">최소한 만 5세 · 1주일에 최소 2회 이상 · 최소 3개월 이상</span>",
+"note": "1차성(75~90%) / 2차성(학령기 후기) · 야간 80% 남>여 / 주간 15% 여>남 / 주·야간 5%"
+},
+{
+"wk": 16,
+"cc": "유뇨증 (야뇨증)",
+"han": "遺尿",
+"type": "下元虛寒, 膀胱不約",
+"sx": "睡中遺尿, 量多次頻, 智力이 나쁘다(신허), 下元無力, 腰腿酸軟, 肢冷畏寒, 身疲乏力, 面色蒼白, 平時小便淸長",
+"tg": "",
+"rx": [
+[
+"桑螵蛸散",
+"상표초산"
+],
+[
+"兎絲子丸",
+"토사자환"
+],
+[
+"加減地黃湯",
+"가감지황탕"
+]
+],
+"tx": "溫補腎陽, 固澁小便",
+"note": "「중요한 변증시치, 시험에 잘 낼 수 있는 부분 · 소변빈삭의 변증시치와 구별 잘 할 것」 · <span class=\"red\">桑螵蛸散: 소변빈삭 – 기허형 / 야뇨증 – 하원허한</span>"
+},
+{
+"wk": 16,
+"cc": "유뇨증 (야뇨증)",
+"han": "遺尿",
+"type": "脾肺氣虛",
+"sx": "睡中遺尿, 量不多但次頻, 面色蒼黃, 少氣懶言, 食欲不振, 大便溏稀, 自汗",
+"tg": "舌質淡或胖嫩 · 苔薄 · 脈弱",
+"rx": [
+[
+"補中益氣湯",
+"보중익기탕"
+],
+[
+"縮泉丸",
+"축천환"
+]
+],
+"tx": "補益脾肺, 益氣升陽, 固攝小便",
+"note": "「소변빈삭의 변증시치와 구별 잘 할 것」"
+},
+{
+"wk": 16,
+"cc": "유뇨증 (야뇨증)",
+"han": "遺尿",
+"type": "肝經鬱熱",
+"sx": "睡中遺尿, 尿量不多, 次亦較少(횟수가 비교적 적다), 但尿味腥臊難聞(냄새), 尿色黃, 平時性情急躁, 易怒易煩, 夜臥易驚",
+"tg": "舌紅苔黃 · 脈滑數有力",
+"rx": [
+[
+"龍膽瀉肝湯",
+"용담사간탕"
+]
+],
+"tx": "淸瀉肝熱 佐以疏利",
+"note": "「소변빈삭의 변증시치와 구별 잘 할 것」"
+},
+{
+"wk": 16,
+"cc": "유뇨증 (야뇨증)",
+"han": "遺尿",
+"type": "心腎不交",
+"sx": "夢中遺尿, 寐不安定(잠자는 것이 불안정), 煩燥, 多動, 或 五心煩熱, 形體較瘦",
+"tg": "舌紅苔少 · 脈細數",
+"rx": [
+[
+"旣濟丸",
+"기제환"
+]
+],
+"tx": "淸心滋腎 安神固脬",
+"note": "「소변빈삭의 변증시치와 구별 잘 할 것」"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "힌만 증후군",
+"tag": "원인",
+"q": "힌만 증후군(Hinman syndrome)은 무엇으로 발생하나?",
+"a": "<span class=\"ans-s\"><span class=\"red\">잘못된 배뇨 습관</span> (신경의 이상은 없다)</span>",
+"note": "배뇨할 때 외요도 괄약근이 이완되지 못함 · 스타카토 형태의 배뇨"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "산증",
+"tag": "★ 시험에 잘 나오는 표현",
+"q": "소아에게 가장 많은 산증(疝證)은?",
+"a": "<span class=\"ans-s\"><span class=\"red\">陰腫(水疝)과 氣疝(脫腸)</span></span>",
+"note": "水疝: 대표적으로 음낭 수종 / 脫腸: 고환 안쪽으로 장 부속물이 흘러내려옴 · 산증 = 腹中 作痛, 통증이 주증상"
+},
+{
+"wk": 16,
+"qa": 1,
+"cc": "산증",
+"tag": "감별진단",
+"q": "산증 감별: 熱 / 寒 / 血分 / 氣分 / 濕熱 / 虛의 특징은?",
+"a": "<span class=\"ans-s\">熱: 陰囊이 鬆弛墜下 · 寒: 疼痛<br>血分: 병이 한 곳에 머무름 · 氣分: 時收時下, 動而不定<br>濕熱: 睾丸이 붓고 下墜하여 重墜한 감각 · 虛: 虛腫下墜, 重墜感 없음</span>"
+},
+{
+"wk": 16,
+"cc": "산증",
+"han": "疝證",
+"type": "寒疝 (痛疝)",
+"sx": "평소 生冷 過食, 冷濕한 곳에 오래 앉음 → 陰寒의 邪 · 寒則多痛 – 陰囊淸冷, 結硬如石, 睾丸이 땅기며 疼痛, 甚하면 少腹 牽引, 四肢淸冷",
+"tg": "",
+"rx": [
+[
+"烏頭桂枝湯",
+"오두계지탕"
+],
+[
+"金茱丸",
+"금수환"
+],
+[
+"蟠蔥散",
+"반총산"
+],
+[
+"五積散",
+"오적산"
+],
+[
+"當歸四逆湯",
+"당귀사역탕"
+]
+],
+"tx": "",
+"note": "「변증시치 중요함★ – 변증별 특징, 원인 중 중요한 것 외워둘 것」 · <span class=\"red\">다 시험에 잘 나오는 처방</span>"
+},
+{
+"wk": 16,
+"cc": "산증",
+"han": "疝證",
+"type": "濕熱感寒疝",
+"sx": "肥甘厚味 過食 → 濕熱之氣 下注 + 다시 風寒之邪 侵襲 · 陰囊이 鬆弛紅腫, 간혹 刺痛",
+"tg": "",
+"rx": [
+[
+"烏頭梔子湯",
+"오두치자탕"
+],
+[
+"十味蒼柏散",
+"십미창백산"
+]
+],
+"tx": "",
+"note": "「변증시치 중요함★」"
+},
+{
+"wk": 16,
+"cc": "산증",
+"han": "疝證",
+"type": "胎疝",
+"sx": "<span class=\"red\">임신중 산모가 七情손상을 받아 氣結不散하여 태아에 영향 → 출산 후 발병</span> · 출생 후 少腹部 下部에 結硬疼痛",
+"tg": "",
+"rx": [
+[
+"金鈴散",
+"금령산"
+],
+[
+"川楝丸",
+"천련환"
+]
+],
+"tx": "",
+"note": "「변증시치 중요함★ – 변증별 특징, 원인 중 중요한 것 외워둘 것」 · 「원인이 특이하다. 잘 기억할 것★」 – 산모 stress가 감별 포인트"
+},
+{
+"wk": 16,
+"cc": "산증",
+"han": "疝證",
+"type": "陰腫 (水疝)",
+"sx": "<span class=\"red\">濕熱之氣와 風冷之氣가 相搏</span>하여 少陰·厥陰에 客留 → 陰囊 腫大 (陰囊水腫, 精液瘤) · 風 성하면 가렵고, 濕 성하면 처지고, 熱 성하면 동통",
+"tg": "",
+"rx": [
+[
+"疏風五苓散",
+"소풍오령산"
+],
+[
+"加味五苓散",
+"가미오령산"
+],
+[
+"導赤散",
+"도적산"
+],
+[
+"加味守效丸",
+"가미수효환"
+]
+],
+"tx": "",
+"note": "「변증시치 중요함★」"
+},
+{
+"wk": 16,
+"cc": "산증",
+"han": "疝證",
+"type": "氣疝 – 氣虛下陷",
+"sx": "脫腸, 狐疝 · 疝容物 因啼叫, 咳嗽, 站立, 行走而突出, 突出後容易復位(울거나 기침·일어설 때 내용물이 왔다갔다), 小腹陰囊墮脹不適, 身體虛弱, 面黃食少",
+"tg": "",
+"rx": [
+[
+"補中益氣湯 加 橘核 荔枝核",
+"보중익기탕 가 귤핵 여지핵"
+]
+],
+"tx": "益氣升陷",
+"note": "「변증시치 중요함★」"
+},
+{
+"wk": 16,
+"cc": "산증",
+"han": "疝證",
+"type": "氣疝 – 寒凝氣滯",
+"sx": "疝容物 <span class=\"red\">不能還納 (내용물이 다시 복원되지 않는다)</span>, 陰囊腫硬, 墮脹不舒, 痛連小腹, 痛則面色靑白, 嘔吐, 四肢厥冷",
+"tg": "",
+"rx": [
+[
+"導氣湯 (輕)",
+"도기탕"
+],
+[
+"天台烏藥散 (重)",
+"천태오약산"
+]
+],
+"tx": "疏肝理氣, 溫通散結",
+"note": "「변증시치 중요함★ – 변증별 특징, 원인 중 중요한 것 외워둘 것」 · 氣虛下陷과의 차이점: 복원되지 않음"
+},
+{
+"wk": 16,
+"cc": "산증",
+"han": "疝證",
+"type": "小腸氣",
+"sx": "濕邪 + 寒冷外侵 · 少腹이 發脹疼痛하여 睾丸까지 達하고 위로 腰脊部 牽引作痛, 心胸部까지 上衝",
+"tg": "",
+"rx": [
+[
+"加味香蘇散",
+"가미향소산"
+],
+[
+"加味失笑散",
+"가미실소산"
+],
+[
+"胡蘆巴丸",
+"호로파환"
+]
+],
+"tx": "",
+"note": "「변증시치 중요함★ – 변증별 특징, 원인 중 중요한 것 외워둘 것」 · 小腹脹痛·腰部牽引 – 溫散: 加味香蘇散 / 心胸上衝 – 加味失笑散 / 塊狀 上下移動 疼痛難忍 – 胡蘆巴丸"
+},
+{
+"wk": 18,
+"qa": 1,
+"cc": "자가면역질환",
+"tag": "예전 시험",
+"q": "자가면역성 질환의 5가지 증거는?",
+"a": "<span class=\"ans-s\">① 자가항체 ② 자가항원 ③ 자가항원을 동물에 면역하여 자가항체 생산<br>④ 동물에서 면역하여 동일 질환 ⑤ 혈청/세포성분을 다른 개체에 전달하여 동일 질환 야기</span>",
+"note": "소아기 다발: JRA(75%) > SLE(10%) > 피부근염(6%) > 강직성 척추염(5%)"
+},
+{
+"wk": 18,
+"qa": 1,
+"cc": "JRA",
+"tag": "형광펜",
+"q": "소아기 류마티스 모양 관절염(JRA)의 정의는?",
+"a": "<span class=\"ans-s\">15세 이하, 최소한 <span class=\"red\">6주</span> 이상 지속되는 관절염이 <span class=\"red\">1개 이상</span>의 관절에서 나타날 때</span>",
+"note": "소아에서 가장 흔한 결체조직 질환 · cf. 류마티스 열(3세 미만은 거의 발생 X), 성장통"
+},
+{
+"wk": 18,
+"qa": 1,
+"cc": "JRA",
+"tag": "비교",
+"q": "JRA 다수관절형과 소수관절형의 비교는?",
+"a": "<span class=\"ans-s\">다수관절형: 5개 이상, 작은 관절(경추·TMJ 포함), 대칭성, 여아<br>소수관절형: 4개 이하 비교적 큰 관절(무릎), 비대칭, JRA 중 가장 흔함 – I형 여아 4세 이하 RF(-) 눈의 손상(홍채모양체염) / II형 남아 8세 이후</span>",
+"note": "전신형: 39도 이상 고열 2주 이상, 해열제 반응 없음, 발진 · 「소수관절형태와 비교해서 볼 것」"
+},
+{
+"wk": 18,
+"qa": 1,
+"cc": "SLE",
+"tag": "잘 기억할 것",
+"q": "소아 SLE의 특징과 진단은?",
+"a": "<span class=\"ans-s\">SLE: 소아 < 성인, SLE 신염: 소아 > 성인 (소아 SLE의 80%)<br>8세 이전 드묾, 여>남<br>진단: 4개 이상 · 항핵항체 양성 · 혈구 이상 · ESR↑, Albumin↓, Globulin↑</span>"
+},
+{
+"wk": 18,
+"qa": 1,
+"cc": "가와사키병",
+"tag": "형광펜",
+"q": "가와사키병의 특징은?",
+"a": "<span class=\"ans-s\">· 급성 열성 혈관염 · 소아 연령에서 가장 흔한 후천 심질환<br>· 20%에서 관상동맥 합병증(동맥류 – 예후에서 가장 중요)<br>· 6개월~2세 호발(5세 미만) · 겨울, 봄 호발</span>",
+"note": "「소아과 영역에서 중요」"
+},
+{
+"wk": 18,
+"qa": 1,
+"cc": "가와사키병",
+"tag": "★★ 매우 중요",
+"q": "가와사키병의 진단기준은?",
+"a": "<span class=\"ans-s\">A. 5일 이상 지속되는 발열 (반드시 포함)<br>B. 5가지 중 4항목 이상<br>1) 화농이 없는 양측성 결막충혈 2) 입술·입안의 변화(홍조·균열, 딸기혀, 구강발적) 3) 부정형 발진 4) 비화농성 경부 림프절 비대(1.5cm 이상) 5) 손발의 변화(급성기 경성 부종·홍조, 아급성기 손발톱 주위 막양낙설)</span>",
+"note": "<span class=\"red\">A + B 4항목 이상: 전형적 / A + B 4가지 미충족이나 경향성: 비전형적</span> · 치료: 발병 10일 이내 면역글로불린 + 고용량 Aspirin"
+},
+{
+"wk": 18,
+"qa": 1,
+"cc": "HS 자반병",
+"tag": "형광펜",
+"q": "Henoch-Schönlein 자반병의 특징은?",
+"a": "<span class=\"ans-s\">· 자반, 위장증세, 관절증세, 신증세<br>· 소혈관의 혈관염으로 오는 전신 혈관장애<br>· 남아, 겨울에 호발</span>",
+"note": "HS 자반병 신염: 2~8세, 예후는 신 증상에 의해 결정"
+},
+{
+"wk": 19,
+"qa": 1,
+"cc": "소아 골격",
+"tag": "형광펜",
+"q": "소아 골격조직의 특징은?",
+"a": "<span class=\"ans-s\">· 수분이 비교적 많다 · 고형질과 무기염 성분은 비교적 적다<br>· 탄력성이 풍부하고 쉽게 절단되지 않는다 · 압박 시에는 변형되기 쉽다<br>· 골절 시 빨리 골절치유가 일어난다</span>"
+},
+{
+"wk": 19,
+"qa": 1,
+"cc": "소아 골격",
+"tag": "형광펜",
+"q": "소아 골절과 관절탈구의 특징은?",
+"a": "<span class=\"ans-s\">골절: 하버시안관 분포가 많고 다공성 → 외력에 더 잘 견딤 · 굴골절, 융기골절 등 소아 특유 골절 · 골단판·골단골화중심 골절 시 성장장애<br>관절탈구: 빈도가 적다 – 관절막·인대의 탄력성이 좋고 골단판보다 외력에 견디는 힘이 강하기 때문</span>"
+},
+{
+"wk": 19,
+"qa": 1,
+"cc": "소아 골절",
+"tag": "반드시 암기",
+"q": "소아 골절의 5가지 특징은?",
+"a": "<span class=\"ans-s\">① 성장판 손상 ② 골절 재형성 ③ 과성장 ④ 진행하는 변형(성장판 손상 시) ⑤ 빠른 치유</span>"
+},
+{
+"wk": 19,
+"qa": 1,
+"cc": "척추측만증",
+"tag": "시험에 자주 출제",
+"q": "척추측만증의 정의는?",
+"a": "<span class=\"ans-s\">척추가 정중앙 축으로부터 정상 범위를 벗어나 (10도 이상) 측방으로 만곡·편위<br>3차원적인 기형 상태 (좌우 만곡 + 회전 동반)<br>변형이 심한 경우(80도 이상) 주위 장기 압박</span>"
+},
+{
+"wk": 19,
+"qa": 1,
+"cc": "대퇴골두골단분리증",
+"tag": "형광펜",
+"q": "대퇴골두골단분리증의 역학은?",
+"a": "<span class=\"ans-s\">청소년기 초기의 급성장기 · 남아 · 비만아 · 20~30% 양측성</span>"
+},
+{
+"wk": 19,
+"qa": 1,
+"cc": "Osgood-Schlatter",
+"tag": "형광펜",
+"q": "Osgood-Schlatter disease의 특징은?",
+"a": "<span class=\"ans-s\">슬개인대의 견인으로 경골결절의 일부 골화중심이 부분적으로 분리<br>사춘기 연령, 운동을 많이 하는 아이, 남아</span>"
+},
+{
+"wk": 19,
+"qa": 1,
+"cc": "골격계 유전질환",
+"tag": "형광펜",
+"q": "뼈연골형성장애 · 두개골유합증의 특징은?",
+"a": "<span class=\"ans-s\">뼈연골형성장애: 뼈와 연골의 성장·재형성 비정상, 왜소증과 짧은 사지, 유전자 이상<br>두개골유합증: 이른 봉합 & 대상성 과다 성장 → 비정상 머리 모양(단두·장두·첨두·사두증), 두개골 내 압력 상승 (cf. 소두증)</span>"
+},
+{
+"wk": 19,
+"qa": 1,
+"cc": "DDH",
+"tag": "중요",
+"q": "발달성 고관절 이형성증(DDH)의 정의와 성별은?",
+"a": "<span class=\"ans-s\">비구, 대퇴골 근위부 및 관절 연부조직의 이상 발육으로 고관절이 탈구되는 질환 · <span class=\"red\">여아 ></span> 남아</span>",
+"note": "cf. 신생아 고관절의 특징 (깊이, 태중 자세, 내분비 환경)"
+},
+{
+"wk": 19,
+"cc": "痿症",
+"han": "痿症",
+"type": "氣熱傷津",
+"sx": "突然兩足痿軟無力, 四肢全癱, 惡寒發熱, 皮膚乾燥, 心煩口渴, 咳嗽無痰咽乾, 溲赤熱痛便乾",
+"tg": "舌紅 · 苔薄黃或黃 · 脈浮數, 滑數 或 細數",
+"rx": [
+[
+"淸燥救肺湯",
+"청조구폐탕"
+]
+],
+"tx": "淸熱潤燥 養肺胃",
+"note": ""
+},
+{
+"wk": 19,
+"cc": "痿症",
+"han": "痿症",
+"type": "濕熱浸淫",
+"sx": "兩下肢痿軟, 足跗微腫麻木(발등이 붓고 아픔), 喜冷惡熱, 身重身熱, 面色發黃, 胸脘痞滿, 小溲赤澁熱疼",
+"tg": "舌苔黃膩 · 脈濡或濡數",
+"rx": [
+[
+"三妙丸加味",
+"삼묘환가미"
+]
+],
+"tx": "清熱利濕",
+"note": ""
+},
+{
+"wk": 19,
+"cc": "痿症",
+"han": "痿症",
+"type": "脾胃虛弱",
+"sx": "漸漸下肢痿軟無力, 肌肉消瘦, 甚至萎縮, 飲食少, 大便溏, 甚則脫肛, 面浮, 面色無華",
+"tg": "舌苔薄白 · 脈細",
+"rx": [
+[
+"蔘苓白朮散",
+"삼령백출산"
+]
+],
+"tx": "益氣健脾",
+"note": ""
+},
+{
+"wk": 19,
+"cc": "痿症",
+"han": "痿症",
+"type": "肝腎虧損",
+"sx": "發病緩慢, 肢體痿軟無力, 腰膝酸軟, 頭暈或遺尿",
+"tg": "舌紅少苔 · 脈細數",
+"rx": [
+[
+"虎潛丸",
+"호잠환"
+]
+],
+"tx": "補益肝腎, 滋陰清熱",
+"note": ""
+},
+{
+"wk": 19,
+"qa": 1,
+"cc": "痿症",
+"tag": "종종 시험 출제",
+"q": "痿症과 痿躄 · 偏枯 · 脚氣의 감별은?",
+"a": "<span class=\"ans-s\">痿躄: 특히 하지에 증상<br>偏枯: 중풍의 일종, 발병이 급속하며 편측마비<br>脚氣: 통증 O (痿症: 통증 X)</span>"
+},
+{
+"wk": 19,
+"cc": "眼瞼下垂",
+"han": "眼瞼下垂",
+"type": "脾氣虛弱",
+"sx": "脾氣 부족 → 四肢로 기운이 도달 못함 · 下肢痿軟無力, 근육이 마름, 배가 그득하여 음식을 잘 못 먹고 대변은 무름 (舌淡 有齒痕, 苔薄白, 脈沈緩)",
+"tg": "",
+"rx": [
+[
+"補中益氣湯",
+"보중익기탕"
+]
+],
+"tx": "健脾益氣, 通陽活絡",
+"note": "眼瞼下垂: 睢目, 侵風, 瞼廢 · 益氣, 養血, 祛風, 通絡"
+},
+{
+"wk": 19,
+"cc": "眼瞼下垂",
+"han": "眼瞼下垂",
+"type": "氣血虧虛",
+"sx": "氣血兩虛로 근육이 마르고 피곤, 얼굴이 창백, 어지럽고 손발이 저림, 손톱·입술 창백 (舌質淡, 脈細)",
+"tg": "",
+"rx": [
+[
+"人蔘養榮湯",
+"인삼양영탕"
+]
+],
+"tx": "益氣養血, 潤肌活絡",
+"note": "眼瞼下垂: 睢目, 侵風, 瞼廢 · 益氣, 養血, 祛風, 通絡"
+},
+{
+"wk": 19,
+"cc": "眼瞼下垂",
+"han": "眼瞼下垂",
+"type": "元陽不足",
+"sx": "腎氣 부족 → 脾氣의 溫煦작용 상실 · 사지에 힘이 없고 걷기 힘듦, 허리무릎이 시리고 손발이 참, 몸이 왜소, 얼굴 창백 (舌質淡苔白, 脈沈細)",
+"tg": "",
+"rx": [
+[
+"大補元煎 合 獨活寄生湯",
+"대보원전 합 독활기생탕"
+]
+],
+"tx": "補腎溫骨, 益氣壯骨",
+"note": "眼瞼下垂: 睢目, 侵風, 瞼廢 · 益氣, 養血, 祛風, 通絡"
+},
+{
+"wk": 19,
+"cc": "眼瞼下垂",
+"han": "眼瞼下垂",
+"type": "肝腎虛損",
+"sx": "살이 함몰, 하지가 힘이 없고 손가락이 굽고 마름, 허리가 아프고 어지러움 (舌紅或淡 少津, 脈細數 或 沈弦無力)",
+"tg": "",
+"rx": [
+[
+"鹿角膠丸",
+"녹각교환"
+]
+],
+"tx": "補益肝腎, 滋陰柔筋",
+"note": "眼瞼下垂: 睢目, 侵風, 瞼廢 · 益氣, 養血, 祛風, 通絡"
+},
+{
+"wk": 19,
+"cc": "眼瞼下垂",
+"han": "眼瞼下垂",
+"type": "風邪內侵, 瘀阻絡脈",
+"sx": "風氣邪毒이 體內에 留滯, 病程이 오래되어 形體羸瘦, 筋脈拘急, 血流不暢",
+"tg": "",
+"rx": [
+[
+"止痙散 合 補陽還五湯",
+"지경산 합 보양환오탕"
+]
+],
+"tx": "疏風通絡",
+"note": "眼瞼下垂: 睢目, 侵風, 瞼廢 · 益氣, 養血, 祛風, 通絡"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "비만",
+"tag": "진단기준 중요",
+"q": "소아 비만의 진단기준 2가지는?",
+"a": "<span class=\"ans-s\"><span class=\"red\">BMI가 같은 연령·성별과 비교하여 95백분위 이상</span> (85~94백분위: 과체중)<br><span class=\"red\">비만도 20% 이상</span></span>",
+"note": "「진단기준 중요」 · 단순성 비만(95%) > 속발성 · 소아비만의 80%가 성인비만으로 이행"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "비만",
+"tag": "비만도",
+"q": "비만도 공식과 정도별 기준은?",
+"a": "<span class=\"ans-s\">(체중 – 신장별 표준체중) ÷ 신장별 표준체중 × 100<br>10~20% 과체중 · <span class=\"red\">20</span>~30% 경도 · 30~50% 중등도 · 50% 이상 고도</span>",
+"note": "<span class=\"red\">20%가 비만도에서의 비만 기준임을 기억할 것</span> · BMI 85~94백분위 위험군, 95백분위 이상 비만"
+},
+{
+"wk": 20,
+"cc": "비만",
+"han": "肥滿",
+"type": "脾虛濕阻",
+"sx": "虛胖 <span class=\"red\">浮腫 疲乏無力 肢體困重</span> 尿少 納差 腹滿",
+"tg": "舌質淡紅 · 苔薄膩 · 脈沈緩",
+"rx": [
+[
+"平胃散",
+"평위산"
+],
+[
+"胃苓湯",
+"위령탕"
+]
+],
+"tx": "健脾益氣 化濕消腫",
+"note": "야마: 변증시치 읽으신 부분 빨간색 · 소아비만에 식욕조절 목적으로 마황은 사용하지 않음",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "비만",
+"han": "肥滿",
+"type": "胃熱濕阻",
+"sx": "肥胖壅腫 頭脹眩暈 <span class=\"red\">消穀善飢</span> 肢重困楚 懶言少動 或口渴多飮 或大便秘結",
+"tg": "舌紅 · 苔膩微黃 · 脈滑數",
+"rx": [
+[
+"瀉黃散",
+"사황산"
+]
+],
+"tx": "淸胃瀉熱 除濕消腫",
+"note": "야마: 변증시치 읽으신 부분 빨간색 · 소아비만에 식욕조절 목적으로 마황은 사용하지 않음",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "비만",
+"han": "肥滿",
+"type": "脾腎陽虛",
+"sx": "<span class=\"red\">肥胖虛浮 疲乏無力 腰酸腿軟 畏寒肢冷</span>",
+"tg": "舌淡紅 · 苔白 · 脈沈緩無力",
+"rx": [
+[
+"六君子湯 合 五子衍宗丸",
+"육군자탕 합 오자연종환"
+],
+[
+"實脾飮",
+"실비음"
+]
+],
+"tx": "補脾固腎 溫陽化濕",
+"note": "야마: 변증시치 읽으신 부분 빨간색 · 소아비만에 식욕조절 목적으로 마황은 사용하지 않음",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "비만",
+"han": "肥滿",
+"type": "陰虛內熱",
+"sx": "肥胖 <span class=\"red\">頭昏眼花 頭目脹痛</span> 腰痛酸軟 <span class=\"red\">五心煩熱</span> 低熱",
+"tg": "舌尖紅 · 苔薄 · 脈弦細數",
+"rx": [
+[
+"杞菊地黃丸",
+"기국지황환"
+]
+],
+"tx": "滋陰淸熱 減肥降脂",
+"note": "야마: 변증시치 읽으신 부분 빨간색 · 소아비만에 식욕조절 목적으로 마황은 사용하지 않음",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "비만",
+"han": "肥滿",
+"type": "肝氣鬱結",
+"sx": "肥胖 <span class=\"red\">胸脇脹悶 胃脘痞滿 月經不調</span> 失眠多夢",
+"tg": "舌質黯紅 · 苔白或薄膩 · 脈細數",
+"rx": [
+[
+"柴胡疏肝散",
+"시호소간산"
+]
+],
+"tx": "疏肝理氣 活血化瘀",
+"note": "야마: 변증시치 읽으신 부분 빨간색 · 소아비만에 식욕조절 목적으로 마황은 사용하지 않음",
+"rd": 1
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "정의",
+"q": "성장장애(저신장)의 정의는?",
+"a": "<span class=\"ans-s\"><span class=\"red\">같은 연령, 같은 성별의 평균 신장보다 2표준편차 미만</span><br><span class=\"red\">또는 3백분위수 미만</span></span>",
+"note": "반드시 검사가 필요 · 가족성 저신장·체질성 성장지연은 성장장애 X"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "시험 잘 나옴",
+"q": "1차성 성장장애와 2차성 성장장애의 특징은?",
+"a": "<span class=\"ans-s\">1차성: 골격계의 내인적 결함, 골연령이 역연령에 비해 지연 없음, 성장 지연은 태생 전부터 존재<br>2차성: 후천적 발생(태아기·출생 키·체중 정상), 골연령 감소, 사춘기 지연 – 영양 장애(m/c), 만성 전신 질환, 내분비 질환</span>",
+"note": "「1·2차성 성장장애의 원인 – 각각이 어디에 속하는지 구분하여 봐둘 것」"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "시험 잘 나옴",
+"q": "1차성 성장장애의 원인(PLUS 표)은?",
+"a": "<span class=\"ans-s\">1. 골격 형성 장애 2. 염색체 이상: 터너 증후군 등 + 다운증후군 3. 선천 대사 이상<br>4. 자궁내 성장지연: 태아 감염, 독성 요법에 태아 노출, 임신부의 심한 질환, 접합 결함<br>5. 저신장을 동반하는 기타 증후군: Russell-Silver, Seckel, Prader-Willi, de Lange, Noonan<br>6. 가족 저신장</span>"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장호르몬",
+"tag": "시험 언급",
+"q": "성장호르몬의 분비 양상과 수면·운동 시 분비 시점은?",
+"a": "<span class=\"ans-s\"><span class=\"red\">발작적(파동성) 분비</span><br>숙면: <span class=\"red\">첫 2시간</span> · 운동: <span class=\"red\">20분</span></span>",
+"note": "2세 이후 성장호르몬(2세 이전은 갑상선 호르몬) · 실제 길이 성장은 IGF-1에 의함"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "갑상선 호르몬",
+"tag": "시험 언급",
+"q": "갑상선 호르몬은 생후 몇 세까지 무엇에 관여하나?",
+"a": "<span class=\"ans-s\"><span class=\"red\">생후 2~3세까지 중추신경계 성장과 발달에 관여</span></span>",
+"note": "영아기 갑상선 저하증은 지능에도 영향"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "표 그대로 시험",
+"q": "<b>가족성 저신장</b>의 역연령 · 키연령 · 골연령 비교는?",
+"a": "<span class=\"ans-s\">역연령 = 골연령 > 키연령</span>",
+"note": "특징: 부모의 키가 작다 · 「잘 외워둘 것. 표 자체로 그대로 시험에 잘 나온다」"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "표 그대로 시험",
+"q": "<b>체질성 성장지연</b>의 역연령 · 키연령 · 골연령 비교는?",
+"a": "<span class=\"ans-s\">역연령 > 골연령 = 키연령</span>",
+"note": "특징: 친척 중에 늦게 자란 경우 · 「잘 외워둘 것. 표 자체로 그대로 시험에 잘 나온다」"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "표 그대로 시험",
+"q": "<b>성장호르몬 결핍증</b>의 역연령 · 키연령 · 골연령 비교는?",
+"a": "<span class=\"ans-s\">역연령 > 골연령 > 키연령</span>",
+"note": "특징: 키가 3백분위수 미만 · 「잘 외워둘 것. 표 자체로 그대로 시험에 잘 나온다」"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "표 그대로 시험",
+"q": "<b>갑상선 호르몬 결핍증</b>의 역연령 · 키연령 · 골연령 비교는?",
+"a": "<span class=\"ans-s\">역연령 > 골연령 >> 키연령</span>",
+"note": "특징: 키가 3백분위수 미만 · 「잘 외워둘 것. 표 자체로 그대로 시험에 잘 나온다」"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "표 그대로 시험",
+"q": "<b>만성질환에 의한 저신장</b>의 역연령 · 키연령 · 골연령 비교는?",
+"a": "<span class=\"ans-s\">역연령 >> 골연령 = 키연령</span>",
+"note": "특징: 키가 3백분위수 미만 · 「잘 외워둘 것. 표 자체로 그대로 시험에 잘 나온다」"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "기억해 둘 것",
+"q": "Mid-parental Height(MPH) 공식은?",
+"a": "<span class=\"ans-s\">남아: (아버지 키 + 어머니 키 + 13cm) ÷ 2<br>여아: (아버지 키 + 어머니 키 – 13cm) ÷ 2</span>"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "성장장애",
+"tag": "시험 언급",
+"q": "정밀검사나 전문적인 진료가 필요한 소견은?",
+"a": "<span class=\"ans-s\">· 키: 3백분위수 미만 또는 97백분위수 이상<br>· 성장속도: 연령에 비해 과다 혹은 과소<br>· 유전적 잠재력: 예측 최종 성인키가 MPH보다 5cm 이상 차이<br>· 골연령: 평균에서 2표준편차 이상 늦거나 빠름<br>· 증후군 혹은 이상 형태: 안면 형태 이상, 중심부 결손, 신체비율 이상</span>"
+},
+{
+"wk": 20,
+"cc": "갑상선 기능 항진증",
+"han": "甲狀腺 機能 亢進症",
+"type": "肝火亢盛",
+"sx": "목앞 경도·중등도 腫大(柔軟, 光滑, 結節 없음), <span class=\"red\">心煩易怒, 惡熱</span>, 自汗, <span class=\"red\">口苦口乾, 食慾亢進</span>, 안구 突出, 손을 떪, 대변량 많음",
+"tg": "舌質紅 · 苔黃燥 · 脈弦數",
+"rx": [
+[
+"梔子淸肝湯",
+"치자청간탕"
+],
+[
+"逍遙散",
+"소요산"
+]
+],
+"tx": "淸瀉肝火",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색 · 행동 과다·정서 불안정이 소아에서 가장 흔한 초기 증상",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "갑상선 기능 항진증",
+"han": "甲狀腺 機能 亢進症",
+"type": "痰鬱化火",
+"sx": "목앞에 腫塊, <span class=\"red\">안구가 돌출되면서</span> 손을 떨고 많이 먹으나 수척, 대변을 자주 보고 양이 많음, <span class=\"red\">煩躁易怒</span>",
+"tg": "舌紅苔黃 · 脈弦數",
+"rx": [
+[
+"安全白虎湯",
+"안전백호탕"
+]
+],
+"tx": "祛痰瀉火",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색 · 행동 과다·정서 불안정이 소아에서 가장 흔한 초기 증상",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "갑상선 기능 항진증",
+"han": "甲狀腺 機能 亢進症",
+"type": "心肝陰虛",
+"sx": "목앞 腫塊 或大或小, 軟하고 光滑, <span class=\"red\">心悸不寧, 心煩少寐</span>, 目眩手顫, 納亢消瘦, 口咽乾燥",
+"tg": "舌質紅 · 苔薄黃或少苔或無苔 · 脈細數",
+"rx": [
+[
+"天王補心丹",
+"천왕보심단"
+]
+],
+"tx": "滋陰養血 寧心柔肝",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색 · 행동 과다·정서 불안정이 소아에서 가장 흔한 초기 증상",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "갑상선 기능 항진증",
+"han": "甲狀腺 機能 亢進症",
+"type": "心腎陰虛",
+"sx": "목앞 腫塊가 크고 안구 돌출, 손을 떪, <span class=\"red\">口苦目澁, 心悸</span> 心慌, 消食善飢, <span class=\"red\">腰膝無力</span>",
+"tg": "舌紅無苔或少苔 · 脈沈細數",
+"rx": [
+[
+"六味地黃丸 合 黃連阿膠湯",
+"육미지황환 합 황련아교탕"
+]
+],
+"tx": "滋陰養精, 補心益腎",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색 · 행동 과다·정서 불안정이 소아에서 가장 흔한 초기 증상",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "선천성 갑상선 기능 저하증",
+"han": "",
+"type": "心腎不足 (참고)",
+"sx": "心腎俱虛, 氣血兩虧 · 지력 부족, 반응 속도 느림, 성장장애, 4~6세, 머리가 커지고 목이 짧아짐, 안구 돌출, 혀를 내밀고 침을 흘림 – 경증",
+"tg": "",
+"rx": [
+[
+"河車八味丸 合 菖蒲丸",
+"하거팔미환 합 창포환"
+]
+],
+"tx": "補益心腎, 塡精養髓 佐以益氣養血",
+"note": "따로 읽지 않으시고 참고해서 보라고 하신 변증"
+},
+{
+"wk": 20,
+"cc": "선천성 갑상선 기능 저하증",
+"han": "",
+"type": "脾腎陽虛 (참고)",
+"sx": "先天稟賦不足 · 신생아기·영아기 발병, 피부색이 황색으로 잘 없어지지 않음, 지력 결핍, 청력장애, 잘 울지 않고 목소리 낮음, 五遲·五軟 – 중증",
+"tg": "",
+"rx": [
+[
+"三才湯 合 河車八味丸",
+"삼재탕 합 하거팔미환"
+]
+],
+"tx": "補腎壯陽, 塡精養髓, 健脾養心, 佐以活血",
+"note": "따로 읽지 않으시고 참고해서 보라고 하신 변증"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "쿠싱 증후군",
+"tag": "시험 언급",
+"q": "소아 쿠싱 증후군의 대표 증상 3가지는?",
+"a": "<span class=\"ans-s\"><span class=\"red\">비만, 저신장, 고혈압</span></span>",
+"note": "코티솔 과잉 분비 – 뇌하수체 microadenoma, 부신피질종양, ectopic ACTH"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "조발사춘기",
+"tag": "시험 언급",
+"q": "조발사춘기의 정의와, 남아 가성 조발사춘기 감별에 고환초음파가 필요한 종양은?",
+"a": "<span class=\"ans-s\">2차 성징이 여아 8세, 남아 9세 이전에 출현<br><span class=\"red\">Leydig 세포종</span></span>",
+"note": "치료: GnRH agonist – <span class=\"red\">장기적인 생식능력에 대한 평가는 불충분</span> · 남아 첫 사인: 고환부피 4ml 이상"
+},
+{
+"wk": 20,
+"cc": "조발사춘기",
+"han": "早發思春期",
+"type": "腎陰不足, 相火偏亢",
+"sx": "여아 유방발육·생리, 남아 생식기 커짐·발기 · 동반증상 <span class=\"red\">煩燥易怒, 潮熱盜汗, 面赤口渴, 五心煩熱</span>, 신장·체격이 단기간 내에 같은 월령을 넘어섬",
+"tg": "舌紅或絳 · 苔薄膩 · 脈數",
+"rx": [
+[
+"知柏地黃丸",
+"지백지황환"
+]
+],
+"tx": "滋補腎陰, 淸瀉相火",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "조발사춘기",
+"han": "早發思春期",
+"type": "肝經濕熱, 肝氣鬱結",
+"sx": "여아 질분비물 증가(黃白), <span class=\"red\">유두가 커지며 만지면 통증</span> / 남아 발기·사정, 음성 낮아짐, 여드름 · 동반 <span class=\"red\">情神抑鬱, 胸悶歎息</span>, 음식에 흥미 없음",
+"tg": "舌紅 · 苔黃膩 · 脈弦滑",
+"rx": [
+[
+"丹梔逍遙散",
+"단치소요산"
+]
+],
+"tx": "淸利濕熱, 疏肝理氣",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "조발사춘기",
+"han": "早發思春期",
+"type": "脾虛痰結, 濕熱下注",
+"sx": "<span class=\"red\">形體가 肥胖</span>하면서 적게 움직이고 말하기 싫어함, 먹으려는 의지는 있으나 <span class=\"red\">오심과 구역감으로 잘 먹지 못하는</span> 경우",
+"tg": "舌苔膩 · 脈滑",
+"rx": [
+[
+"加味二陳二仙湯",
+"가미이진이선탕"
+],
+[
+"完帶湯",
+"완대탕"
+],
+[
+"二陳湯 合 知柏地黃湯",
+"이진탕 합 지백지황탕"
+]
+],
+"tx": "健脾化痰利濕",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색",
+"rd": 1
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "당뇨병",
+"tag": "잘 봐둘 것",
+"q": "1형과 2형 당뇨병의 비교 (치료 – insulin, 경구 혈당 저하제, 식이요법)는?",
+"a": "<span class=\"ans-s\">1형: insulin 필요 / 경구 혈당 저하제 사용하지 않음 / 식이요법으로 충분하지 않음<br>2형: 1/3에서만 insulin 필요 / 1/3에서 도움이 됨 / 1/3에서 식이요법만으로 될 수 있음</span>",
+"note": "1형: virus 감염·자가 면역, 30세 이하, 갑자기 시작, ketoacidosis 흔함 / 2형: 유전·비만(인슐린 저항성), 40세 이상, 서서히"
+},
+{
+"wk": 20,
+"qa": 1,
+"cc": "당뇨병",
+"tag": "시험 언급",
+"q": "Insulin 요법에서 저혈당·흡수 저하 주의 상황은?",
+"a": "<span class=\"ans-s\"><span class=\"red\">· 격렬한 운동 예정인 경우 사지에 주사하면 저혈당 발생 위험<br>· 겨울철 팔, 다리가 찬 경우 insulin 흡수 저하<br>· 과량 투여로 저혈당 초래<br>· 공복 운동 시 저혈당 주의</span></span>",
+"note": "0.5~1.0IU/kg/일 · 부위를 바꿔 가면서 투여(지방 증식·위축 예방)"
+},
+{
+"wk": 20,
+"cc": "당뇨병",
+"han": "消渴",
+"type": "上消",
+"sx": "<span class=\"red\">煩渴多飮, 口乾舌燥</span>, 尿頻量多",
+"tg": "舌尖紅 · 苔薄少津 · 脈洪數或細數",
+"rx": [
+[
+"玉女煎",
+"옥녀전"
+],
+[
+"二冬湯",
+"이동탕"
+],
+[
+"消渴方",
+"소갈방"
+]
+],
+"tx": "淸熱潤肺, 生津止渴",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색 · 消渴 – 多尿, 多食, 多渴",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "당뇨병",
+"han": "消渴",
+"type": "中消",
+"sx": "<span class=\"red\">多食, 善飢</span>, 口渴多飮, 尿頻量多, 大便秘結, 或形體消瘦",
+"tg": "舌紅 · 苔黃燥 · 脈滑",
+"rx": [
+[
+"七味白朮散",
+"칠미백출산"
+],
+[
+"白虎加人蔘湯",
+"백호가인삼탕"
+]
+],
+"tx": "淸胃瀉火, 養陰保津",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색 · 消渴 – 多尿, 多食, 多渴",
+"rd": 1
+},
+{
+"wk": 20,
+"cc": "당뇨병",
+"han": "消渴",
+"type": "下消",
+"sx": "<span class=\"red\">尿頻量多</span>, 甚則飮一溲一, 小溲混濁如膏, 口乾舌燥, 久病形體羸瘦, 腰膝痠軟, 甚則面色黧黑",
+"tg": "舌紅少津 · 苔少或光 · 脈細數無力",
+"rx": [
+[
+"六味地黃丸",
+"육미지황환"
+]
+],
+"tx": "滋陰補腎 (益氣健脾, 補攝固脫, 溫陽)",
+"note": "야마: 한의학적 치료 읽으신 부분 빨간색 · 消渴 – 多尿, 多食, 多渴",
+"rd": 1
+},
+{
+"wk": 21,
+"qa": 1,
+"cc": "소아 종양",
+"tag": "순서대로 기억",
+"q": "소아 종양의 빈도 순서는?",
+"a": "<span class=\"ans-s\">백혈병 > 중추신경계 종양(뇌종양) > 비호지킨림프종(악성림프종)</span>",
+"note": "신경모세포종, Wilms 종양, 망막모세포종 – 성인과 달리 소아에서 호발 · 「어떤 병이 제일 많은가, 어떤 나이에 호발하는가」"
+},
+{
+"wk": 21,
+"qa": 1,
+"cc": "백혈병",
+"tag": "숫자 잘 외워두기",
+"q": "소아 백혈병이 소아 종양에서 차지하는 비율과 호발 연령, 가장 많은 형태는?",
+"a": "<span class=\"ans-s\">소아 종양의 <span class=\"red\">30~40%</span><br><span class=\"red\">2세</span>부터 증가, <span class=\"red\">3~5세에 가장 많이 발생</span><br><span class=\"red\">급성림프모구성(ALL)이 가장 많다</span></span>",
+"note": "경과: 급성(90%)/만성 · 세포 형태: 림프모구성/골수성 · ALL 초기 완전 관해율 약 90%"
+},
+{
+"wk": 21,
+"qa": 1,
+"cc": "백혈병",
+"tag": "연결 문제 출제 가능",
+"q": "백혈병의 한의학적 범주 – 虛損 · 溫熱病 · 瘰癧 · 癥瘕 · 血證은 각각 어떤 경우?",
+"a": "<span class=\"ans-s\">虛損: 질병의 초기와 치료 완해된 후<br>溫熱病: 급성기와 감염이 합병되어 있을 때<br>瘰癧: 림프절 腫大<br>癥瘕: 肝脾腫大가 주증상<br>血證: 皮下粘膜과 內臟出血</span>"
+},
+{
+"wk": 21,
+"qa": 1,
+"cc": "뇌종양",
+"tag": "형광펜",
+"q": "소아 뇌종양의 특징은?",
+"a": "<span class=\"ans-s\">소아 악성 종양의 12~24% (백혈병 다음)<br>조직적 특징, 위치에 따라 증상과 예후가 다르다<br>전이는 드물다</span>",
+"note": "頭風, 頭痛, 嘔吐 범주 · 肝, 脾, 腎 및 痰 · 두통·사출성 구토(아침) · 방사선에 잘 반응"
+},
+{
+"wk": 21,
+"qa": 1,
+"cc": "악성 림프종",
+"tag": "형광펜",
+"q": "소아 악성 림프종의 특징과 Hodgkin병의 림프절 비대 순서는?",
+"a": "<span class=\"ans-s\">소아 종양의 약 15%, 특히 10~20세 청소년기 · Non-Hodgkin 95%<br>Hodgkin: <span class=\"red\">경부(70%) > 액와 > 쇄골상 > 서혜부</span></span>",
+"note": "Hodgkin: 서서히 커지며 단단하고 통증 없음, 50% 이상 종격동 침범 · 발열·야간 발한·체중 감소 시 예후 나쁨"
+},
+{
+"wk": 21,
+"qa": 1,
+"cc": "신경모세포종",
+"tag": "형광펜",
+"q": "신경모세포종의 특징은?",
+"a": "<span class=\"ans-s\">· 영아에서 가장 많은 악성 종양 (교감신경계 primitive neural crest cell)<br>· 90%가 5세 미만 · 복강 내(70~80%, 부신) > 흉곽 내(20%) > 두경부, 골반<br>· 자연퇴화 가능성 · 조기 전이(진단 시 70%)</span>",
+"note": "<span class=\"red\">복강 종양이 중앙선을 넘어가기도 한다 (vs Wilms: 넘어가지 않음, 한쪽에 국한)</span>"
+},
+{
+"wk": 21,
+"qa": 1,
+"cc": "악성 골종양",
+"tag": "비교 출제 가능",
+"q": "골육종과 Ewing 종양의 비교는?",
+"a": "<span class=\"ans-s\">골육종: <span class=\"red\">소아청소년기 골종양 중 제일 많은 종류</span>, 15세 전후, 골형성 조직에서 발생(종양 내 골조직 형성), <span class=\"red\">80% 이상 진단 시 이미 전이, 대퇴골 말단(41%) > 경골 근위부(19%)</span>, 방사선 치료에 반응 X<br>Ewing: 골 형성 조직이 아닌 곳에서 발생, 10~20세, 핵막 뚜렷·원형질 소량, PAS 염색(+) 당원 포함, 장골의 골간 침범</span>",
+"note": "골육종 X-ray: 하얗게, 햇살무늬 / Ewing: 하얗게 침착된 부위 없음"
+},
+{
+"wk": 21,
+"qa": 1,
+"cc": "망막모세포종",
+"tag": "시험 언급",
+"q": "망막모세포종의 호발 연령과 내원 계기는?",
+"a": "<span class=\"ans-s\"><span class=\"red\">90%가 5세 미만에 발생</span><br>동공에 흰점(Cat’s eye reflex)</span>",
+"note": "선천성 유전성"
+},
+{
+"wk": 21,
+"qa": 1,
+"cc": "Wilms 종양",
+"tag": "형광펜",
+"q": "Wilms 종양의 특징은?",
+"a": "<span class=\"ans-s\">· 소아에서 가장 흔한 복부암 · <span class=\"red\">약 90%가 6세 이전에 진단</span>, 3~5세 호발<br>· 복부 팽만, 복강 내 덩어리 촉지 → 癥瘕, 積聚<br>· 크고 단단, 고정, 옆구리 깊은 곳에서 촉지<br>· 복부 중심을 넘어가지 않는다 (cf. 신경모세포종)</span>",
+"note": "고혈압 약 25% (renin 생산 또는 신혈관 압박)"
+},
+{
+"wk": 22,
+"qa": 1,
+"cc": "피부질환 개요",
+"tag": "★ 시험에 잘 나옴",
+"q": "성인과 비교한 신생아 피부의 특징은?",
+"a": "<span class=\"ans-s\">· 피부가 얇고 보탬이 적으며, 세포 간 유착이 약하다<br>· 땀 및 피지의 분비가 적다<br>· 외부 자극에 민감 · 세균 감염에 약하다<br>· 접촉 알레르기는 드물다<br>· 조산아나 손상된 피부, 음낭 등은 경피흡수가 증가되어 있다</span>",
+"note": "「★시험에 잘 나오는 부분. 꼭 기억할 것★」 · 피부 질환은 기본 1달 이상 치료"
+},
+{
+"wk": 22,
+"qa": 1,
+"cc": "피부질환 개요",
+"tag": "선지로 출제 가능",
+"q": "소아 피부질환의 병인병리 – 어떤 병사가 많나?",
+"a": "<span class=\"ans-s\">熱毒, 火毒</span>"
+},
+{
+"wk": 22,
+"qa": 1,
+"cc": "연어반 · 화염상 모반",
+"tag": "형광펜",
+"q": "연어반과 화염상 모반의 비교는?",
+"a": "<span class=\"ans-s\">연어반: 출생 시부터 존재, 경계 불명확한 연한 핑크빛 반점, 목덜미 > 미간 > 눈꺼풀, 대개 2년 이내 소실<br>화염상 모반: 얼굴·목 뒤의 경계가 확실한 붉은색 반점, 진피층 모세혈관 확장, 저절로 사라지지 않는다</span>"
+},
+{
+"wk": 22,
+"qa": 1,
+"cc": "땀띠",
+"tag": "형광펜",
+"q": "땀띠(Miliaria)의 기전과 종류는?",
+"a": "<span class=\"ans-s\">에크린 한선이 각질에 의해 폐쇄<br>수정양 한진: 각질층 / 홍색 한진: 표피 내, 소양감·작열감<br>농포나 가피로 진행하지 않는다 · 시원하게 유지</span>"
+},
+{
+"wk": 22,
+"cc": "痱子 (땀띠)",
+"han": "痱子",
+"type": "暑濕蘊蒸",
+"sx": "皮膚發生密集小丘疹或水疱, 周圍有紅暈, 刺痒灼熱, 伴口渴身倦",
+"tg": "苔膩 · 脈濡數",
+"rx": [
+[
+"淸暑湯",
+"청서탕"
+]
+],
+"tx": "淸暑化濕",
+"note": "「피부과에서는 변증시치가 한번씩 출제되니 봐둘 것」 · 暑氣 侵襲 → 腠理閉塞, 汗泄不通"
+},
+{
+"wk": 22,
+"cc": "痱子 (땀띠)",
+"han": "痱子",
+"type": "暑熱化毒",
+"sx": "皮膚潮紅 起小水疱 丘疹 反復發作, 因搔爬出現膿疱 疼痛, 伴身熱口渴 哭鬧不安 小便短赤",
+"tg": "舌紅 · 苔黃 · 脈數",
+"rx": [
+[
+"五神湯",
+"오신탕"
+],
+[
+"銀翹散",
+"은교산"
+]
+],
+"tx": "淸暑解毒",
+"note": "「피부과에서는 변증시치가 한번씩 출제되니 봐둘 것」"
+},
+{
+"wk": 22,
+"qa": 1,
+"cc": "전염성 농가진",
+"tag": "주의해서 볼 것",
+"q": "전염성 농가진의 특징은?",
+"a": "<span class=\"ans-s\">· 베타 용혈성 연쇄구균(대부분), 포도구균 · 학령기 이전 소아<br>· 초기 홍반, 수포, 진물 → 노란색 딱지<br>· 전신에 퍼질 수 있으며 융합, 자가 접종<br>· 합병증: 사구체 신염 · 관리: 항생연고, 위생</span>",
+"note": "배농탕: 농가진에 굉장히 효과적인 처방"
+},
+{
+"wk": 22,
+"cc": "膿皰瘡 (농가진)",
+"han": "膿皰瘡",
+"type": "暑濕熱盛",
+"sx": "膿疱較密集 色黃 周圍紅暈明顯 破後糜爛 瘙痒難忍, 附近淋巴結腫大 或伴發熱 煩燥 口乾 便燥 溲黃",
+"tg": "舌紅 · 苔黃膩 · 脈濡數",
+"rx": [
+[
+"淸暑湯 合 五味消毒飮",
+"청서탕 합 오미소독음"
+],
+[
+"消風散 合 黃連解毒湯",
+"소풍산 합 황련해독탕"
+]
+],
+"tx": "淸暑利濕 淸熱解毒",
+"note": ""
+},
+{
+"wk": 22,
+"cc": "膿皰瘡 (농가진)",
+"han": "膿皰瘡",
+"type": "脾虛濕熱",
+"sx": "反復發作, 膿疱稀疏 色淡黃 周圍紅暈不明顯 破後糜爛, 面淡紅不鮮, 形體羸瘦 或面色萎黃 納呆 便溏",
+"tg": "舌淡 · 苔薄 · 脈濡細",
+"rx": [
+[
+"蔘苓白朮散",
+"삼령백출산"
+]
+],
+"tx": "健脾滲濕 淸熱解毒",
+"note": ""
+},
+{
+"wk": 22,
+"qa": 1,
+"cc": "전염물렁종",
+"tag": "형광펜",
+"q": "전염물렁종(전염성 연속종)의 특징은?",
+"a": "<span class=\"ans-s\">· <span class=\"red\">Poxvirus에 의해 발생</span><br>· 중심부가 함몰한 구진, 소파하면 흰색의 비지 같은 물질<br>· 무증상, 약간의 소양증 · 아토피 피부염 환아에게 광범위<br>· 6~9개월 내에 소실</span>",
+"note": "물사마귀 형태는 의이인이 듣는 경우가 많다 (가미의인탕)"
+},
+{
+"wk": 22,
+"cc": "전염물렁종",
+"han": "",
+"type": "風熱客表",
+"sx": "胸背 四肢及面部遍布小丘疹 呈半球形 表面光滑, 皮疹中央有凹陷 可擠出白色乳酪樣顆粒, 有癢感",
+"tg": "苔薄黃 · 脈浮數",
+"rx": [
+[
+"桑菊飮",
+"상국음"
+]
+],
+"tx": "消風散熱",
+"note": ""
+},
+{
+"wk": 22,
+"cc": "전염물렁종",
+"han": "",
+"type": "脾虛, 水濕停滯",
+"sx": "食慾不振 易感冒 自汗",
+"tg": "",
+"rx": [
+[
+"藿香正氣散加味",
+"곽향정기산가미"
+],
+[
+"補中益氣湯加味",
+"보중익기탕가미"
+],
+[
+"玉屛風散加味",
+"옥병풍산가미"
+]
+],
+"tx": "補脾祛濕",
+"note": "加味: 薏苡仁(12~16g) 桂枝 防風 黃芪"
+},
+{
+"wk": 22,
+"qa": 1,
+"cc": "백반증",
+"tag": "감별 포인트★",
+"q": "백색 비강진과 백반증의 감별은?",
+"a": "<span class=\"ans-s\">백색 비강진: 불명확한 경계, 자각증상 없음, <span class=\"red\">자연 호전</span> (보습)<br>백반증: <span class=\"red\">경계가 명확한 원형</span> 혹은 불규칙한 탈색반, <span class=\"red\">자연 회복은 거의 없다</span></span>",
+"note": "백반증: 멜라닌 세포 소실 · 분절형(소아, 한쪽) / 비분절형"
+},
+{
+"wk": 23,
+"qa": 1,
+"cc": "시력 발달",
+"tag": "형광펜",
+"q": "소아 시력의 발달은?",
+"a": "<span class=\"ans-s\">태어날 때부터 완성 X<br>만삭 신생아: 20~30cm 거리의 물체를 잘 본다<br>시력은 만 2~3세경 0.6, 7~8세까지 지속적으로 발달</span>",
+"note": "야마 표기 ‘만 23세경’ (2~3세)"
+},
+{
+"wk": 23,
+"qa": 1,
+"cc": "사시",
+"tag": "형광펜",
+"q": "연령에 따른 사시의 변화는?",
+"a": "<span class=\"ans-s\">· 사시 여부는 생후 3~4개월 이후에 평가<br>· 2~3세 소아에게는 내사시가 흔하고, 이후 성장하면서 외사시 증가<br>· 8세 이전에 사시가 있으면 심한 시력저하와 시기능 손상</span>",
+"note": "目偏視 – 小兒通睛·轆轤轉關: 공동성사시 / 神珠將反·瞳神反背: 마비성사시"
+},
+{
+"wk": 23,
+"qa": 1,
+"cc": "약시",
+"tag": "형광펜",
+"q": "약시의 정의는?",
+"a": "<span class=\"ans-s\">· 안저에는 이상이 없는 시력장애, 안경으로 교정되지 않는 경우<br>· 두 눈의 시력이 두 줄 이상 차이가 있을 때<br>· 시각적 자극이 차단되는 경우에 발생</span>",
+"note": "한의학: 視瞻昏渺, 小兒靑盲 – 肝血虛損, 腎精不足, 後天 영양결핍"
+},
+{
+"wk": 23,
+"qa": 1,
+"cc": "맥립종",
+"tag": "형광펜",
+"q": "외맥립종과 내맥립종의 차이는?",
+"a": "<span class=\"ans-s\">외맥립종: 안검의 Zeis선, Moll선의 급성 화농성 염증, 포도상구균, 발적·소양감·붓고 동통, 4~5일 후 배농<br>내맥립종(속다래끼): Meibom선의 급성 화농성 염증, 결막면에 노란 농양점</span>",
+"note": "산립종(콩다래끼): Meibom선의 무균성 만성 육아성 염증, 발적·동통 없음"
+},
+{
+"wk": 23,
+"qa": 1,
+"cc": "바이러스성 결막염",
+"tag": "형광펜",
+"q": "바이러스성 결막염의 특징은?",
+"a": "<span class=\"ans-s\">· 유행성 눈병 · Adenovirus, Enterovirus<br>· 결막 충혈, 이물감, 눈물 증가, 안검부종, 심한 눈곱, 시력저하<br>· 고열, 인후통, 설사 등 전신 증상 가능<br>· 전염성이 매우 강하다 · 1~3주 후 자연 치유</span>"
+},
+{
+"wk": 23,
+"qa": 1,
+"cc": "결막염",
+"tag": "연결 문제 출제 가능",
+"q": "결막염의 한의학적 이해: 暴風客熱 · 天行赤目 · 白溢 · 金疳 · 肝臟積熱은?",
+"a": "<span class=\"ans-s\">暴風客熱: 급성 결막염<br>天行赤目: 유행성 결막염 (폭풍객열의 아형)<br>白溢: 카타르성 결막염 혹은 만성 결막염<br>金疳: 泡性 결막염<br>肝臟積熱: 만성 결막염</span>"
+},
+{
+"wk": 23,
+"qa": 1,
+"cc": "미숙아 망막증",
+"tag": "중요★",
+"q": "미숙아 망막증의 기전과 장기 합병증은?",
+"a": "<span class=\"ans-s\">혈관 증식성 망막 질환 – 산소를 매개로 한 세포독성반응으로 혈관 전구조직 손상 → 비정상 신생혈관 → 섬유화 → 망막박리<br>조기 치료 중요 · 장기적으로 고도근시, 사시, 약시, 녹내장, 백내장</span>",
+"note": "고농도 산소치료 → 망막 신생혈관 생성"
+}
+];
+const RD={"生脈散": "생맥산", "七味白朮散": "칠미백출산", "尿血色淡紅不鮮明": "요혈색담홍불선명", "三金湯": "삼금탕", "站立": "참입", "脈弱": "맥약", "目眩手顫": "목현수전", "煩渴多飮": "번갈다음", "心肝陰虛": "심간음허", "口中尿臭": "구중뇨취", "脈沈數": "맥침삭", "烏頭梔子湯": "오두치자탕", "但尿時": "단뇨시", "突然兩足痿軟無力": "돌연양족위연무역", "食慾不振": "식욕불진", "動而不定": "동이불정", "葵子散": "규자산", "頭痛": "두통", "小便": "소변", "清熱解毒": "청열해독", "溫陽散寒": "온양산한", "或腹脹便祕": "혹복창변비", "加味守效丸": "가미수효환", "清化濕熱": "청화습열", "脾虛濕熱": "비허습열", "五軟": "오연", "頭風": "두풍", "健脾溫中化濕": "건비온중화습", "加味二陳二仙湯": "가미이진이선탕", "少腹脹墜": "소복창추", "小便色米泔樣白色": "소변색미감양백색", "或有潮熱": "혹유조열", "頭暈耳鳴": "두훈이명", "皮膚乾燥": "피부건조", "宣肺利水": "선폐이수", "面色晦暗或黧黑": "면색회암혹려흑", "沈弦無力": "침현무역", "舌質淡": "설질담", "茵陳蒿湯加減": "인진호탕가감", "鼻塞": "비새", "浮腫": "부종", "五積散": "오적산", "健脾益氣": "건비익기", "嘔逆": "구역", "附近淋巴結腫大": "부근림파결종대", "氣虛水停": "기허수정", "淸熱化濕": "청열화습", "頭目脹痛": "두목창통", "脾氣虛弱": "비기허약", "周圍紅暈不明顯": "주위홍훈불명현", "腎陽虛弱": "신양허약", "表實": "표실", "金疳": "금감", "氣血兩虧": "기혈양휴", "淸熱潤燥": "청열윤조", "虛胖": "허반", "甚則脫肛": "심칙탈항", "熱": "열", "舌質淡或胖嫩": "설질담혹반눈", "甚至萎縮": "심지위축", "黃色晦黯": "황색회암", "脾腎陽虛": "비신양허", "四肢厥冷": "사지궐냉", "寐不安定": "매불안정", "肝火亢盛": "간화항성", "隱隱作痛": "은은작통", "舌苔黃": "설태황", "溫陽利水": "온양이수", "痿躄": "위벽", "或大或小": "혹대혹소", "尿少或尿閉": "요소혹뇨폐", "溲赤熱痛便乾": "수적열통변건", "小便混濁如米泔水": "소변혼탁여미감수", "尿色紫紅": "요색자홍", "口渴喜飮": "구갈희음", "少腹部": "소복부", "侵襲": "침습", "滋陰養精": "자음양정", "四肢厥逆": "사지궐역", "汗出當風": "한출당풍", "身熱": "신열", "腹中": "복중", "突出": "돌출", "沙淋": "사림", "脈弦滑數": "맥현활삭", "腎氣虛": "신기허", "尿頻量多": "요빈양다", "桑螵蛸散": "상표초산", "精神疲乏": "정신피핍", "惡食": "오식", "黃白": "황백", "補腎壯陽": "보신장양", "桂枝": "계지", "風熱擾絡": "풍열요락", "鬆弛墜下": "송이추하", "行水消腫": "행수소종", "越婢加朮湯": "월비가출탕", "腰痠口苦": "요산구고", "甚至神志昏憒": "심지신지혼궤", "肝經鬱熱": "간경울열", "熱毒證": "열독증", "補腎固澁": "보신고삽", "脾肺氣虛": "비폐기허", "脈澁": "맥삽", "佐以疏利": "좌이소리", "結硬如石": "결경여석", "排出無力": "배출무역", "足跗微腫麻木": "족부미종마목", "濕熱浸淫": "습열침음", "或口渴多飮": "혹구갈다음", "益氣": "익기", "尿道熱澁疼痛": "요도열삽동통", "肢冷自汗": "지냉자한", "舌苔黃膩": "설태황니", "舌淡苔白": "설담태백", "脈滑": "맥활", "氣疝": "기산", "行氣活血祛瘀": "행기활혈거어", "瘀阻絡脈": "어조락맥", "初起自覺排尿不暢": "초기자각배뇨불창", "胎疝": "태산", "苔厚膩偏黃": "태후니편황", "生地黃湯": "생지황탕", "神倦肢冷": "신권지냉", "腰痛酸軟": "요통산연", "肺虛": "폐허", "苔黃": "태황", "脈弦滑或濡緩": "맥현활혹유완", "心胸上衝": "심흉상충", "腹脹便溏": "복창변당", "補中益氣湯": "보중익기탕", "瘀滯內阻": "어체내조", "補陽還五湯": "보양환오탕", "消食除積": "소식제적", "肝鬱脾虛": "간울비허", "光滑": "광활", "濕熱下注": "습열하주", "或尿如細線": "혹뇨여세선", "發病緩慢": "발병완만", "五味異功散": "오미이공산", "便溏": "변당", "脇肋間": "협늑간", "頭昏": "두혼", "脈數有力": "맥삭유역", "血虛生風": "혈허생풍", "神氣怯弱": "신기겁약", "過服寒凉": "과복한양", "勞淋": "노림", "脈緩弱": "맥완약", "以下": "이하", "大便溏": "대변당", "補腎固攝": "보신고섭", "面色晦滯而浮腫": "면색회체이부종", "形體消瘦": "형체소수", "脇痛": "협통", "下元無力": "하원무역", "疼痛": "동통", "小溲赤澁熱疼": "소수적삽열동", "面浮": "면부", "痛疝": "통산", "大便溏稀": "대변당희", "小便不甚赤澁": "소변불심적삽", "絞痛": "교통", "桑菊飮": "상국음", "淸心滋腎": "청심자신", "尿少短赤": "요소단적", "易怒易煩": "역노역번", "痛連小腹": "통연소복", "無汗": "무한", "渴欲飮水": "갈욕음수", "十味導赤散": "십미도적산", "痿症": "위증", "苔膩微黃": "태니미황", "熱毒內熾": "열독내치", "肝腎陰虛": "간신음허", "漸致滴瀝不暢或時通時阻": "점치적력불창혹시통시조", "濕熱蘊結于下焦": "습열온결우하초", "頭暈目眩": "두훈목현", "右脅隱痛": "우협은통", "呈半球形": "정반구형", "身倦乏力": "신권핍역", "歸脾湯": "귀비탕", "身重神疲": "신중신피", "心煩": "심번", "汗泄不通": "한설불통", "化瘀散結": "화어산결", "小便不暢": "소변불창", "勞累後加劇": "노누후가극", "面色萎黃": "면색위황", "外感所致": "외감소치", "苔黃厚膩": "태황후니", "胎黃": "태황", "眩暈": "현훈", "祛風": "거풍", "腎": "신", "加味失笑散": "가미실소산", "有時尿路中斷": "유시뇨노중단", "飲食少": "음식소", "有癢感": "유양감", "清熱利濕": "청열이습", "或口舌生瘡": "혹구설생창", "全身皮膚黃如橘色": "전신피부황여귤색", "膀胱濕熱": "방광습열", "小便閉塞": "소변폐새", "腰痛腹痛": "요통복통", "脈細數無力": "맥세삭무역", "化蟲丸": "화충환", "脾濕": "비습", "陽": "양", "陰囊水腫": "음낭수종", "頭面腫": "두면종", "固攝小便": "고섭소변", "少食": "소식", "濕熱之氣": "습열지기", "表面光滑": "표면광활", "脾虛痰結": "비허담결", "心悸不寧": "심계불녕", "可擠出白色乳酪樣顆粒": "가제출백색유락양과입", "健脾固腎": "건비고신", "益氣活血": "익기활혈", "皮膚瘡毒": "피부창독", "癃閉": "융폐", "濕熱醞釀": "습열온양", "寒戰高熱": "한전고열", "調和脾胃": "조화비위", "溲黃": "수황", "柴胡疏肝散": "시호소간산", "小便頻頻不能自禁": "소변빈빈불능자금", "尿血": "요혈", "煩渴欲飮": "번갈욕음", "風熱證": "풍열증", "色如濃茶": "색여농다", "玉米鬚": "옥미수", "先戰慄": "선전률", "精神萎靡": "정신위미", "形體較瘦": "형체교수", "元陽不足": "원양불족", "脫水": "탈수", "便秘": "변비", "大便乾": "대변건", "疼痛難忍": "동통난인", "神疲乏力": "신피핍역", "手心煩熱": "수심번열", "或": "혹", "或面色萎黃": "혹면색위황", "皮膚出血": "피부출혈", "疝證": "산증", "拯陰理勞湯": "증음이노탕", "脈弦滑": "맥현활", "痰濁內閉": "담탁내폐", "肥胖壅腫": "비반옹종", "輕": "경", "金鈴散": "금령산", "溫熱病": "온열병", "兎絲子丸": "토사자환", "煩燥易怒": "번조역노", "淸心瀉火": "청심사화", "小茴香": "소회향", "急迫疼痛": "급박동통", "虛症": "허증", "尿時阻滯感": "요시조체감", "利水消腫": "이수소종", "暑濕蘊蒸": "서습온증", "牽引": "견인", "或暗紅": "혹암홍", "脘腹脹滿": "완복창만", "不能還納": "불능환납", "甘露消毒丹": "감로소독단", "嚥下困難": "연하곤난", "口乾舌燥": "구건설조", "尿濁": "요탁", "肢冷畏寒": "지냉외한", "手足淸冷": "수족청냉", "五淋散": "오림산", "平肝潛陽": "평간잠양", "小腹脹滿": "소복창만", "梔子淸肝湯": "치자청간탕", "暗如烟熏": "암여연훈", "益氣養血": "익기양혈", "大便溏而不爽": "대변당이불상", "兩脅脹痛": "양협창통", "舌紅或絳": "설홍혹강", "豬苓湯": "저령탕", "水腫明顯": "수종명현", "河車八味丸": "하거팔미환", "過于疲勞": "과우피노", "補氣升淸": "보기승청", "耳鳴": "이명", "腫大": "종대", "咽喉紅腫疼痛": "인후홍종동통", "暑氣": "서기", "侵入": "침입", "淸瀉相火": "청사상화", "起小水疱": "기소수포", "偏枯": "편고", "欲解難出": "욕해난출", "暑濕熱盛": "서습열성", "寒冷外侵": "한냉외침", "合": "합", "脈濡緩": "맥유완", "便血": "변혈", "全身陽脫": "전신양탈", "虛腫下墜": "허종하추", "時欲小便而不得出": "시욕소변이불득출", "舌淡苔薄白": "설담태박백", "脈濡或濡數": "맥유혹유삭", "心火亢盛": "심화항성", "舌紅": "설홍", "面色晦黯": "면색회암", "或牽引臍作痛": "혹견인제작통", "神倦頭暈": "신권두훈", "苔白膩": "태백니", "點滴不能出": "점적불능출", "補中益氣湯加味": "보중익기탕가미", "時收時下": "시수시하", "或量少而不爽利": "혹양소이불상리", "心腎不交": "심신불교", "甚則面色黧黑": "심칙면색려흑", "逍遙散": "소요산", "腹脹脅痛": "복창협통", "胃苓湯": "위령탕", "胎稟濕蘊": "태품습온", "神疲懶言": "신피나언", "嘔吐": "구토", "荔枝核": "여지핵", "消瘦無力": "소수무역", "膏淋": "고림", "面赤口渴": "면적구갈", "外散內利": "외산내리", "眼目黃染": "안목황염", "祛痰瀉火": "거담사화", "面色灰滯": "면색회체", "六味地黃丸": "육미지황환", "尿道澁痛": "요도삽통", "加味六味地黃丸": "가미육미지황환", "腰痠腿軟": "요산퇴연", "寧心柔肝": "영심유간", "多尿": "다뇨", "醒脾化濕": "성비화습", "朮附湯": "출부탕", "回陽固脫": "회양고탈", "大補脾土": "대보비토", "虛": "허", "尿赤": "요적", "水腫": "수종", "舌淡": "설담", "補腎溫骨": "보신온골", "惡寒發熱": "오한발열", "漸漸下肢痿軟無力": "점점하지위연무역", "眼瞼浮腫": "안검부종", "舌邊瘀紫": "설변어자", "口渴神煩或發熱": "구갈신번혹발열", "補心益腎": "보심익신", "低熱": "저열", "瘀積": "어적", "頭痛頭暈": "두통두훈", "畏冷": "외랭", "濕熱感寒疝": "습열감한산", "寒濕": "한습", "項强": "항강", "腎氣": "신기", "面色㿠白": "면색광백", "麻黃連翹赤小豆湯": "마황연교적소두탕", "邪": "사", "機能": "기능", "金鈴子散": "금령자산", "大靑葉": "대청엽", "面黃食少": "면황식소", "滋陰養血": "자음양혈", "益氣升陽": "익기승양", "伴口渴身倦": "반구갈신권", "上消": "상소", "肥兒丸": "비아환", "或有咳嗽": "혹유해수", "外感風邪": "외감풍사", "脈沈細數": "맥침세삭", "風濕兩傷": "풍습양상", "身目發黃": "신목발황", "伴身熱口渴": "반신열구갈", "利水退黃": "이수퇴황", "尿意頻數": "요의빈삭", "淸熱化濕通淋": "청열화습통림", "面黃腹脹": "면황복창", "平胃散": "평위산", "小便熱澁刺痛": "소변열삽자통", "澁痛": "삽통", "喀痰": "객담", "冷淋": "냉림", "大便稠糊狀": "대변조호상", "夢中遺尿": "몽중유뇨", "月經不調": "월경불조", "通利膀胱": "통리방광", "大便臭穢": "대변취예", "足背部浮腫甚": "족배부부종심", "咽喉乾痛不適": "인후건통불적", "小腸氣": "소장기", "牛黃丸": "우황환", "留滯": "유체", "積聚": "적취", "運化": "운화", "舌苔黃燥": "설태황조", "脇肋脹滿疼痛": "협늑창만동통", "癃": "융", "沈香琥珀丸": "침향호박환", "和胃泄濁": "화위설탁", "善飢": "선기", "亢進症": "항진증", "夜臥易驚": "야와역경", "舌質黯或有瘀斑": "설질암혹유어반", "益母草": "익모초", "防己茯苓湯": "방기복령탕", "周圍有紅暈": "주위유홍훈", "腰脊部": "요척부", "脈沈緩或細弱": "맥침완혹세약", "反復發作": "반복발작", "桑螵帩散": "상표초산", "消風淸熱": "소풍청열", "養陰保津": "양음보진", "滋陰潛陽": "자음잠양", "小便不通或點滴不爽": "소변불통혹점적불상", "消渴": "소갈", "苔薄膩": "태박니", "細數": "세삭", "二便不實": "이변불실", "固腎補虛": "고신보허", "濕熱鬱蒸": "습열울증", "實脾飮": "실비음", "小便頻數短赤": "소변빈삭단적", "眼目暗黃": "안목암황", "濕": "습", "淋漓不斷": "임리불단", "肢體痿軟無力": "지체위연무역", "脈": "맥", "加味": "가미", "丘疹": "구진", "或伴發熱": "혹반발열", "脇肋疼痛": "협늑동통", "利濕化濁": "이습화탁", "健脾養心": "건비양심", "後天": "후천", "通陽利水": "통양이수", "身倦": "신권", "尿道灼熱疼痛": "요도작열동통", "尿少": "요소", "腎虛不固": "신허불고", "家韭子丸": "가구자환", "加": "가", "舌苔薄白": "설태박백", "冷氣入胞": "냉기입포", "時作時止": "시작시지", "健脾益腎": "건비익신", "胸脘痞滿": "흉완비만", "知柏地黃丸": "지백지황환", "精神疲憊": "정신피비", "苔黃膩": "태황니", "氣滯血瘀": "기체혈어", "防己黃芪湯": "방기황기탕", "旣濟丸": "기제환", "痛症": "통증", "腰痠": "요산", "大柴胡湯": "대시호탕", "痰飮內停": "담음내정", "喜冷惡熱": "희냉오열", "鏡下血尿不斷": "경하혈뇨불단", "小便滴瀝而下": "소변적력이하", "遍身腫脹": "편신종창", "痛則面色靑白": "통칙면색청백", "茵陳": "인진", "面色蒼白": "면색창백", "養血": "양혈", "舌紅絳苔黃": "설홍강태황", "黃連阿膠湯": "황련아교탕", "小便澁少": "소변삽소", "滋陰柔筋": "자음유근", "大便秘結": "대변비결", "陰竭陽脫型": "음갈양탈형", "苔薄黃或黃": "태박황혹황", "睢目": "수목", "惡熱": "오열", "心中懊憹": "심중오뇌", "胃脘痞滿": "위완비만", "舌淡紅": "설담홍", "脾虛氣陷": "비허기함", "陰液耗損": "음액모손", "尿色混濁如白漿": "요색혼탁여백장", "補脾祛濕": "보비거습", "脈沉細澀": "맥침세삽", "川楝丸": "천련환", "畏寒肢冷": "외한지냉", "血尿不斷": "혈뇨불단", "小便白如泔漿": "소변백여감장", "益元散": "익원산", "舌淡胖有齒痕": "설담반유치흔", "臍下有癥塊": "제하유징괴", "水疝": "수산", "身痛": "신통", "睡中遺尿": "수중유뇨", "脈濡細": "맥유세", "噯氣": "애기", "心腎俱虛": "심신구허", "舌尖紅赤": "설첨홍적", "自汗盜汗": "자한도한", "濕重於熱": "습중어열", "口渴": "구갈", "久病形體羸瘦": "구병형체이수", "遺尿": "유뇨", "薏苡仁": "의이인", "疳症": "감증", "疲乏無力": "피핍무역", "肢體浮腫或下半身腫甚": "지체부종혹하반신종심", "畏寒": "외한", "煩燥": "번조", "面目及全身浮腫": "면목급전신부종", "口乾口燥": "구건구조", "心腎不足": "심신불족", "白虎加人蔘湯": "백호가인삼탕", "滲濕利水": "삼습이수", "濟生腎氣丸": "제생신기환", "神珠將反": "신주장반", "舌質淡邊有齒印": "설질담변유치인", "小便不通": "소변불통", "精神不振": "정신불진", "脈沉弦": "맥침현", "或大便秘結": "혹대변비결", "外感": "외감", "膿皰瘡": "농포창", "易感冒": "역감모", "倦怠無力": "권태무역", "溫腎扶陽": "온신부양", "四逆湯": "사역탕", "淸暑解毒": "청서해독", "祛邪淸熱開心竅": "거사청열개심규", "舌紅面赤": "설홍면적", "以上": "이상", "心煩失眠": "심번실면", "遇熱則發": "우열칙발", "血尿": "혈뇨", "沙蔘": "사삼", "補益肝腎": "보익간신", "通絡": "통락", "凉血止血": "양혈지혈", "惡寒": "오한", "溫陽化濕": "온양화습", "舌質淡紅": "설질담홍", "滲濕": "삼습", "因啼叫": "인제규", "化膿性膽管炎": "화농성담관염", "觸知": "촉지", "口粘口苦": "구점구고", "呼吸短促": "호흡단촉", "小溲混濁如膏": "소수혼탁여고", "量不多但次頻": "양불다단차빈", "舌苔滑": "설태활", "脚氣": "각기", "肢重困楚": "지중곤초", "天王補心丹": "천왕보심단", "消風散熱": "소풍산열", "瘀血阻絡": "어혈조락", "蒲黃": "포황", "健脾滲濕": "건비삼습", "肝": "간", "安神固脬": "안신고포", "風寒證": "풍한증", "寒疝": "한산", "腹痛": "복통", "人蔘養榮湯": "인삼양영탕", "口中粘膩": "구중점니", "陰囊腫硬": "음낭종경", "心煩易怒": "심번역노", "納亢消瘦": "납항소수", "下元虛寒": "하원허한", "痰黃而粘": "담황이점", "肝掌": "간장", "肥滿": "비만", "補": "보", "哭鬧不安": "곡뇨불안", "伴頭身困重": "반두신곤중", "舌紅或淡": "설홍혹담", "相搏": "상박", "蟲積": "충적", "天台烏藥散": "천태오약산", "腹部脹實": "복부창실", "利水": "이수", "小便淋漓不暢": "소변임리불창", "四君子湯": "사군자탕", "塊狀": "괴상", "裏實": "이실", "或發熱": "혹발열", "薄而黃膩": "박이황니", "滋補腎陰": "자보신음", "大便溏薄": "대변당박", "舌稍紅": "설초홍", "結節": "결절", "震顫": "진전", "苔薄黃或少苔或無苔": "태박황혹소태혹무태", "淸熱利水通淋": "청열이수통림", "作痛": "작통", "舌體胖": "설체반", "交感丹": "교감단", "大便溏泄": "대변당설", "萆薢分淸飮": "비해분청음", "舌苔白": "설태백", "心悸": "심계", "不能平臥": "불능평와", "甘草": "감초", "淋瀝不已": "임력불이", "痰": "담", "聲低": "성저", "腠理閉塞": "주이폐새", "眩暈耳鳴": "현훈이명", "滋陰淸熱益腎": "자음청열익신", "閉塞不通": "폐새불통", "尿量不多": "요양불다", "重": "중", "口咽乾燥": "구인건조", "鬆弛紅腫": "송이홍종", "夜臥不安": "야와불안", "溫散": "온산", "苔少或光": "태소혹광", "健": "건", "脈弦細": "맥현세", "肝氣鬱結": "간기울결", "口渴多飮": "구갈다음", "有瘀點": "유어점", "中腹": "중복", "積滯": "적체", "脈細軟": "맥세연", "安全白虎湯": "안전백호탕", "溫腎壯陽": "온신장양", "淸暑湯": "청서탕", "寒狀": "한상", "右上腹部": "우상복부", "煩渴": "번갈", "次亦較少": "차역교소", "肥甘厚味": "비감후미", "肥胖虛浮": "비반허부", "中消": "중소", "脹痛": "창통", "上下": "상하", "氣不攝血": "기불섭혈", "面色蒼黃": "면색창황", "舌質紫暗": "설질자암", "化濕消腫": "화습소종", "祛瘀通絡": "거어통락", "尿黃赤混濁": "요황적혼탁", "色黃": "색황", "疏風發汗": "소풍발한", "舌苔厚膩": "설태후니", "心煩口渴欲飮": "심번구갈욕음", "體疲乏力": "체피핍역", "脈細數": "맥세삭", "知栢地黃丸": "지백지황환", "溫腎退黃": "온신퇴황", "肝鬱氣滯": "간울기체", "先天稟賦不足": "선천품부불족", "但不如熱者鮮明": "단불여열자선명", "大便溏瀉": "대변당사", "肝腎虛損": "간신허손", "脾虛": "비허", "完帶湯": "완대탕", "惡心嘔吐": "오심구토", "惡心": "오심", "脘悶納呆": "완민납매", "表裏無證": "표이무증", "五遲": "오지", "咽部暗紅": "인부암홍", "形氣不足": "형기불족", "苔少": "태소", "氣陰兩虛": "기음양허", "肝經濕熱": "간경습열", "心煩少寐": "심번소매", "疏": "소", "溫補腎陽": "온보신양", "納呆": "납매", "陰虛火旺": "음허화왕", "尿中有滑膩之物": "요중유활니지물", "知柏地黃湯": "지백지황탕", "墮脹不舒": "타창불서", "氣血虧虛": "기혈휴허", "少腹": "소복", "疏風通絡": "소풍통락", "脇肋刺痛": "협늑자통", "口淡乏味": "구담핍미", "發病急": "발병급", "納差": "납차", "茯苓散": "복령산", "尿頻不爽": "요빈불상", "疏風熄風": "소풍식풍", "一貫煎": "일관전", "皮膚乾枯無光澤": "피부건고무광택", "下元不固": "하원불고", "金茱丸": "금수환", "內臟出血": "내장출혈", "左歸飮": "좌귀음", "呼吸急促": "호흡급촉", "三妙丸加味": "삼묘환가미", "橘核": "귤핵", "舌淡白邊有齒痕": "설담백변유치흔", "形寒肢冷": "형한지냉", "補益心腎": "보익심신", "溫通散結": "온통산결", "小腹急迫": "소복급박", "脈沈細": "맥침세", "蜘蛛痣": "지주지", "相火偏亢": "상화편항", "舌質紅": "설질홍", "清溫敗毒散": "청온패독산", "養血柔肝": "양혈유간", "尿少而赤": "요소이적", "通陽活絡": "통양활락", "脈滑數有力": "맥활삭유역", "火毒": "화독", "脈沈澁": "맥침삽", "淸熱": "청열", "口淡不渴": "구담불갈", "疏肝理氣": "소간이기", "濕水": "습수", "胡蘆巴丸": "호로파환", "頭脹眩暈": "두창현훈", "佐以淸熱": "좌이청열", "玉屛風散加味": "옥병풍산가미", "風寒之邪": "풍한지사", "導氣湯": "도기탕", "石淋": "석림", "補肝養血": "보간양혈", "噁心嘔吐": "오심구토", "全身浮腫": "전신부종", "梗阻": "경조", "或瘀斑": "혹어반", "銀翹散": "은교산", "胸悶": "흉민", "消瘦": "소수", "噁心嘔": "오심구", "熱淋": "열림", "脈細": "맥세", "尿色黃": "요색황", "胃熱濕阻": "위열습조", "納呆脘痞": "납매완비", "煩躁易怒": "번조역노", "肺氣不宣": "폐기불선", "縮泉丸": "축천환", "利濕消腫": "이습소종", "麻杏甘石湯": "마행감석탕", "心悸氣短": "심계기단", "然後尿": "연후뇨", "面色潮紅": "면색조홍", "陰黃": "음황", "五苓散加味": "오령산가미", "茵陳理中湯": "인진이중탕", "辛溫解表": "신온해표", "胃納欠佳": "위납흠가", "消穀善飢": "소곡선기", "皮疹中央有凹陷": "피진중앙유요함", "上腹": "상복", "侵風": "침풍", "發汗": "발한", "脈弦細數": "맥현세삭", "氣分": "기분", "咳嗽": "해수", "口苦目澁": "구고목삽", "或嘔吐餿食": "혹구토수식", "胸悶心煩": "흉민심번", "尿時挾有砂石": "요시협유사석", "瘙痒難忍": "소양난인", "丹蔘": "단삼", "烏頭桂枝湯": "오두계지탕", "濕水腫": "습수종", "脣色紫暗": "순색자암", "刺痒灼熱": "자양작열", "解毒": "해독", "頭暈或遺尿": "두훈혹유뇨", "麻黃湯": "마황탕", "茵陳四逆湯": "인진사역탕", "加味五苓散": "가미오령산", "肥胖": "비반", "健脾化痰利濕": "건비화담이습", "因搔爬出現膿疱": "인소파출현농포", "小兒通睛": "소아통정", "腫塊": "종괴", "健肺益氣": "건폐익기", "小腹急痛引臍": "소복급통인제", "手足心熱": "수족심열", "苔黃厚或黃燥": "태황후혹황조", "大補元煎": "대보원전", "三仁湯": "삼인탕", "脈滑數或浮數": "맥활삭혹부삭", "面淡紅不鮮": "면담홍불선", "佐以益氣養血": "좌이익기양혈", "尿黃": "요황", "熱重於濕": "열중어습", "熱不甚高": "열불심고", "鹿角膠丸": "녹각교환", "心理的": "심이적", "風水": "풍수", "淸胃瀉熱": "청위사열", "甲狀腺": "갑상선", "或形體消瘦": "혹형체소수", "淸暑利濕": "청서이습", "腹脹": "복창", "脈浮緊": "맥부긴", "乳食積滯": "유식적체", "有時血尿": "유시혈뇨", "脈浮緊或浮緩": "맥부긴혹부완", "無黃": "무황", "弱": "약", "濕阻脾胃": "습조비위", "黃連溫膽湯": "황련온담탕", "下消": "하소", "益氣健脾": "익기건비", "發熱惡風寒": "발열오풍한", "頭面眼瞼輕度浮腫": "두면안검경도부종", "膀胱不約": "방광불약", "情神抑鬱": "정신억울", "虎潛丸": "호잠환", "茯苓導水湯": "복령도수탕", "發熱咽乾": "발열인건", "腎陰不足": "신음불족", "腎陽不足": "신양불족", "八正散": "팔정산", "疏風淸熱": "소풍청열", "突然黃疸": "돌연황달", "宣通肺氣": "선통폐기", "血分": "혈분", "茵陳朮附湯": "인진출부탕", "五淋": "오림", "脹痛難忍": "창통난인", "證候": "증후", "兩顴潮紅": "양관조홍", "桃紅四物湯": "도홍사물탕", "結硬疼痛": "결경동통", "陰囊": "음낭", "腰以下浮腫甚": "요이하부종심", "苔膩": "태니", "或見水腫": "혹견수종", "腎精不足": "신정불족", "膿疱較密集": "농포교밀집", "四物湯": "사물탕", "追蟲丸": "추충환", "大便溏軟": "대변당연", "或耳鳴不聰": "혹이명불총", "尿白": "요백", "四肢及面部遍布小丘疹": "사지급면부편포소구진", "腰部刺痛": "요부자통", "疏肝解鬱": "소간해울", "苔黃燥": "태황조", "健脾和胃": "건비화위", "腎虛": "신허", "滲濕湯": "삼습탕", "腰膝酸軟": "요슬산연", "溺血": "익혈", "小便頻數": "소변빈삭", "舌紅苔黃": "설홍태황", "狀若疳證": "상약감증", "尿液混濁": "요액혼탁", "消風散": "소풍산", "瀉火解毒": "사화해독", "茵蔯蒿湯": "인진호탕", "補中治濕湯": "보중치습탕", "風": "풍", "滋陰淸熱": "자음청열", "血流不暢": "혈유불창", "苔白或薄膩": "태백혹박니", "面黃": "면황", "疏鑿飮子": "소착음자", "神疲納呆": "신피납매", "補益脾肺": "보익비폐", "茅根": "모근", "舌紅少苔": "설홍소태", "脈細澁": "맥세삽", "龍膽瀉肝湯": "용담사간탕", "小便短赤": "소변단적", "風邪內侵": "풍사내침", "量多次頻": "양다차빈", "舌苔膩": "설태니", "茵陳龐黃湯": "인진방황탕", "閉": "폐", "王不留行散": "왕불류행산", "活血化瘀": "활혈화어", "或久病體虛": "혹구병체허", "氣虛證": "기허증", "遇勞則發": "우노칙발", "四肢全癱": "사지전탄", "眼瞼下垂": "안검하수", "補脾固腎": "보비고신", "下肢痿軟無力": "하지위연무역", "血壓降下": "혈압강하", "消渴方": "소갈방", "小薊飮子": "소계음자", "便燥": "변조", "茵陳理中湯加減": "인진이중탕가감", "氣短聲微": "기단성미", "脈欲絕": "맥욕절", "脈沈細弱": "맥침세약", "小便短少黃赤": "소변단소황적", "虛熱": "허열", "食慾亢進": "식욕항진", "塡精養髓": "전정양수", "溫脾退黃": "온비퇴황", "小便乳白如凝脂": "소변유백여응지", "身重身熱": "신중신열", "淸熱潤肺": "청열윤폐", "淸胃瀉火": "청위사화", "苔白": "태백", "腰酸腿軟": "요산퇴연", "皮膚": "피부", "不煩渴": "불번갈", "脈浮數": "맥부삭", "二冬湯": "이동탕", "客留": "객유", "眞武湯": "진무탕", "丹梔逍遙散": "단치소요산", "苔薄": "태박", "陰囊腫大": "음낭종대", "顔面及眼瞼浮腫": "안면급안검부종", "癥瘕": "징가", "口乾口苦口粘": "구건구고구점", "淸泄肺熱": "청설폐열", "四肢淸冷": "사지청냉", "心腎陰虛": "심신음허", "身倦短氣": "신권단기", "下注膀胱": "하주방광", "五苓散": "오령산", "汗出": "한출", "理中湯加": "이중탕가", "面色黧黑": "면색려흑", "黃色鮮明": "황색선명", "茵陳麻黃湯": "인진마황탕", "減肥降脂": "감비강지", "脈滑有力": "맥활유역", "淸熱利水": "청열이수", "病後": "병후", "虛損": "허손", "發熱汗出": "발열한출", "柔軟": "유연", "或弦": "혹현", "化氣行水": "화기행수", "多動": "다동", "身疲乏力": "신피핍역", "尿急痛": "요급통", "神昏譫語": "신혼섬어", "色混濁不淸": "색혼탁불청", "陽水": "양수", "茵陳五苓散": "인진오령산", "三才湯": "삼재탕", "陽黃": "양황", "淋症": "임증", "痙攣": "경연", "得熱痛減": "득열통감", "肝血虛損": "간혈허손", "茵陳蒿湯": "인진호탕", "腹滿": "복만", "尿頻": "요빈", "肝臟積熱": "간장적열", "導赤散": "도적산", "益氣升陷": "익기승함", "下焦濕熱": "하초습열", "分淸泌濁": "분청비탁", "狐疝": "호산", "食少便溏": "식소변당", "破後糜爛": "파후미난", "濕熱下注膀胱": "습열하주방광", "藿香正氣散加味": "곽향정기산가미", "無痛": "무통", "溫胃消腫": "온위소종", "溲血": "수혈", "舌質淡苔白": "설질담태백", "脈細弱": "맥세약", "轆轤轉關": "녹로전관", "痰鬱化火": "담울화화", "異食": "이식", "五子衍宗丸": "오자연종환", "淸利濕熱": "청리습열", "灼熱感": "작열감", "心慌": "심황", "益氣壯骨": "익기장골", "昏粘不醒": "혼점불성", "益氣攝血": "익기섭혈", "小便滴瀝不禁": "소변적력불금", "舌質紅苔少或剝苔": "설질홍태소혹박태", "但尿味腥臊難聞": "단뇨미성조난문", "疏風五苓散": "소풍오령산", "實脾散": "실비산", "風水證": "풍수증", "杞菊地黃丸": "기국지황환", "牽引作痛": "견인작통", "犀角散": "서각산", "腰部": "요부", "柴芍六君子湯": "시작육군자탕", "肺熱氣壅": "폐열기옹", "胸脇脹悶": "흉협창민", "內傷所致": "내상소치", "氣淋": "기림", "白花蛇舌草": "백화사설초", "滋陰清熱": "자음청열", "淸燥救肺湯": "청조구폐탕", "走竄不定": "주찬불정", "化濁利濕": "화탁이습", "失眠多夢": "실면다몽", "肢體羸瘦": "지체이수", "甚則飮一溲一": "심칙음일수일", "菖蒲丸": "창포환", "養陰滋腎": "양음자신", "上下移動": "상하이동", "蟠蔥散": "반총산", "寒淋": "한림", "濕熱證": "습열증", "身體虛弱": "신체허약", "蔘苓白朮散": "삼령백출산", "口乾咽燥": "구건인조", "寒": "한", "身目俱黃": "신목구황", "初期": "초기", "皮膚潮紅": "피부조홍", "琥珀": "호박", "或食穀不化": "혹식곡불화", "黃疸明瞭": "황달명요", "小便赤澁": "소변적삽", "頭痛身重": "두통신중", "佐以活血": "좌이활혈", "氣虛下陷": "기허하함", "小腹陰囊墮脹不適": "소복음낭타창불적", "淸暑化濕": "청서화습", "重墜感": "중추감", "玉女煎": "옥녀전", "疼痛隨情志變化而增減": "동통수정지변화이증감", "氣滯": "기체", "加減胃苓湯": "가감위령탕", "脾": "비", "風熱客表": "풍열객표", "有齒痕": "유치흔", "遇寒痛劇": "우한통극", "搐搦": "축닉", "白溢": "백일", "每因飮食不調而加重": "매인음식불조이가중", "消食善飢": "소식선기", "暴風客熱": "폭풍객열", "咳嗽無痰咽乾": "해수무담인건", "黃連解毒湯": "황련해독탕", "寒濕證": "한습증", "色澤不晦": "색택불회", "暑熱化毒": "서열화독", "淸瀉肝火": "청사간화", "納少便溏": "납소변당", "懶言少動": "나언소동", "五味消毒飮": "오미소독음", "病程日久": "병정일구", "加減地黃湯": "가감지황탕", "保和丸": "보화환", "脾虛濕阻": "비허습조", "小便刺痛困難": "소변자통곤난", "脈濡緩或沉遲": "맥유완혹침지", "慢性肝炎": "만성간염", "少陰": "소음", "咽黯紅": "인암홍", "血證": "혈증", "補中益氣": "보중익기", "過食": "과식", "脈濡數": "맥유삭", "肢體浮腫": "지체부종", "或浮數": "혹부삭", "小便短少": "소변단소", "陰囊淸冷": "음낭청냉", "少氣懶言": "소기나언", "尿白遷延日久": "요백천연일구", "血熱妄行": "혈열망행", "迫血妄行": "박혈망행", "除濕消腫": "제습소종", "肌肉消瘦": "기육소수", "健脾利水": "건비이수", "寒凝氣滯": "한응기체", "五神湯": "오신탕", "補益腎陰": "보익신음", "肝腎虧損": "간신휴손", "口乾口苦": "구건구고", "陰虛內熱": "음허내열", "寒濕阻滯": "한습조체", "脾虛水腫": "비허수종", "腎虛水腫": "신허수종", "生冷": "생냉", "尿少而黃": "요소이황", "煩躁不安": "번조불안", "化瘀消積": "화어소적", "養陰淸熱": "양음청열", "心煩口渴": "심번구갈", "加味香蘇散": "가미향소산", "春澤湯": "춘택탕", "苔薄白": "태박백", "口苦口乾": "구고구건", "脾胃虛弱": "비위허약", "脘悶腹脹": "완민복창", "發熱或不發熱": "발열혹불발열", "膿疱稀疏": "농포희소", "血淋": "혈림", "諸淋日久": "제림일구", "平時小便淸長": "평시소변청장", "小兒靑盲": "소아청맹", "口苦": "구고", "淸肺飮": "청폐음", "犀角地黃湯": "서각지황탕", "實": "실", "腰部牽引": "요부견인", "早發思春期": "조발사춘기", "瀉黃散": "사황산", "通淋排石": "통림배석", "瘡瘍": "창양", "茵陳淸肝湯": "인진청간탕", "腰膝無力": "요슬무역", "通利小便": "통리소변", "辛凉透表": "신량투표", "或長期咽痛": "혹장기인통", "肺虛水腫": "폐허수종", "當歸四逆湯": "당귀사역탕", "胸背": "흉배", "上衝": "상충", "形體羸瘦": "형체이수", "精神抑鬱": "정신억울", "五心煩熱": "오심번열", "視物模糊": "시물모호", "面色發黃": "면색발황", "陰水": "음수", "濕邪": "습사", "無比山藥丸": "무비산약환", "或有齒痕": "혹유치흔", "頭昏眼花": "두혼안화", "茯苓滲濕湯": "복령삼습탕", "倦怠乏力": "권태핍역", "風濕腫": "풍습종", "熱毒": "열독", "血府逐瘀湯加減": "혈부축어탕가감", "潮熱盜汗": "조열도한", "甚則小便不通": "심칙소변불통", "瞳神反背": "동신반배", "陰": "음", "舌苔薄": "설태박", "脈沈緩": "맥침완", "風邪": "풍사", "肢體困重": "지체곤중", "尿意不暢": "요의불창", "或點滴不通": "혹점적불통", "夜臥不寧": "야와불녕", "口苦口粘": "구고구점", "疝容物": "산용물", "補攝固脫": "보섭고탈", "面色紫暗": "면색자암", "二陳湯": "이진탕", "滑數": "활삭", "舌質紅絳": "설질홍강", "舌紅苔少": "설홍태소", "多食": "다식", "舌紅少津": "설홍소진", "消疳理脾湯": "소감이비탕", "消腫": "소종", "筋脈拘急": "근맥구급", "精液瘤": "정액유", "下注": "하주", "脈弦數": "맥현삭", "苔薄少津": "태박소진", "涼血解毒": "양혈해독", "腰膝痠軟": "요슬산연", "舌尖紅": "설첨홍", "脈沈細無力": "맥침세무역", "利水滲濕": "이수삼습", "周圍紅暈明顯": "주위홍훈명현", "淸瀉肝熱": "청사간열", "陽虛": "양허", "發育不良": "발육불양", "消瘦顴紅": "소수관홍", "自汗": "자한", "身無熱象": "신무열상", "尿白如米泔樣": "요백여미감양", "脈洪數或細數": "맥홍삭혹세삭", "陰腫": "음종", "六味地黃湯": "육미지황탕", "目偏視": "목편시", "淸熱除濕": "청열제습", "口乾": "구건", "風濕相搏": "풍습상박", "淡紅色": "담홍색", "氣熱傷津": "기열상진", "不思乳食": "불사유식", "苔薄黃": "태박황", "嗜食": "기식", "小腹墮脹": "소복타창", "小便白濁": "소변백탁", "水濕停滯": "수습정체", "口舌生瘡": "구설생창", "八淋": "팔림", "高熱畏寒": "고열외한", "淸心降逆": "청심강역", "遍體骨節酸痛": "편체골절산통", "胸水腹水": "흉수복수", "食慾減退": "식욕감퇴", "潤肌活絡": "윤기활락", "固澁小便": "고삽소변", "膽囊炎": "담낭염", "舌紅無苔或少苔": "설홍무태혹소태", "腎氣不充": "신기불충", "補肺湯": "보폐탕", "滋陰補腎": "자음보신", "寒則多痛": "한칙다통", "溫陽": "온양", "腰腿酸軟": "요퇴산연", "小便初出時微赤": "소변초출시미적", "心經熱盛": "심경열성", "平時性情急躁": "평시성정급조", "牽引少腹作痛": "견인소복작통", "脈弦緊帶數": "맥현긴대삭", "咳嗽氣急": "해수기급", "扶正降濁": "부정강탁", "水不得寧": "수불득녕", "五皮飮": "오피음", "脾陽不振": "비양불진", "行氣利水": "행기이수", "益氣升淸": "익기승청", "色淡黃": "색담황", "皮膚發生密集小丘疹或水疱": "피부발생밀집소구진혹수포", "濕熱": "습열", "脾虛濕困": "비허습곤", "行走而突出": "행주이돌출", "疏肝和解": "소간화해", "陰虛證": "음허증", "發熱": "발열", "瘰癧": "나력", "瞼廢": "검폐", "夜熱口乾": "야열구건", "少津": "소진", "復元活血湯": "복원활혈탕", "脈數": "맥삭", "凉膈散": "양격산", "刺痛": "자통", "緊張": "긴장", "煩燥發熱": "번조발열", "止痙散": "지경산", "防風": "방풍", "舌質黯紅": "설질암홍", "邪毒攻心型": "사독공심형", "黃疸": "황달", "調理脾胃": "조이비위", "淸熱利濕": "청열이습", "淸熱解毒": "청열해독", "項背不適": "항배불적", "黃芪": "황기", "黃連": "황련", "止痛利水": "지통이수", "多渴": "다갈", "小腹脹痛": "소복창통", "食欲不振": "식욕불진", "陰虛": "음허", "大便乾結": "대변건결", "脈沈緩無力": "맥침완무역", "咽痛": "인통", "突出後容易復位": "돌출후용역복위", "脈滑數": "맥활삭", "喘咳": "천해", "痱子": "비자", "胸悶歎息": "흉민탄식", "視瞻昏渺": "시첨혼묘", "風水腫": "풍수종", "十味蒼柏散": "십미창백산", "面色無華": "면색무화", "脈弦": "맥현", "六君子湯": "육군자탕", "尿白反復發作": "요백반복발작", "苔濁膩": "태탁니", "腰膝痠軟無力": "요슬산연무역", "養肺胃": "양폐위", "生津止渴": "생진지갈", "喜嘆息": "희탄식", "腹脹脘悶": "복창완민", "脾氣": "비기", "健脾化濕": "건비화습", "脫腸": "탈장", "泡性": "포성", "天行赤目": "천행적목", "兩下肢痿軟": "양하지위연", "獨活寄生湯": "독활기생탕", "肝脾腫大": "간비종대", "濕熱中阻": "습열중조", "淋出如脂": "임출여지"};
+{let n=0;CARDS.forEach(c=>{if(!c.k)c.k="c"+(n++)})}
+const HZ=/[㐀-鿿豈-﫿]+/g;
+function rubyRun(r){const k=RD[r];
+  if(k&&[...k].length===[...r].length){const a=[...r],b=[...k];return a.map((ch,i)=>`<ruby>${ch}<rt>${b[i]}</rt></ruby>`).join("")}
+  if(k)return `<ruby>${r}<rt>${k}</rt></ruby>`;
+  return [...r].map(ch=>RD[ch]?`<ruby>${ch}<rt>${RD[ch]}</rt></ruby>`:ch).join("")}
+function rb(html){return String(html).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(HZ,r=>`<span class="rw">${rubyRun(r)}</span>`)).join("")}
+
+let filter="15", order=CARDS.map((_,i)=>i), pos=0, mode="card";
+const $=id=>document.getElementById(id);
+const card=$("card");
+let stars=new Set(), starOnly=false;
+try{stars=new Set(JSON.parse(localStorage.getItem("soa-stars")||"[]"))}catch(e){}
+function list(){return order.filter(i=>String(CARDS[i].wk||15)===filter&&(!starOnly||stars.has(CARDS[i].k)))}
+function toggleStar(k){stars.has(k)?stars.delete(k):stars.add(k);
+  try{localStorage.setItem("soa-stars",JSON.stringify([...stars]))}catch(e){}
+  if(memoCol){memoCol.doc("_stars").set({ids:[...stars]}).catch(()=>{})}}
+
+/* ---- 메모 저장: 계정 저장소(db, 본인만 보기) → 안 되면 이 기기 브라우저 ---- */
+let memos={}, memoCol=null, curKey=null; const timers={};
+try{memos=JSON.parse(localStorage.getItem("soa-memos")||"{}")}catch(e){}
+const SEED={};
+for(const k in SEED){ if(!(k in memos)) memos[k]=SEED[k] }
+function saveLocal(){try{localStorage.setItem("soa-memos",JSON.stringify(memos))}catch(e){}}
+const QUIZ={};
+let quizState={},qmemos={},qmCol=null,qStarOnly=false,quizTimer=null;
+try{quizState=JSON.parse(localStorage.getItem("soa-quiz")||"{}")}catch(e){}
+try{qmemos=JSON.parse(localStorage.getItem("soa-qmemos")||"{}")}catch(e){}
+async function syncLoad(){
+  if(!window.claude){setSync("메모·별표는 이 기기(브라우저)에 저장돼요",false);return}
+  setSync("계정과 연결 중…",false);
+  try{
+    const db=await window.claude?.use?.("db"); const user=await window.claude?.use?.("user");
+    const uid=user?await user.id():null;
+    if(!db||!uid){setSync(!db?"계정 저장을 쓸 수 없어 이 기기에만 저장 중":"로그인 정보를 못 받아 이 기기에만 저장 중",true);return}
+    memoCol=db.collection("data/users/"+uid);
+    const snap=await memoCol.get();
+    const remote={}; let remoteStars=null;
+    snap.docs.forEach(d=>{if(d.id==="_stars"){const ids=d.data()?.ids;if(Array.isArray(ids))remoteStars=ids;return}
+      if(d.id==="_quiz"){try{const rq=JSON.parse(d.data()?.data||"{}");for(const k in rq){if(!(k in quizState))quizState[k]=rq[k]}}catch(e){}return}
+      const t=d.data()?.text; if(typeof t==="string") remote[d.id]=t});
+    /* 이 기기에만 있던 메모는 계정으로 올리고, 계정에 있는 메모는 이 기기로 받기 */
+    for(const k of Object.keys(memos)){ if(!(k in remote) && memos[k]) { try{await memoCol.doc(k).set({text:memos[k]})}catch(e){} } }
+    for(const k of Object.keys(remote)){ if(!(k in timers)) memos[k]=remote[k] }
+    const merged=new Set([...(remoteStars||[]),...stars]);
+    if(!remoteStars || merged.size!==remoteStars.length){ try{await memoCol.doc("_stars").set({ids:[...merged]})}catch(e){} }
+    stars=merged;
+    try{localStorage.setItem("soa-quiz",JSON.stringify(quizState))}catch(e){} if(Object.keys(quizState).length){try{await memoCol.doc("_quiz").set({data:JSON.stringify(quizState)})}catch(e){}}
+    try{qmCol=db.collection("qmemos");const qs=await qmCol.get();const rem={};qs.docs.forEach(d=>{const t=d.data()?.text;if(typeof t==="string")rem[d.id]=t});
+      for(const k of Object.keys(qmemos)){if(!(k in rem)&&qmemos[k]){try{await qmCol.doc(k).set({text:qmemos[k]})}catch(e){}}}
+      for(const k of Object.keys(rem)){if(!(k in timers))qmemos[k]=rem[k]}
+      try{localStorage.setItem("soa-qmemos",JSON.stringify(qmemos))}catch(e){}}catch(e){qmCol=null}
+    if(mode==="quiz")renderQuiz(); if(mode==="expl")renderExpl(); if(mode==="table")renderTables();
+    saveLocal(); try{localStorage.setItem("soa-stars",JSON.stringify([...stars]))}catch(e){} render(); setSync("계정과 동기화됨 · 다른 기기와 메모 공유 중",false);
+  }catch(e){memoCol=null; setSync("계정 연결 실패("+(e&&e.code||"오류")+") · 이 기기에만 저장 중",true)}
+}
+function setSync(t,bad){$("sync-msg").textContent=t;$("sync").classList.toggle("bad",bad);$("sync-retry").hidden=!bad}
+$("sync-retry").addEventListener("click",async()=>{
+  try{const pm=await window.claude?.use?.("permissions"); if(pm){const r=await pm.request(["db","user"]); if(r&&(r.db==="denied"||r.user==="denied")){try{await pm.manage()}catch(e){}}}}catch(e){}
+  syncLoad();
+});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!memoCol)syncLoad()});
+syncLoad();
+function showMemo(){const t=$("memo"); if(document.activeElement!==t) t.value=memos[curKey]||""}
+function setState(s){$("memo-state").textContent=s}
+function saveMemo(k,v,st){
+  memos[k]=v; saveLocal(); st("저장 중…");
+  clearTimeout(timers[k]);
+  timers[k]=setTimeout(async()=>{
+    if(memoCol){try{await memoCol.doc(k).set({text:v});st("저장됨")}catch(err){st("이 기기에만 저장됨")}}
+    else st("이 기기에만 저장됨");
+    delete timers[k];
+  },700);
+}
+$("memo").addEventListener("input",e=>saveMemo(curKey,e.target.value,setState));
+$("list").addEventListener("input",e=>{
+  const t=e.target.closest(".rm-in"); if(!t)return;
+  const st=t.nextElementSibling; saveMemo(t.dataset.k,t.value,s=>{st.textContent=s});
+});
+
+function esc(s){return String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[m])}
+function renderList(){
+  const hide=$("hide-ans").checked; $("list").classList.toggle("hiding",hide);
+  if(!list().length){$("list").innerHTML='<li class="empty">별표한 카드가 없습니다.</li>';return}
+  $("list").innerHTML=list().map((i,n)=>{const c=CARDS[i];
+    const q=c.qa?rb(c.q):`<b>${rb(c.type.split(" ")[0])}</b> · ${c.sx} <span class="meta">(${rb(c.tg)})</span>`;
+    const a=c.qa?rb(c.a.replace(/<br>/g," ")):c.rx.map(r=>c.hl?`<mark>${rb(r[0])}</mark>`:rb(r[0])).join(" / ");
+    const m=`<div class="rm-wrap mbox"><button class="mrev" type="button">암기법 보기</button><textarea class="rm-in" data-k="${c.k}" rows="2" aria-label="${n+1}번 암기법 메모" placeholder="암기법 메모">${esc(memos[c.k]||"")}</textarea><span class="memo-state"></span></div>`;
+    return `<li class="row" data-p="${n}"><span class="n">${n+1}<button class="rstar" type="button" data-k="${c.k}" aria-pressed="${stars.has(c.k)}" aria-label="별표">${stars.has(c.k)?"★":"☆"}</button></span><span class="meta">${c.cc} · ${c.qa?rb(c.tag):"처방"}</span><div class="rq">${q}</div><div class="ra${hide?" hid":""}">${a}</div>${m}</li>`}).join("");
+}
+$("list").addEventListener("click",e=>{
+  const st=e.target.closest(".rstar"); if(st){toggleStar(st.dataset.k);renderList();return}
+  const ra=e.target.closest(".ra"); if(ra&&$("hide-ans").checked){ra.classList.toggle("hid")}
+});
+$("hide-ans").addEventListener("change",renderList);
+const scrollMem={};
+function setMode(m){scrollMem[mode+"|"+filter]=window.scrollY;mode=m;$("cardview").style.display=m==="card"?"flex":"none";$("listview").hidden=m!=="list";$("tableview").hidden=m!=="table";$("quizview").hidden=m!=="quiz";$("explview").hidden=m!=="expl";
+  document.body.classList.toggle("tmode",m==="table"||m==="quiz"||m==="expl");
+  ["card","list","table","quiz","expl"].forEach(x=>$("m-"+x).setAttribute("aria-pressed",m===x));
+  if(m==="list")renderList(); if(m==="table")renderTables(); if(m==="quiz")renderQuiz(); if(m==="expl")renderExpl();
+  const y=scrollMem[m+"|"+filter]||0; requestAnimationFrame(()=>window.scrollTo(0,y))}
+$("m-table").addEventListener("click",()=>setMode("table"));
+$("star").addEventListener("click",()=>{const c=CARDS[list()[pos]];toggleStar(c.k);
+  if(starOnly&&!stars.has(c.k)){render()}else{$("star").textContent=stars.has(c.k)?"★":"☆";$("star").setAttribute("aria-pressed",stars.has(c.k))}});
+$("f-star").addEventListener("click",()=>{starOnly=!starOnly;$("f-star").setAttribute("aria-pressed",starOnly);pos=0;render()});
+$("m-card").addEventListener("click",()=>setMode("card"));
+$("m-list").addEventListener("click",()=>setMode("list"));
+
+function setMemoView(v){document.body.classList.toggle("memo-tap",v==="tap");
+  $("v-show").setAttribute("aria-pressed",v!=="tap");$("v-tap").setAttribute("aria-pressed",v==="tap");
+  document.querySelectorAll(".mbox.open").forEach(x=>x.classList.remove("open"));
+  try{localStorage.setItem("soa-memoview",v)}catch(e){}}
+$("v-show").addEventListener("click",()=>setMemoView("show"));
+$("v-tap").addEventListener("click",()=>setMemoView("tap"));
+document.addEventListener("click",e=>{const b=e.target.closest(".mrev");if(b){b.parentElement.classList.add("open");const t=b.parentElement.querySelector("textarea");t&&t.focus({preventScroll:true})}});
+try{if(localStorage.getItem("soa-memoview")==="tap")setMemoView("tap")}catch(e){}
+$("export").addEventListener("click",()=>{
+  const data={memos:Object.fromEntries(Object.entries(memos).filter(([k,v])=>v)),stars:[...stars]};
+  const txt="[소아과학 플래시카드 메모]\n"+JSON.stringify(data);
+  const box=$("export-box"); box.value=txt; $("export-wrap").hidden=false;
+  const done=m=>{$("export-msg").textContent=m};
+  try{navigator.clipboard.writeText(txt).then(()=>done("복사했습니다. 대화창에 붙여넣어 주세요."),()=>{box.focus();box.select();done("자동 복사가 안 돼서 아래 글을 전체 선택해 두었습니다. 복사해서 붙여넣어 주세요.")})}
+  catch(e){box.focus();box.select();done("아래 글을 복사해서 붙여넣어 주세요.")}
+});
+const TABLES=[];
+
+const HEARTS=[];
+let tfilter="all";
+const stripT=x=>String(x).replace(/<[^>]+>/g,"");
+function hasRed(t){return /class="red"/.test(JSON.stringify(t).replace(/\\"/g,'"'))}
+function starredFor(t,r){const W=QUIZ[filter]||[];const out=[];
+  W.forEach((q,i)=>{if(!stars.has(q.id)||!q.rel)return;
+    if(q.rel.some(x=>{const k=x.indexOf("|");return stripT(t.title)===x.slice(0,k)&&stripT(r[0]).includes(stripT(x.slice(k+1)))}))out.push([q.id,i+1])});
+  return out}
+function heartify(c){c=String(c);if(c.includes("♥"))return c.replace(/♥+/g,m=>`<span class="hrt">${m}</span>`);
+  for(const [g,term,n] of HEARTS){if(g!==filter)continue;const i=c.indexOf(term);if(i<0)continue;const j=i+term.length;c=c.slice(0,j)+`<span class="hrt">${"♥".repeat(n)}</span>`+c.slice(j)}
+  return c}
+function hasHeart(t){return t.rows.some(r=>r.some(c=>heartify(c).includes('class="hrt"')))||String(t.note||"").includes("♥")}
+function renderTables(){
+  const ro=$("red-only").checked;
+  const T=TABLES.filter(t=>t.g===filter&&(!ro||hasRed(t))&&(!$("heart-only").checked||hasHeart(t)));
+  const hide=$("hide-cells").checked; $("tables").classList.toggle("hiding-cells",hide);
+  $("t-jump").innerHTML='<option value="">표 바로가기</option>'+T.map((t,i)=>`<option value="tb${TABLES.indexOf(t)}">${t.title}</option>`).join("");
+  if(!T.length){$("tables").innerHTML='<p class="empty">빨간 글씨가 들어간 표가 없습니다.</p>';return}
+  $("tables").innerHTML=T.map(t=>`<section class="tblock" id="tb${TABLES.indexOf(t)}"><h3>${rb(t.title)}${hasRed(t)?'<span class="rbadge">빨간 글씨</span>':''}${hasHeart(t)?'<span class="rbadge hb">♥ 기출</span>':''}</h3>${t.note?`<p class="tnote">${rb(heartify(t.note))}</p>`:""}<div class="tscroll"><table class="ctable" style="min-width:${Math.max(560,t.head.length*125)}px"><thead><tr>${t.head.map(h=>`<th>${rb(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>{const sq=starredFor(t,r);return `<tr${sq.length?' class="gold"':''}><th>${rb(heartify(r[0]))}${sq.length?'<br>'+sq.map(([id,n])=>`<button class="tq" type="button" data-q="${id}">★ ${n}번</button>`).join(""):""}</th>${r.slice(1).map(c=>`<td${hide?' class="hid"':''}>${rb(heartify(c))}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></section>`).join("");
+}
+$("tables").addEventListener("click",e=>{const tq=e.target.closest(".tq");if(tq){goQuiz(tq.dataset.q);return}const td=e.target.closest("td");if(td&&$("hide-cells").checked)td.classList.toggle("hid")});
+$("hide-cells").addEventListener("change",renderTables);
+$("red-only").addEventListener("change",renderTables);
+$("heart-only").addEventListener("change",renderTables);
+$("t-jump").addEventListener("change",e=>{const el=document.getElementById(e.target.value);if(el)el.scrollIntoView({behavior:"smooth"});e.target.value=""});
+function render(){
+  const L=list(); if(pos>=L.length)pos=0;
+  const none=!L.length; $("empty").hidden=!none; $("card").hidden=none; $("star").hidden=none;
+  document.querySelector(".memo.mbox").hidden=none;
+  if(none){$("count").textContent="0 / 0"; if(mode==="list")renderList(); return}
+  const c=CARDS[L[pos]];
+  $("star").textContent=stars.has(c.k)?"★":"☆"; $("star").setAttribute("aria-pressed",stars.has(c.k));
+  curKey=c.k; $("memo").value=memos[c.k]||""; setState(""); document.querySelector(".memo.mbox").classList.remove("open");
+  if(mode==="list") renderList();
+  card.style.transition="none"; card.classList.remove("flipped"); void card.offsetWidth; requestAnimationFrame(()=>{card.style.transition=""});
+  $("count").textContent=(pos+1)+" / "+L.length;
+  if(c.qa){
+    $("front").innerHTML=`
+      <span class="label">${c.cc}</span>
+      <span class="tagpill">${c.tag}</span>
+      <p class="q">${rb(c.q)}</p>
+      <span class="hint">탭해서 답 보기</span>`;
+    $("back").innerHTML=`
+      <span class="type">${c.cc} · ${rb(c.tag)}</span>
+      <div class="rx-item"><span class="rx-han">${c.ak?c.a:rb(c.a)}</span>${c.ak?`<span class="rx-kor">${c.ak}</span>`:""}</div>
+      ${c.note?`<div class="extra"><div>${rb(c.note)}</div></div>`:""}`;
+    return;
+  }
+  $("front").innerHTML=`
+    <span class="label">주소증</span>
+    <h2 class="complaint">${c.cc}<small>${c.han?rb(c.han):""}</small></h2>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span class="label">임상증상</span>
+      <p class="sx">${rb(c.sx)}</p>
+    </div>
+    ${c.tg?`<div class="tongue">${rb(c.tg)}</div>`:""}
+    <span class="hint">탭해서 처방 보기</span>`;
+  $("back").innerHTML=`
+    <span class="type">${c.cc} · ${c.hl?"<mark>":""}${c.bt?"<span class=\"blue\">":""}${rb(c.type.split(" (")[0])}${c.bt?"</span>":""}${c.hl?"</mark>":""}</span>
+    <div class="rx${c.rx.length>=3?" many":""}">
+      ${c.rx.map((r,i)=>`${i?'<span class="rx-or">또는</span>':''}<div class="rx-item"><span class="rx-han">${c.hl?`<mark>${r[0]}</mark>`:c.rd?`<span class="red">${r[0]}</span>`:r[0]}</span><span class="rx-kor">${r[1]}</span></div>`).join("")}
+    </div>
+    ${c.tx||c.note?`<div class="extra">${c.tx?`<div><b>치법</b> ${rb(c.tx)}</div>`:""}${c.note?`<div>${rb(c.note)}</div>`:""}</div>`:""}`;
+}
+function flip(){card.classList.toggle("flipped")}
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("next").addEventListener("click",()=>{pos=(pos+1)%list().length;render()});
+$("prev").addEventListener("click",()=>{const n=list().length;pos=(pos-1+n)%n;render()});
+$("shuffle").addEventListener("click",()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;render()});
+$("reset").addEventListener("click",()=>{order=CARDS.map((_,i)=>i);pos=0;render()});
+document.querySelectorAll(".wkc").forEach(b=>b.addEventListener("click",()=>{
+  scrollMem[mode+"|"+filter]=window.scrollY;
+  filter=b.dataset.f;pos=0;
+  document.querySelectorAll(".wkc").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render(); if(mode==="table")renderTables(); if(mode==="quiz")renderQuiz(); if(mode==="expl")renderExpl();
+  if(mode!=="card"){const y=scrollMem[mode+"|"+filter]||0;requestAnimationFrame(()=>window.scrollTo(0,y))}
+}));
+document.addEventListener("keydown",e=>{
+  const t=e.target; if(t&&(t.closest("textarea,input,select,[contenteditable]")))return;
+  if(mode!=="card")return;
+  if(e.key==="ArrowRight")$("next").click();
+  else if(e.key==="ArrowLeft")$("prev").click();
+  else if(e.key===" "&&e.target===document.body){e.preventDefault();flip()}
+});
+
+/* ---- 문제 / 해설 ---- */
+const NUM=["①","②","③","④","⑤"];
+function saveQuiz(){try{localStorage.setItem("soa-quiz",JSON.stringify(quizState))}catch(e){}
+  clearTimeout(quizTimer);quizTimer=setTimeout(()=>{if(memoCol)memoCol.doc("_quiz").set({data:JSON.stringify(quizState)}).catch(()=>{})},800)}
+function qListW(so){return (QUIZ[filter]||[]).map((q,i)=>[q,i+1]).filter(([q])=>!so||stars.has(q.id))}
+function exLine(q,j){const [ox,why]=q.e[j].split("|");return `<span class="ex"><span class="ox ${ox==="O"?"o":"x"}">${ox}</span>${rb(why||"")} <span>(p.${q.p})</span></span>`}
+function qHead(q,n){return `<div class="qh"><span class="qn">${n}</span><span class="qs">${rb(q.s)}</span><span>p.${q.p}</span>${q.g?'<span class="badge gi">기출</span>':''}${q.r?'<span class="badge rd">빨간 글씨</span>':''}${q.t==="m"?'<span class="badge mu">모두 고르기</span>':''}<button class="qstar" type="button" data-q="${q.id}" aria-pressed="${stars.has(q.id)}" aria-label="별표">${stars.has(q.id)?"★":"☆"}</button></div>${q.c?`<div class="qcase"><b>증례</b>${rb(q.c)}</div>`:""}<p class="qq">${rb(q.q)}</p>`}
+function qMemo(q,n){return `<div class="qmemo"><textarea class="qm-in" data-q="${q.id}" rows="2" aria-label="${n}번 메모" placeholder="메모 (링크 받은 사람도 볼 수 있음)">${esc(qmemos[q.id]||"")}</textarea><span class="memo-state"></span></div>`}
+function sameSet(a,b){return a.length===b.length&&a.every(x=>b.includes(x))}
+function qCard(q,n){const st=quizState[q.id]||{s:[]};const g=!!st.g;const sel=st.s||[];
+  const opts=q.o.map((o,j)=>{let cls="";if(g){if(q.a.includes(j))cls="ok";else if(sel.includes(j))cls="bad"}
+    return `<li><button class="opt ${cls}" type="button" data-q="${q.id}" data-j="${j}" aria-pressed="${sel.includes(j)}"><span class="on">${NUM[j]}</span><span>${rb(o)}${g?exLine(q,j):""}</span></button></li>`}).join("");
+  const right=g&&sameSet(sel,q.a);
+  return `<article class="qz${g?" graded":""}" id="qa-${q.id}">${qHead(q,n)}<ol class="opts">${opts}</ol>${g?`<p class="qres ${right?"right":"wrong"}">${right?"정답입니다":"오답 · 정답 "+q.a.map(x=>NUM[x]).join(" ")}</p>`:""}<div class="qact">${g?`<button class="btn" type="button" data-retry="${q.id}">다시 풀기</button>`:`<button class="btn primary" type="button" data-grade="${q.id}">채점</button>`}</div>${qMemo(q,n)}</article>`}
+function qProg(){const W=QUIZ[filter]||[];let d=0,r=0;W.forEach(q=>{const st=quizState[q.id];if(st&&st.g){d++;if(sameSet(st.s||[],q.a))r++}});return `${filter}주차 ${W.length}문항 · 채점 ${d} · 정답 ${r}`}
+function renderQuiz(){const L=qListW(qStarOnly);$("q-prog").textContent=qProg();
+  $("quiz").innerHTML=L.length?L.map(([q,n])=>qCard(q,n)).join(""):'<p class="empty">별표한 문제가 없습니다.</p>'}
+function renderExpl(){const so=$("e-star").getAttribute("aria-pressed")==="true";const L=qListW(so);$("e-prog").textContent=`${filter}주차 ${(QUIZ[filter]||[]).length}문항 · 정답과 선지별 해설`;
+  $("expl").innerHTML=L.length?L.map(([q,n])=>`<article class="qz graded" id="ex-${q.id}">${qHead(q,n)}<p class="ans-line">정답 ${q.a.map(x=>NUM[x]).join(" ")}</p><ol class="opts">${q.o.map((o,j)=>`<li><div class="opt ${q.a.includes(j)?"ok":""}"><span class="on">${NUM[j]}</span><span>${rb(o)}${exLine(q,j)}</span></div></li>`).join("")}</ol>${qMemo(q,n)}</article>`).join(""):'<p class="empty">별표한 문제가 없습니다.</p>'}
+function findQ(id){for(const w in QUIZ){const q=QUIZ[w].find(x=>x.id===id);if(q)return q}}
+function onQuizClick(e){
+  const sb=e.target.closest(".qstar");if(sb){toggleStar(sb.dataset.q);const on=stars.has(sb.dataset.q);sb.textContent=on?"★":"☆";sb.setAttribute("aria-pressed",on);return}
+  const ob=e.target.closest("button.opt");if(ob&&!ob.closest(".graded")){const q=findQ(ob.dataset.q),j=+ob.dataset.j;const st=quizState[q.id]||(quizState[q.id]={s:[]});
+    if(q.t==="m"){st.s=st.s.includes(j)?st.s.filter(x=>x!==j):[...st.s,j]}else{st.s=st.s.includes(j)?[]:[j]}
+    saveQuiz();ob.closest(".opts").querySelectorAll("button.opt").forEach(b=>b.setAttribute("aria-pressed",st.s.includes(+b.dataset.j)));return}
+  const gb=e.target.closest("[data-grade]");if(gb){const q=findQ(gb.dataset.grade);const st=quizState[q.id]||(quizState[q.id]={s:[]});st.g=1;saveQuiz();
+    const n=[...(QUIZ[filter]||[])].findIndex(x=>x.id===q.id)+1;const art=$("qa-"+q.id);art.outerHTML=qCard(q,n);$("q-prog").textContent=qProg();return}
+  const rb_=e.target.closest("[data-retry]");if(rb_){const q=findQ(rb_.dataset.retry);quizState[q.id]={s:[]};saveQuiz();const n=(QUIZ[filter]||[]).findIndex(x=>x.id===q.id)+1;$("qa-"+q.id).outerHTML=qCard(q,n);$("q-prog").textContent=qProg();return}
+}
+$("quiz").addEventListener("click",onQuizClick);$("expl").addEventListener("click",onQuizClick);
+function onQMemo(e){const t=e.target.closest(".qm-in");if(!t)return;const id=t.dataset.q,st=t.nextElementSibling,v=t.value;
+  qmemos[id]=v;try{localStorage.setItem("soa-qmemos",JSON.stringify(qmemos))}catch(err){}
+  st.textContent="저장 중…";clearTimeout(timers["q:"+id]);
+  timers["q:"+id]=setTimeout(async()=>{if(qmCol){try{await qmCol.doc(id).set({text:v});st.textContent="저장됨"}catch(err){st.textContent="이 기기에만 저장됨"}}else st.textContent="이 기기에만 저장됨";delete timers["q:"+id]},700)}
+$("quiz").addEventListener("input",onQMemo);$("expl").addEventListener("input",onQMemo);
+$("q-star").addEventListener("click",()=>{qStarOnly=!qStarOnly;$("q-star").setAttribute("aria-pressed",qStarOnly);renderQuiz()});
+$("e-star").addEventListener("click",()=>{const b=$("e-star");b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");renderExpl()});
+let resetArm=null;
+$("q-reset").addEventListener("click",()=>{const b=$("q-reset");
+  if(!resetArm){b.textContent="한 번 더 누르면 초기화";resetArm=setTimeout(()=>{resetArm=null;b.textContent="이 주차 초기화"},3000);return}
+  clearTimeout(resetArm);resetArm=null;b.textContent="이 주차 초기화";(QUIZ[filter]||[]).forEach(q=>delete quizState[q.id]);saveQuiz();renderQuiz()});
+function goQuiz(id){const w=id.slice(1,id.indexOf("-"));if(w!==filter){document.querySelector(`.wkc[data-f="${w}"]`).click()}
+  if(qStarOnly&&!stars.has(id)){qStarOnly=false;$("q-star").setAttribute("aria-pressed",false)}
+  setMode("quiz");setTimeout(()=>{const el=$("qa-"+id);if(el){el.scrollIntoView({block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}},60)}
+$("m-quiz").addEventListener("click",()=>setMode("quiz"));
+$("m-expl").addEventListener("click",()=>setMode("expl"));
+
+render();
+</script>
+
+
+<!-- 메모 백업: 이 브라우저에만 저장된 메모·별표를 파일로 옮기기 -->
+<div id="mbk" style="position:fixed;left:12px;bottom:12px;z-index:9999;font:14px/1.4 'Noto Sans KR',sans-serif;color:CanvasText">
+<button id="mbk-open" type="button" style="border:1px solid #8888;background:Canvas;color:CanvasText;border-radius:999px;padding:7px 13px;font:inherit;cursor:pointer;opacity:.85">메모 백업</button>
+<div id="mbk-p" hidden style="margin-top:8px;width:min(330px,calc(100vw - 24px));background:Canvas;color:CanvasText;border:1px solid #8888;border-radius:14px;padding:12px;box-shadow:0 6px 24px #0003">
+<div style="font-weight:700;margin-bottom:4px">메모 가져오기 / 내보내기</div>
+<div style="font-size:12.5px;opacity:.75;margin-bottom:8px">메모와 별표는 이 브라우저에만 저장돼요. 백업 파일을 고르거나 백업 글을 붙여넣으면 이 페이지에 들어가요.</div>
+<input id="mbk-file" type="file" accept=".json,.txt,application/json,text/plain" style="width:100%;margin-bottom:8px">
+<textarea id="mbk-ta" rows="4" placeholder="백업 글 붙여넣기" style="width:100%;box-sizing:border-box;border:1px solid #8888;border-radius:10px;padding:8px;background:Canvas;color:CanvasText;font:12px/1.4 ui-monospace,monospace"></textarea>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+<button id="mbk-imp" type="button" style="flex:1;border:1px solid #8888;background:Canvas;color:CanvasText;border-radius:10px;padding:7px;font:inherit;cursor:pointer">붙여넣은 글 가져오기</button>
+<button id="mbk-exp" type="button" style="flex:1;border:1px solid #8888;background:Canvas;color:CanvasText;border-radius:10px;padding:7px;font:inherit;cursor:pointer">이 브라우저 메모 내보내기</button>
+</div>
+<div id="mbk-msg" style="font-size:12.5px;margin-top:8px;min-height:1em"></div>
+</div></div>
+<script>
+(function(){
+const C={page:"soa",memos:"soa-memos",stars:"soa-stars",q:"soa-qmemos"};
+const $=id=>document.getElementById(id), msg=t=>{$("mbk-msg").textContent=t};
+function get(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
+function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function union(k,arr){if(!k||!Array.isArray(arr))return;const s=new Set(get(k)||[]);arr.forEach(x=>s.add(x));put(k,[...s])}
+function exp(){const o={kind:"exam-memo-backup",page:C.page,saved:new Date().toISOString(),memos:get(C.memos)||{},stars:get(C.stars)||[]};
+  if(C.q)o.qmemos=get(C.q)||{}; if(C.wrong)o.wrong=get(C.wrong)||[]; return o}
+function imp(txt){const i=txt.indexOf("{");if(i<0)throw new Error("백업 글을 찾지 못했어요");
+  const o=JSON.parse(txt.slice(i));
+  if(o.page&&o.page!==C.page)throw new Error("다른 과목 백업이에요 ("+o.page+")");
+  let m=get(C.memos);if(!m||typeof m!=="object")m=C.base?C.base():{};let n=0;
+  for(const k in (o.memos||{})){m[k]=o.memos[k];n++} put(C.memos,m);
+  if(C.q&&o.qmemos){const q=get(C.q)||{};for(const k in o.qmemos){q[k]=o.qmemos[k];n++}put(C.q,q)}
+  union(C.stars,o.stars); union(C.wrong,o.wrong); return n}
+function run(txt){try{const n=imp(txt);msg("메모 "+n+"개를 넣었어요. 페이지를 다시 불러올게요.");setTimeout(()=>location.reload(),900)}catch(e){msg("가져오지 못했어요: "+(e&&e.message||e))}}
+$("mbk-open").onclick=()=>{$("mbk-p").hidden=!$("mbk-p").hidden};
+$("mbk-file").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>run(String(r.result));r.readAsText(f)};
+$("mbk-imp").onclick=()=>run($("mbk-ta").value);
+$("mbk-exp").onclick=()=>{const t=JSON.stringify(exp());$("mbk-ta").value=t;
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=C.page+"-memo-backup.json";document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  try{navigator.clipboard.writeText(t).then(()=>msg("파일로 저장하고 복사도 했어요."),()=>msg("파일로 저장했어요. 위 글을 복사해도 돼요."))}catch(e){msg("위 글을 복사해 두세요.")}};
+})();
+</script>
+<script src="../nav.js" defer></script>
+</body></html>
