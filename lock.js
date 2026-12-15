@@ -4,7 +4,7 @@
     'sangwa': '2026-12-14T09:30', 'sangwa-final': '2026-12-14T09:30',
     'buingwa': '2026-12-14T09:30', 'buingwa-final': '2026-12-14T09:30',
     'pibu': '2026-12-14T11:00', 'gangye-final': '2026-12-15T09:30',
-    'chuna-final': '2026-12-15T11:00', 'chuna-quiz': '2026-12-15T11:00', 'singye-final': '2026-12-16T11:00', 'pyegye-final': '2026-12-17T09:30', 'chimgu': '2026-12-18T09:30'
+    'chuna-final': '2026-12-15T11:00', 'chuna-quiz': '2026-12-15T11:00', 'singye-final': '2026-12-16T11:00', 'pyegye-final': '2026-12-17T09:30', 'yakchim-final': '2026-12-17T11:00', 'chimgu': '2026-12-18T09:30', 'simgye-final': '2026-12-21T09:30'
   };
   var HASH = 'ae5ce162888ee3ebe974976cac5ab94a3f55049f8515884883d579fb3fa378d2', KEY = 'final32-unlock';
   var m = location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/);
