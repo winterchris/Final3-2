@@ -3429,5 +3429,18 @@ $("mbk-exp").onclick=()=>{const t=JSON.stringify(exp());$("mbk-ta").value=t;
   try{navigator.clipboard.writeText(t).then(()=>msg("파일로 저장하고 복사도 했어요."),()=>msg("파일로 저장했어요. 위 글을 복사해도 돼요."))}catch(e){msg("위 글을 복사해 두세요.")}};
 })();
 </script>
+<script>
+/* 메모 칸이 쓴 만큼 세로로 늘어나게 */
+(function(){
+  function fit(t){if(!t||t.tagName!=="TEXTAREA"||t.offsetParent===null)return;t.style.overflowY="hidden";t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"}
+  function all(){document.querySelectorAll("#memo,.rm-in,.tm-in").forEach(fit)}
+  let q=0;function later(){if(q)return;q=requestAnimationFrame(()=>{q=0;all()})}
+  document.addEventListener("input",e=>fit(e.target),true);
+  document.addEventListener("click",()=>setTimeout(all,0),true);
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class","style"]});
+  window.addEventListener("resize",later);
+  setTimeout(all,300);setTimeout(all,1500);
+})();
+</script>
 <script src="../nav.js" defer></script>
 </body></html>
