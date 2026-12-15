@@ -8,7 +8,12 @@
   function save() {
     try { localStorage.setItem(key, String(Math.round(window.scrollY))); } catch (e) {}
   }
+  var userMoved = false;
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true });
+  });
   function restore() {
+    if (userMoved) return;
     var y = 0;
     try { y = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {}
     if (y > 0) window.scrollTo(0, y);

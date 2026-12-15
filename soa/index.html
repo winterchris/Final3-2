@@ -3432,16 +3432,18 @@ $("mbk-exp").onclick=()=>{const t=JSON.stringify(exp());$("mbk-ta").value=t;
 })();
 </script>
 <script>
-/* 메모 칸이 쓴 만큼 세로로 늘어나게 */
+/* 메모 칸이 쓴 만큼 세로로 늘어나게 (스크롤 위치는 건드리지 않음) */
 (function(){
-  function fit(t){if(!t||t.tagName!=="TEXTAREA"||t.offsetParent===null)return;t.style.overflowY="hidden";t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"}
+  function fit(t){if(!t||t.tagName!=="TEXTAREA"||t.offsetParent===null)return;
+    const y=window.scrollY, old=t.style.height;
+    t.style.overflowY="hidden";t.style.height="auto";const h=(t.scrollHeight+2)+"px";t.style.height=h;
+    if(window.scrollY!==y)window.scrollTo(0,y)}
   function all(){document.querySelectorAll("#memo,.rm-in,.tm-in").forEach(fit)}
   let q=0;function later(){if(q)return;q=requestAnimationFrame(()=>{q=0;all()})}
   document.addEventListener("input",e=>fit(e.target),true);
-  document.addEventListener("click",()=>setTimeout(all,0),true);
-  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class","style"]});
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   window.addEventListener("resize",later);
-  setTimeout(all,300);setTimeout(all,1500);
+  setTimeout(all,300);
 })();
 </script>
 <script>
@@ -3451,20 +3453,22 @@ $("mbk-exp").onclick=()=>{const t=JSON.stringify(exp());$("mbk-ta").value=t;
   function save(){try{const L=list();const c=L.length?CARDS[L[pos]]:null;
     localStorage.setItem(KEY,JSON.stringify({f:filter,m:mode,k:c?c.k:null,y:Math.round(window.scrollY)}))}catch(e){}}
   let st=null;try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  let restoring=false;
   if(st){
     const chip=document.querySelector(`.wkc[data-f="${st.f}"]`);
     if(chip&&st.f!==filter)chip.click();
     if(st.k){const L=list();const i=L.findIndex(n=>CARDS[n].k===st.k);if(i>=0){pos=i;render()}}
-    if(st.m&&st.m!=="card"&&document.getElementById("m-"+st.m)&&!document.getElementById("m-"+st.m).hidden)setMode(st.m);
-    const go=()=>window.scrollTo(0,st.y||0);
-    setTimeout(go,350);setTimeout(go,900);
+    const mb=document.getElementById("m-"+st.m);
+    if(st.m&&st.m!=="card"&&mb&&!mb.hidden)setMode(st.m);
+    restoring=true;
+    const stop=()=>{restoring=false};
+    ["touchstart","wheel","keydown","mousedown"].forEach(ev=>window.addEventListener(ev,stop,{once:true,passive:true}));
+    setTimeout(()=>{if(restoring)window.scrollTo(0,st.y||0);restoring=false},400);
   }
-  let t=0;window.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(save,250)},{passive:true});
+  let t=0;window.addEventListener("scroll",()=>{if(restoring)return;clearTimeout(t);t=setTimeout(save,300)},{passive:true});
   document.addEventListener("click",()=>setTimeout(save,50),true);
-  document.addEventListener("keydown",()=>setTimeout(save,50),true);
   window.addEventListener("pagehide",save);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
-  ["touchend"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(save,300),{passive:true}));
 })();
 </script>
 <script src="../nav.js" defer></script>
