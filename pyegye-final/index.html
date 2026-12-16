@@ -629,10 +629,19 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
   var cards = [];
   /* 파트(단원 기출 묶음) 끝: 이 파트 다시 풀기 — 지금 보이는 문제만, 별표·메모는 유지 */
   function partBar(list) {
-    var pb = el('div', 'gq-part-end', '<button type="button" class="gq-btn" data-pr="all">↺ 이 파트 다시 풀기</button><button type="button" class="gq-btn ghost" data-pr="wrong">✗ 틀린 문제만 다시 풀기</button>');
+    var pb = el('div', 'gq-part-end', '<button type="button" class="gq-btn" data-pr="all">↺ 이 파트 다시 풀기</button><button type="button" class="gq-btn ghost" data-pr="wrong">✗ 틀린 문제만 다시 풀기</button><button type="button" class="gq-btn ghost" data-pr="shuf">🔀 순서 섞기</button><button type="button" class="gq-btn ghost" data-pr="orig" style="display:none">↩ 원래 순서</button>');
+    var orig = [].slice.call(list.children);
     list.parentNode.insertBefore(pb, list.nextSibling);
     pb.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.pr === 'shuf' || b.dataset.pr === 'orig') {
+        var arr = orig.slice();
+        if (b.dataset.pr === 'shuf') for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+        arr.forEach(function (c) { list.appendChild(c); });
+        pb.querySelector('[data-pr=orig]').style.display = b.dataset.pr === 'shuf' ? '' : 'none';
+        var f = list.querySelector('.gq-card:not(.gq-hide)'); if (f) f.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        return;
+      }
       var cs = [].filter.call(list.querySelectorAll('.gq-card'), function (c) { return !c.classList.contains('gq-hide'); });
       if (b.dataset.pr === 'wrong') cs = cs.filter(function (c) { return (S.q[c.dataset.uid] || {}).r === false; });
       if (!cs.length) { alert(b.dataset.pr === 'wrong' ? '이 파트에 틀린 문제가 없어요.' : '이 파트에 다시 풀 문제가 없어요.'); return; }
