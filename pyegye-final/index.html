@@ -366,7 +366,7 @@ body.exam-only-mode.bj-mode .sec-card.no-bj { display:block !important; }
 
 ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter-spacing:0}
 </style>
-<style>.gq-co-l{font-size:.85em;font-weight:700;opacity:.7;margin-right:2px;align-self:center}.gq-slot.gq-hide{display:none!important}.gq-part-end{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px;padding:12px;border:1px dashed #b8c2d6;border-radius:12px;background:#f6f8fc}body.gq-paper-on main .sec-card:not(#gq-paper){display:none!important}body.gq-paper-on .gq-chips{display:none}.gq-paper-sel{font:inherit;font-size:.9em;padding:6px 10px;border:1px solid #c9d2e3;border-radius:999px;background:#fff;max-width:100%}#gq-paper .sec-head{align-items:center;gap:10px}</style>
+<style>.gq-co-l{font-size:.85em;font-weight:700;opacity:.7;margin-right:2px;align-self:center}.gq-slot.gq-hide{display:none!important}.gq-part-end{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px;padding:12px;border:1px dashed #b8c2d6;border-radius:12px;background:#f6f8fc}body.gq-paper-on main .sec-card:not(#gq-paper){display:none!important}body.gq-paper-on .gq-chips{display:none}.gq-paper-sel{font:inherit;font-size:.9em;padding:6px 10px;border:1px solid #c9d2e3;border-radius:999px;background:#fff;max-width:100%}#gq-paper .sec-head{align-items:center;gap:10px}.gq-peek{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}.gq-peek.on{display:flex}.gq-peek-in{background:#f8fafc;border-radius:16px;width:100%;max-width:860px;max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}.gq-peek-top{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:10px 12px;background:#1e3a8a;border-radius:16px 16px 0 0}.gq-peek-t{flex:1;color:#fff;font-weight:800;font-size:.95em}.gq-peek-body{padding:12px}.gq-peek-body .gq-card{margin:0}body.gq-peek-open{overflow:hidden}</style>
 </head>
 <body>
 <header class="hero"><div class="hero-inner">
@@ -599,7 +599,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
       if (t.classList.contains('gq-show')) { open(c, !c.classList.contains('open')); return; }
       if (t.classList.contains('gq-memo-btn')) { c.classList.toggle('memo-open'); if (c.classList.contains('memo-open')) c.querySelector('textarea').focus(); return; }
       if (t.classList.contains('gq-retry')) { delete s.sel; delete s.r; delete s.txt; clean(s); save(); var inp = c.querySelector('.gq-subj input'); if (inp) inp.value = ''; open(c, false); paint(c); stats(); return; }
-      if (t.dataset.go) { go(t.dataset.go); }
+      if (t.dataset.go) { peek(t.dataset.go); }
     });
     var inp = c.querySelector('.gq-subj input');
     if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submitSubj(c); } });
@@ -626,6 +626,43 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     c.scrollIntoView({ block: 'center', behavior: 'smooth' });
     c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
   }
+
+  /* 같은 주제 기출: 학번 선택·필터와 상관없이 창으로 띄워 보고, ← 돌아가기로 원래 자리로 */
+  var PK = [], pkBox = null;
+  function pkBuild() {
+    pkBox = el('div', 'gq-peek', '<div class="gq-peek-in"><div class="gq-peek-top"><button type="button" class="gq-btn gq-peek-back">← 돌아가기</button><span class="gq-peek-t"></span><button type="button" class="gq-btn ghost gq-peek-x">✕ 닫기</button></div><div class="gq-peek-body"></div></div>');
+    document.body.appendChild(pkBox);
+    pkBox.querySelector('.gq-peek-back').addEventListener('click', function () { pkPop(); });
+    pkBox.querySelector('.gq-peek-x').addEventListener('click', function () { while (PK.length) pkPop(); });
+    pkBox.addEventListener('click', function (e) { if (e.target === pkBox) { while (PK.length) pkPop(); } });
+  }
+  function pkShow() {
+    var top = PK[PK.length - 1];
+    [].forEach.call(pkBox.querySelector('.gq-peek-body').children, function (c) { c.style.display = 'none'; });
+    if (!top) { pkBox.classList.remove('on'); document.body.classList.remove('gq-peek-open'); return; }
+    top.c.style.display = '';
+    pkBox.querySelector('.gq-peek-t').textContent = '같은 주제 기출' + (PK.length > 1 ? ' (' + PK.length + '단계)' : '');
+    pkBox.querySelector('.gq-peek-back').textContent = PK.length > 1 ? '← 이전 문제로' : '← 돌아가기';
+    pkBox.classList.add('on'); document.body.classList.add('gq-peek-open');
+    pkBox.querySelector('.gq-peek-in').scrollTop = 0;
+  }
+  function peek(uid) {
+    var c = document.getElementById('q-' + uid); if (!c) return;
+    if (!pkBox) pkBuild();
+    for (var i = 0; i < PK.length; i++) if (PK[i].c === c) { while (PK.length > i + 1) pkPop(true); pkShow(); return; }
+    var ph = document.createComment('gq-peek'); c.parentNode.insertBefore(ph, c);
+    PK.push({ c: c, ph: ph, hid: c.classList.contains('gq-hide') });
+    c.classList.remove('gq-hide');
+    pkBox.querySelector('.gq-peek-body').appendChild(c);
+    pkShow();
+  }
+  function pkPop(quiet) {
+    var m = PK.pop(); if (!m) return;
+    m.c.style.display = '';
+    if (m.ph.parentNode) { m.ph.parentNode.insertBefore(m.c, m.ph); m.ph.parentNode.removeChild(m.ph); }
+    if (!quiet) { stats(); applyFilter(); pkShow(); }
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && PK.length) pkPop(); });
 
   /* ---------- 단원 자리에 문항 넣기 ---------- */
   var cards = [];
@@ -746,7 +783,6 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
       sl.classList.toggle('gq-hide', scopeOn() && !PAPER && !n);
     });
     [].forEach.call(document.querySelectorAll('.gq-part-end'), function (pb) { var l = pb.previousElementSibling; pb.style.display = (l && l.querySelector('.gq-card:not(.gq-hide)')) ? '' : 'none'; });
-    [].forEach.call(document.querySelectorAll('.gq-link'), function (l) { var o = byUid[l.dataset.go]; l.style.display = (o && !inCo(o)) ? 'none' : ''; });
     if (bar) {
       [].forEach.call(bar.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b.dataset.f === F); });
       [].forEach.call(bar.querySelectorAll('[data-co]'), function (b) { b.classList.toggle('on', b.dataset.co ? (!PAPER && !PRE && coOn() && CO.indexOf(b.dataset.co) >= 0) : (!PAPER && !PRE && !coOn())); });
