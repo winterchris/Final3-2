@@ -686,8 +686,12 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
   function coOn() { return CO.length > 0 && CO.length < COH.length; }
   function coTxt() { return CO.slice().sort().join('·') + '학번'; }
   /* 묶음 버튼: 본3-2 기말(전 학번) + 22학번(전 시험) */
-  var PRE = !!S.ui.pre;
-  function preQ(q) { return /^본3-2 기말/.test(q.exam || '') || q.cohort === '22'; }
+  var PRESETS = {
+    k22: { t: '3-2 기말 + 22학번', f: function (q) { return /^본3-2 기말/.test(q.exam || '') || q.cohort === '22'; } },
+    k1920: { t: '19·20학번 3-2 기말', f: function (q) { return /^본3-2 기말/.test(q.exam || '') && (q.cohort === '19' || q.cohort === '20'); } }
+  };
+  var PRE = S.ui.pre === true ? 'k22' : (PRESETS[S.ui.pre] ? S.ui.pre : '');
+  function preQ(q) { return PRESETS[PRE].f(q); }
   /* 시험지 보기: 한 시험(학번+시험)만 문항 번호 순서로 */
   var EXAMS = {}, EXK = [], PAPER = '', paperMoved = [];
   function exKey(q) { return q.cohort + '|' + String(q.exam || '').replace(/\s*주관식$/, ''); }
@@ -698,7 +702,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
   EXK.sort(function (a, b) { var x = a.split('|'), y = b.split('|'); return x[0] !== y[0] ? (x[0] < y[0] ? -1 : 1) : (EXO.indexOf(x[1]) - EXO.indexOf(y[1])) || (x[1] < y[1] ? -1 : 1); });
   var paperSet = {};
   function scopeOn() { return !!PAPER || PRE || coOn(); }
-  function scopeTxt() { return PAPER ? exName(PAPER) : PRE ? '3-2 기말 + 22학번' : coTxt(); }
+  function scopeTxt() { return PAPER ? exName(PAPER) : PRE ? PRESETS[PRE].t : coTxt(); }
   function inCo(q) { if (PAPER) return !!paperSet[q.uid]; if (PRE) return preQ(q); return !coOn() || CO.indexOf(q.cohort) >= 0; }
   function QV() { return Q.filter(inCo); }
   var bar;
@@ -746,11 +750,11 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     if (bar) {
       [].forEach.call(bar.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b.dataset.f === F); });
       [].forEach.call(bar.querySelectorAll('[data-co]'), function (b) { b.classList.toggle('on', b.dataset.co ? (!PAPER && !PRE && coOn() && CO.indexOf(b.dataset.co) >= 0) : (!PAPER && !PRE && !coOn())); });
-      var pb = bar.querySelector('[data-pre]'); if (pb) pb.classList.toggle('on', PRE && !PAPER);
+      [].forEach.call(bar.querySelectorAll('[data-pre]'), function (b) { b.classList.toggle('on', b.dataset.pre === PRE && !PAPER); });
       var ps = bar.querySelector('.gq-paper-sel'); if (ps) ps.value = PAPER;
     }
   }
-  function setPre() { PRE = !PRE; if (PRE) CO = []; S.ui.pre = PRE; S.ui.cohorts = CO.slice(); clean(S.ui); save(); stats(); applyFilter(); window.scrollTo({ top: 0 }); }
+  function setPre(k) { PRE = PRE === k ? '' : k; if (PRE) CO = []; S.ui.pre = PRE; S.ui.cohorts = CO.slice(); clean(S.ui); save(); stats(); applyFilter(); window.scrollTo({ top: 0 }); }
   function openPaper(k) {
     closePaper(true);
     if (!k || !EXAMS[k]) { closePaper(); return; }
@@ -775,7 +779,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
   }
   function setCo(c) {
     if (PAPER) closePaper(true), PAPER = '', paperSet = {}, delete S.ui.paper, document.body.classList.remove('gq-paper-on');
-    PRE = false; S.ui.pre = false;
+    PRE = ''; S.ui.pre = '';
     if (!c) CO = [];
     else { if (!coOn()) CO = []; var i = CO.indexOf(c); if (i >= 0) CO.splice(i, 1); else CO.push(c); }
     if (CO.length >= COH.length) CO = [];
@@ -796,7 +800,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
       (canStore ? '' : '<div class="gq-warn-store">이 브라우저는 저장을 막고 있어서, 닫으면 푼 기록·별표·메모가 사라집니다.</div>') +
       '<div class="gq-row"><span class="gq-stat"></span>' +
       '<button class="gq-pill" data-f="all">전체</button><button class="gq-pill" data-f="star"></button><button class="gq-pill" data-f="wrong"></button><button class="gq-pill" data-f="memo"></button><button class="gq-pill" data-f="todo"></button></div>' +
-      (COH.length > 1 ? '<div class="gq-row gq-co"><span class="gq-co-l">학번 (여러 개 선택 가능)</span><button class="gq-pill" data-co="">전체</button>' + COH.map(function (c) { return '<button class="gq-pill" data-co="' + esc(c) + '">' + esc(c) + '학번 (' + Q.filter(function (q) { return q.cohort === c; }).length + ')</button>'; }).join('') + '<button class="gq-pill" data-pre="1">🎯 3-2 기말 + 22학번 (' + Q.filter(preQ).length + ')</button></div>' : '') +
+      (COH.length > 1 ? '<div class="gq-row gq-co"><span class="gq-co-l">학번 (여러 개 선택 가능)</span><button class="gq-pill" data-co="">전체</button>' + COH.map(function (c) { return '<button class="gq-pill" data-co="' + esc(c) + '">' + esc(c) + '학번 (' + Q.filter(function (q) { return q.cohort === c; }).length + ')</button>'; }).join('') + Object.keys(PRESETS).map(function (k) { return '<button class="gq-pill" data-pre="' + k + '">🎯 ' + PRESETS[k].t + ' (' + Q.filter(PRESETS[k].f).length + ')</button>'; }).join('') + '</div>' : '') +
       '<div class="gq-row"><span class="gq-co-l">📄 시험지로 보기</span><select class="gq-paper-sel" aria-label="시험 고르기"><option value="">시험 고르기…</option>' + EXK.map(function (k) { return '<option value="' + esc(k) + '">' + esc(exName(k)) + ' (' + EXAMS[k].length + '문항)</option>'; }).join('') + '</select></div>' +
       '<div class="gq-row"><button class="gq-pill tog" data-t="examOnly">🎯 기출만 보기</button><button class="gq-pill tog" data-t="blank">🙈 형광펜 빈칸 암기</button>' +
       (hasBj ? '<button class="gq-pill tog" data-t="bj">📋 변증·증상·치료</button>' : '') +
@@ -812,7 +816,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.co != null) { setCo(b.dataset.co); return; }
-      if (b.dataset.pre) { if (PAPER) closePaper(); setPre(); return; }
+      if (b.dataset.pre) { if (PAPER) closePaper(); setPre(b.dataset.pre); return; }
       if (b.dataset.f) setFilter(b.dataset.f);
       if (b.dataset.t === 'examOnly') setTog('examOnly', 'exam-only-mode', !document.body.classList.contains('exam-only-mode'));
       if (b.dataset.t === 'blank') setTog('blank', 'blank-mode', !document.body.classList.contains('blank-mode'));
