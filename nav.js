@@ -6,30 +6,60 @@
   var key = 'navpos:' + location.pathname;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
+  /* 위치 기억: 화면 위쪽에 보이는 블록(문제 카드·문단·표 줄 등)을 기준점으로 저장 →
+     그림이 늦게 뜨거나 레이아웃이 바뀌어도 같은 곳으로 돌아옴 (픽셀 위치는 예비) */
+  var SEL = '.gq-card,.sub-head,.sec-head,figure,li,p,tr,h1,h2,h3,h4,section';
+  function blocks() { return document.querySelectorAll(SEL); }
+  function anchor() {
+    var x = Math.round(window.innerWidth / 2), y0 = Math.round(window.innerHeight * 0.3), el = null;
+    for (var y = y0; y < window.innerHeight && !el; y += 40) {
+      var hit = document.elementFromPoint(x, y);
+      if (hit && hit.closest) { el = hit.closest(SEL); if (el && getComputedStyle(el).position === 'fixed') el = null; }
+    }
+    if (!el) return null;
+    return { i: Array.prototype.indexOf.call(blocks(), el), id: el.id || '', o: Math.round(el.getBoundingClientRect().top) };
+  }
+  var restoring = true;
   function save() {
-    try { localStorage.setItem(key, String(Math.round(window.scrollY))); } catch (e) {}
+    if (restoring) return;
+    var v = { y: Math.round(window.scrollY), a: null };
+    try { v.a = anchor(); } catch (e) {}
+    try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
   }
   var userMoved = false;
   ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) {
-    window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true });
+    window.addEventListener(ev, function () { userMoved = true; restoring = false; }, { once: true, passive: true });
   });
   function restore() {
     if (userMoved) return;
-    var y = 0;
-    try { y = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {}
-    if (y > 0) window.scrollTo(0, y);
+    var v = null;
+    try { var raw = localStorage.getItem(key) || ''; v = raw.charAt(0) === '{' ? JSON.parse(raw) : { y: parseInt(raw, 10) || 0 }; } catch (e) {}
+    if (!v) return;
+    var el = null, a = v.a;
+    if (a) { el = (a.id && document.getElementById(a.id)) || (a.i >= 0 ? blocks()[a.i] : null); }
+    if (el && el.offsetParent !== null) window.scrollTo(0, Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - a.o)));
+    else if (v.y > 0) window.scrollTo(0, v.y);
   }
   var t = null;
   window.addEventListener('scroll', function () {
-    clearTimeout(t); t = setTimeout(save, 150);
+    clearTimeout(t); t = setTimeout(save, 200);
   }, { passive: true });
   window.addEventListener('pagehide', save);
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') save();
   });
-  window.addEventListener('load', function () {
-    restore(); setTimeout(restore, 300); setTimeout(restore, 1000);
-  });
+  function startRestore() {
+    restoring = true;
+    restore();
+    [100, 300, 700, 1200, 2000, 3000].forEach(function (ms) { setTimeout(restore, ms); });
+    /* 그림이 뜰 때마다 다시 맞춤 (처음 3.5초, 손대기 전까지) */
+    var onImg = function (e) { if (e.target && e.target.tagName === 'IMG') restore(); };
+    document.addEventListener('load', onImg, true);
+    setTimeout(function () { document.removeEventListener('load', onImg, true); restoring = false; }, 3500);
+  }
+  if (document.readyState === 'complete') startRestore();
+  else window.addEventListener('load', startRestore);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) restoring = false; });
 
 
   /* 내 필기(.mynote) 편집: 왼쪽 ✎ 를 누르면 고칠 수 있고, 이 기기 브라우저에 저장됨 */
