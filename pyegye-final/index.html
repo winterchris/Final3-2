@@ -654,9 +654,10 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
   var F = S.ui.filter || 'all';
   /* 학번 선택: 고른 학번 문제만 보이고 통계도 그 학번 기준 (S.ui.cohort, 빈 값 = 전체) */
   var COH = []; Q.forEach(function (q) { if (q.cohort && COH.indexOf(q.cohort) < 0) COH.push(q.cohort); }); COH.sort();
-  var CO = S.ui.cohort || '';
-  if (CO && COH.indexOf(CO) < 0) CO = '';
-  function inCo(q) { return !CO || q.cohort === CO; }
+  var CO = [].concat(S.ui.cohorts || S.ui.cohort || []).filter(function (c) { return COH.indexOf(c) >= 0; });
+  function coOn() { return CO.length > 0 && CO.length < COH.length; }
+  function coTxt() { return CO.slice().sort().join('·') + '학번'; }
+  function inCo(q) { return !coOn() || CO.indexOf(q.cohort) >= 0; }
   function QV() { return Q.filter(inCo); }
   var bar;
   function stats() {
@@ -664,7 +665,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     var QQ = QV();
     QQ.forEach(function (q) { var s = S.q[q.uid] || {}; if (s.r === true || s.r === false) { done++; if (s.r) ok++; else wrong++; } if (s.star) star++; if (s.memo) memo++; });
     if (!bar) return;
-    bar.querySelector('.gq-stat').innerHTML = '푼 문항 <b>' + done + '</b>/' + QQ.length + (CO ? ' (' + CO + '학번)' : '') + ' · 정답률 <b>' + (done ? Math.round(ok / done * 100) : 0) + '%</b>';
+    bar.querySelector('.gq-stat').innerHTML = '푼 문항 <b>' + done + '</b>/' + QQ.length + (coOn() ? ' (' + coTxt() + ')' : '') + ' · 정답률 <b>' + (done ? Math.round(ok / done * 100) : 0) + '%</b>';
     bar.querySelector('[data-f=star]').textContent = '★ 별표 ' + star;
     bar.querySelector('[data-f=wrong]').textContent = '✗ 틀린 문제 ' + wrong;
     bar.querySelector('[data-f=memo]').textContent = '📝 메모 ' + memo;
@@ -681,12 +682,12 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
   }
   function applyFilter() {
     var any = false;
-    var on = F !== 'all' || !!CO;
+    var on = F !== 'all' || coOn();
     document.body.classList.toggle('gq-filtering', F !== 'all');
-    document.body.classList.toggle('gq-co-on', !!CO);
+    document.body.classList.toggle('gq-co-on', coOn());
     cards.forEach(function (c) { var m = match(byUid[c.dataset.uid]); c.classList.toggle('gq-hide', !m); if (m) any = true; });
     [].forEach.call(document.querySelectorAll('.sec-card'), function (sec) {
-      if (F === 'all' && (!CO || sec.id !== 'sec-etc')) { sec.classList.remove('gq-hide'); return; }
+      if (F === 'all' && (!coOn() || sec.id !== 'sec-etc')) { sec.classList.remove('gq-hide'); return; }
       var has = sec.querySelector('.gq-card:not(.gq-hide)');
       sec.classList.toggle('gq-hide', !has);
     });
@@ -695,16 +696,20 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     [].forEach.call(document.querySelectorAll('.gq-slot'), function (sl) {
       var h = sl.querySelector('.gq-head'); if (!h) return;
       var n = sl.querySelectorAll('.gq-card:not(.gq-hide)').length;
-      h.textContent = '📝 이 단원 기출 (' + (CO ? CO + '학번 ' : '') + n + '문항)';
-      sl.classList.toggle('gq-hide', CO && !n);
+      h.textContent = '📝 이 단원 기출 (' + (coOn() ? coTxt() + ' ' : '') + n + '문항)';
+      sl.classList.toggle('gq-hide', coOn() && !n);
     });
     [].forEach.call(document.querySelectorAll('.gq-link'), function (l) { var o = byUid[l.dataset.go]; l.style.display = (o && !inCo(o)) ? 'none' : ''; });
     if (bar) {
       [].forEach.call(bar.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b.dataset.f === F); });
-      [].forEach.call(bar.querySelectorAll('[data-co]'), function (b) { b.classList.toggle('on', b.dataset.co === CO); });
+      [].forEach.call(bar.querySelectorAll('[data-co]'), function (b) { b.classList.toggle('on', b.dataset.co ? (coOn() && CO.indexOf(b.dataset.co) >= 0) : !coOn()); });
     }
   }
-  function setCo(c) { CO = c; S.ui.cohort = CO; clean(S.ui); save(); stats(); applyFilter(); window.scrollTo({ top: 0 }); }
+  function setCo(c) {
+    if (!c) CO = [];
+    else { if (!coOn()) CO = []; var i = CO.indexOf(c); if (i >= 0) CO.splice(i, 1); else CO.push(c); }
+    if (CO.length >= COH.length) CO = [];
+    S.ui.cohorts = CO.slice(); delete S.ui.cohort; clean(S.ui); save(); stats(); applyFilter(); window.scrollTo({ top: 0 }); }
   function setFilter(f) { F = (F === f && f !== 'all') ? 'all' : f; S.ui.filter = F; save(); applyFilter(); window.scrollTo({ top: 0 }); }
   function setTog(name, cls, on) { document.body.classList.toggle(cls, on); S.ui[name] = on; clean(S.ui); save(); var b = bar.querySelector('[data-t=' + name + ']'); if (b) b.classList.toggle('on', on); }
 
@@ -721,7 +726,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
       (canStore ? '' : '<div class="gq-warn-store">이 브라우저는 저장을 막고 있어서, 닫으면 푼 기록·별표·메모가 사라집니다.</div>') +
       '<div class="gq-row"><span class="gq-stat"></span>' +
       '<button class="gq-pill" data-f="all">전체</button><button class="gq-pill" data-f="star"></button><button class="gq-pill" data-f="wrong"></button><button class="gq-pill" data-f="memo"></button><button class="gq-pill" data-f="todo"></button></div>' +
-      (COH.length > 1 ? '<div class="gq-row gq-co"><span class="gq-co-l">학번</span><button class="gq-pill" data-co="">전체</button>' + COH.map(function (c) { return '<button class="gq-pill" data-co="' + esc(c) + '">' + esc(c) + '학번 (' + Q.filter(function (q) { return q.cohort === c; }).length + ')</button>'; }).join('') + '</div>' : '') +
+      (COH.length > 1 ? '<div class="gq-row gq-co"><span class="gq-co-l">학번 (여러 개 선택 가능)</span><button class="gq-pill" data-co="">전체</button>' + COH.map(function (c) { return '<button class="gq-pill" data-co="' + esc(c) + '">' + esc(c) + '학번 (' + Q.filter(function (q) { return q.cohort === c; }).length + ')</button>'; }).join('') + '</div>' : '') +
       '<div class="gq-row"><button class="gq-pill tog" data-t="examOnly">🎯 기출만 보기</button><button class="gq-pill tog" data-t="blank">🙈 형광펜 빈칸 암기</button>' +
       (hasBj ? '<button class="gq-pill tog" data-t="bj">📋 변증·증상·치료</button>' : '') +
       (hasPred ? '<button class="gq-pill tog" data-t="hidePred">🔮 예상 숨기기</button>' : '') +
