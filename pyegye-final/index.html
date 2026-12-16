@@ -366,7 +366,7 @@ body.exam-only-mode.bj-mode .sec-card.no-bj { display:block !important; }
 
 ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter-spacing:0}
 </style>
-<style>.gq-co-l{font-size:.85em;font-weight:700;opacity:.7;margin-right:2px;align-self:center}.gq-slot.gq-hide{display:none!important}</style>
+<style>.gq-co-l{font-size:.85em;font-weight:700;opacity:.7;margin-right:2px;align-self:center}.gq-slot.gq-hide{display:none!important}.gq-part-end{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px;padding:12px;border:1px dashed #b8c2d6;border-radius:12px;background:#f6f8fc}</style>
 </head>
 <body>
 <header class="hero"><div class="hero-inner">
@@ -627,6 +627,21 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
 
   /* ---------- 단원 자리에 문항 넣기 ---------- */
   var cards = [];
+  /* 파트(단원 기출 묶음) 끝: 이 파트 다시 풀기 — 지금 보이는 문제만, 별표·메모는 유지 */
+  function partBar(list) {
+    var pb = el('div', 'gq-part-end', '<button type="button" class="gq-btn" data-pr="all">↺ 이 파트 다시 풀기</button><button type="button" class="gq-btn ghost" data-pr="wrong">✗ 틀린 문제만 다시 풀기</button>');
+    list.parentNode.insertBefore(pb, list.nextSibling);
+    pb.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var cs = [].filter.call(list.querySelectorAll('.gq-card'), function (c) { return !c.classList.contains('gq-hide'); });
+      if (b.dataset.pr === 'wrong') cs = cs.filter(function (c) { return (S.q[c.dataset.uid] || {}).r === false; });
+      if (!cs.length) { alert(b.dataset.pr === 'wrong' ? '이 파트에 틀린 문제가 없어요.' : '이 파트에 다시 풀 문제가 없어요.'); return; }
+      if (!confirm('이 파트 ' + cs.length + '문항의 푼 기록을 지우고 다시 풀까요? 별표·메모는 남습니다.')) return;
+      cs.forEach(function (c) { var s = st(c.dataset.uid); delete s.sel; delete s.r; delete s.txt; clean(s); var inp = c.querySelector('.gq-subj input'); if (inp) inp.value = ''; open(c, false); paint(c); });
+      save(); stats(); applyFilter();
+      var first = cs[0]; if (first && !first.classList.contains('gq-hide')) first.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  }
   function mount() {
     var slots = document.querySelectorAll('.gq-slot');
     var used = {};
@@ -637,6 +652,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
       slot.appendChild(el('div', 'gq-head', '📝 이 단원 기출 (' + qs.length + '문항)'));
       var list = el('div', 'gq-list'); slot.appendChild(list);
       qs.forEach(function (q) { var c = buildCard(q); list.appendChild(c); wire(c); paint(c); cards.push(c); used[q.uid] = 1; });
+      partBar(list);
     });
     var rest = Q.filter(function (q) { return !used[q.uid]; });
     if (rest.length) {
@@ -646,6 +662,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
       main.appendChild(sec);
       var l = sec.querySelector('.gq-list');
       rest.forEach(function (q) { var c = buildCard(q); l.appendChild(c); wire(c); paint(c); cards.push(c); });
+      partBar(l);
     }
     cards.forEach(function (c) { var s = st(c.dataset.uid); if (s.r === true || s.r === false || s.txt != null) open(c, true); });
   }
@@ -699,6 +716,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
       h.textContent = '📝 이 단원 기출 (' + (coOn() ? coTxt() + ' ' : '') + n + '문항)';
       sl.classList.toggle('gq-hide', coOn() && !n);
     });
+    [].forEach.call(document.querySelectorAll('.gq-part-end'), function (pb) { var l = pb.previousElementSibling; pb.style.display = (l && l.querySelector('.gq-card:not(.gq-hide)')) ? '' : 'none'; });
     [].forEach.call(document.querySelectorAll('.gq-link'), function (l) { var o = byUid[l.dataset.go]; l.style.display = (o && !inCo(o)) ? 'none' : ''; });
     if (bar) {
       [].forEach.call(bar.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b.dataset.f === F); });
