@@ -366,7 +366,7 @@ body.exam-only-mode.bj-mode .sec-card.no-bj { display:block !important; }
 
 ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter-spacing:0}
 </style>
-<style>.gq-co-l{font-size:.85em;font-weight:700;opacity:.7;margin-right:2px;align-self:center}.gq-slot.gq-hide{display:none!important}.gq-part-end{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px;padding:12px;border:1px dashed #b8c2d6;border-radius:12px;background:#f6f8fc}</style>
+<style>.gq-co-l{font-size:.85em;font-weight:700;opacity:.7;margin-right:2px;align-self:center}.gq-slot.gq-hide{display:none!important}.gq-part-end{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px;padding:12px;border:1px dashed #b8c2d6;border-radius:12px;background:#f6f8fc}body.gq-paper-on main .sec-card:not(#gq-paper){display:none!important}body.gq-paper-on .gq-chips{display:none}.gq-paper-sel{font:inherit;font-size:.9em;padding:6px 10px;border:1px solid #c9d2e3;border-radius:999px;background:#fff;max-width:100%}#gq-paper .sec-head{align-items:center;gap:10px}</style>
 </head>
 <body>
 <header class="hero"><div class="hero-inner">
@@ -620,6 +620,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
   }
   function go(uid) {
     var c = document.getElementById('q-' + uid); if (!c) return;
+    if (PAPER && !paperSet[uid]) closePaper();
     if (!inCo(byUid[uid])) setCo('');
     if (c.classList.contains('gq-hide')) setFilter('all');
     c.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -684,7 +685,21 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
   var CO = [].concat(S.ui.cohorts || S.ui.cohort || []).filter(function (c) { return COH.indexOf(c) >= 0; });
   function coOn() { return CO.length > 0 && CO.length < COH.length; }
   function coTxt() { return CO.slice().sort().join('·') + '학번'; }
-  function inCo(q) { return !coOn() || CO.indexOf(q.cohort) >= 0; }
+  /* 묶음 버튼: 본3-2 기말(전 학번) + 22학번(전 시험) */
+  var PRE = !!S.ui.pre;
+  function preQ(q) { return /^본3-2 기말/.test(q.exam || '') || q.cohort === '22'; }
+  /* 시험지 보기: 한 시험(학번+시험)만 문항 번호 순서로 */
+  var EXAMS = {}, EXK = [], PAPER = '', paperMoved = [];
+  function exKey(q) { return q.cohort + '|' + String(q.exam || '').replace(/\s*주관식$/, ''); }
+  function exName(k) { var p = k.split('|'); return p[0] + '학번 ' + p[1]; }
+  function qn(q) { return parseInt(q.qnum, 10) || 0; }
+  Q.forEach(function (q) { var k = exKey(q); if (!EXAMS[k]) { EXAMS[k] = []; EXK.push(k); } EXAMS[k].push(q); });
+  var EXO = ['본3-1 중간', '본3-1 기말', '본3-2 중간', '본3-2 기말'];
+  EXK.sort(function (a, b) { var x = a.split('|'), y = b.split('|'); return x[0] !== y[0] ? (x[0] < y[0] ? -1 : 1) : (EXO.indexOf(x[1]) - EXO.indexOf(y[1])) || (x[1] < y[1] ? -1 : 1); });
+  var paperSet = {};
+  function scopeOn() { return !!PAPER || PRE || coOn(); }
+  function scopeTxt() { return PAPER ? exName(PAPER) : PRE ? '3-2 기말 + 22학번' : coTxt(); }
+  function inCo(q) { if (PAPER) return !!paperSet[q.uid]; if (PRE) return preQ(q); return !coOn() || CO.indexOf(q.cohort) >= 0; }
   function QV() { return Q.filter(inCo); }
   var bar;
   function stats() {
@@ -692,7 +707,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     var QQ = QV();
     QQ.forEach(function (q) { var s = S.q[q.uid] || {}; if (s.r === true || s.r === false) { done++; if (s.r) ok++; else wrong++; } if (s.star) star++; if (s.memo) memo++; });
     if (!bar) return;
-    bar.querySelector('.gq-stat').innerHTML = '푼 문항 <b>' + done + '</b>/' + QQ.length + (coOn() ? ' (' + coTxt() + ')' : '') + ' · 정답률 <b>' + (done ? Math.round(ok / done * 100) : 0) + '%</b>';
+    bar.querySelector('.gq-stat').innerHTML = '푼 문항 <b>' + done + '</b>/' + QQ.length + (scopeOn() ? ' (' + scopeTxt() + ')' : '') + ' · 정답률 <b>' + (done ? Math.round(ok / done * 100) : 0) + '%</b>';
     bar.querySelector('[data-f=star]').textContent = '★ 별표 ' + star;
     bar.querySelector('[data-f=wrong]').textContent = '✗ 틀린 문제 ' + wrong;
     bar.querySelector('[data-f=memo]').textContent = '📝 메모 ' + memo;
@@ -709,12 +724,12 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
   }
   function applyFilter() {
     var any = false;
-    var on = F !== 'all' || coOn();
+    var on = F !== 'all' || scopeOn();
     document.body.classList.toggle('gq-filtering', F !== 'all');
-    document.body.classList.toggle('gq-co-on', coOn());
+    document.body.classList.toggle('gq-co-on', scopeOn());
     cards.forEach(function (c) { var m = match(byUid[c.dataset.uid]); c.classList.toggle('gq-hide', !m); if (m) any = true; });
     [].forEach.call(document.querySelectorAll('.sec-card'), function (sec) {
-      if (F === 'all' && (!coOn() || sec.id !== 'sec-etc')) { sec.classList.remove('gq-hide'); return; }
+      if (F === 'all' && (!scopeOn() || sec.id !== 'sec-etc')) { sec.classList.remove('gq-hide'); return; }
       var has = sec.querySelector('.gq-card:not(.gq-hide)');
       sec.classList.toggle('gq-hide', !has);
     });
@@ -723,17 +738,44 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     [].forEach.call(document.querySelectorAll('.gq-slot'), function (sl) {
       var h = sl.querySelector('.gq-head'); if (!h) return;
       var n = sl.querySelectorAll('.gq-card:not(.gq-hide)').length;
-      h.textContent = '📝 이 단원 기출 (' + (coOn() ? coTxt() + ' ' : '') + n + '문항)';
-      sl.classList.toggle('gq-hide', coOn() && !n);
+      h.textContent = '📝 이 단원 기출 (' + (scopeOn() && !PAPER ? scopeTxt() + ' ' : '') + n + '문항)';
+      sl.classList.toggle('gq-hide', scopeOn() && !PAPER && !n);
     });
     [].forEach.call(document.querySelectorAll('.gq-part-end'), function (pb) { var l = pb.previousElementSibling; pb.style.display = (l && l.querySelector('.gq-card:not(.gq-hide)')) ? '' : 'none'; });
     [].forEach.call(document.querySelectorAll('.gq-link'), function (l) { var o = byUid[l.dataset.go]; l.style.display = (o && !inCo(o)) ? 'none' : ''; });
     if (bar) {
       [].forEach.call(bar.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b.dataset.f === F); });
-      [].forEach.call(bar.querySelectorAll('[data-co]'), function (b) { b.classList.toggle('on', b.dataset.co ? (coOn() && CO.indexOf(b.dataset.co) >= 0) : !coOn()); });
+      [].forEach.call(bar.querySelectorAll('[data-co]'), function (b) { b.classList.toggle('on', b.dataset.co ? (!PAPER && !PRE && coOn() && CO.indexOf(b.dataset.co) >= 0) : (!PAPER && !PRE && !coOn())); });
+      var pb = bar.querySelector('[data-pre]'); if (pb) pb.classList.toggle('on', PRE && !PAPER);
+      var ps = bar.querySelector('.gq-paper-sel'); if (ps) ps.value = PAPER;
     }
   }
+  function setPre() { PRE = !PRE; if (PRE) CO = []; S.ui.pre = PRE; S.ui.cohorts = CO.slice(); clean(S.ui); save(); stats(); applyFilter(); window.scrollTo({ top: 0 }); }
+  function openPaper(k) {
+    closePaper(true);
+    if (!k || !EXAMS[k]) { closePaper(); return; }
+    PAPER = k; S.ui.paper = k; save(); paperSet = {};
+    var qs = EXAMS[k].slice().sort(function (a, b) { return (String(a.exam).length - String(b.exam).length) || (qn(a) - qn(b)); });
+    var main = document.querySelector('main') || document.body;
+    var sec = el('section', 'sec-card'); sec.id = 'gq-paper';
+    sec.innerHTML = '<div class="sec-head"><div class="sec-num">📄</div><div style="flex:1"><div class="sec-title">' + esc(exName(k)) + ' 시험지</div><div class="sec-sub">' + qs.length + '문항 · 문항 번호 순서</div></div><button type="button" class="gq-btn gq-paper-x">✕ 시험지 닫기</button></div><div class="sec-body"><div class="gq-list"></div></div>';
+    var em = document.getElementById('gq-empty');
+    main.insertBefore(sec, em ? em.nextSibling : main.firstChild);
+    var list = sec.querySelector('.gq-list');
+    qs.forEach(function (q) { var c = document.getElementById('q-' + q.uid); if (!c) return; paperSet[q.uid] = 1; var ph = document.createComment('gq'); c.parentNode.insertBefore(ph, c); paperMoved.push([c, ph]); list.appendChild(c); });
+    partBar(list);
+    sec.querySelector('.gq-paper-x').addEventListener('click', function () { closePaper(); });
+    document.body.classList.add('gq-paper-on'); stats(); applyFilter(); window.scrollTo({ top: 0 });
+  }
+  function closePaper(keep) {
+    paperMoved.forEach(function (m) { if (m[1].parentNode) { m[1].parentNode.insertBefore(m[0], m[1]); m[1].parentNode.removeChild(m[1]); } });
+    paperMoved = []; var sec = document.getElementById('gq-paper'); if (sec) sec.parentNode.removeChild(sec);
+    document.body.classList.remove('gq-paper-on');
+    if (!keep) { PAPER = ''; paperSet = {}; delete S.ui.paper; save(); stats(); applyFilter(); }
+  }
   function setCo(c) {
+    if (PAPER) closePaper(true), PAPER = '', paperSet = {}, delete S.ui.paper, document.body.classList.remove('gq-paper-on');
+    PRE = false; S.ui.pre = false;
     if (!c) CO = [];
     else { if (!coOn()) CO = []; var i = CO.indexOf(c); if (i >= 0) CO.splice(i, 1); else CO.push(c); }
     if (CO.length >= COH.length) CO = [];
@@ -754,7 +796,8 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
       (canStore ? '' : '<div class="gq-warn-store">이 브라우저는 저장을 막고 있어서, 닫으면 푼 기록·별표·메모가 사라집니다.</div>') +
       '<div class="gq-row"><span class="gq-stat"></span>' +
       '<button class="gq-pill" data-f="all">전체</button><button class="gq-pill" data-f="star"></button><button class="gq-pill" data-f="wrong"></button><button class="gq-pill" data-f="memo"></button><button class="gq-pill" data-f="todo"></button></div>' +
-      (COH.length > 1 ? '<div class="gq-row gq-co"><span class="gq-co-l">학번 (여러 개 선택 가능)</span><button class="gq-pill" data-co="">전체</button>' + COH.map(function (c) { return '<button class="gq-pill" data-co="' + esc(c) + '">' + esc(c) + '학번 (' + Q.filter(function (q) { return q.cohort === c; }).length + ')</button>'; }).join('') + '</div>' : '') +
+      (COH.length > 1 ? '<div class="gq-row gq-co"><span class="gq-co-l">학번 (여러 개 선택 가능)</span><button class="gq-pill" data-co="">전체</button>' + COH.map(function (c) { return '<button class="gq-pill" data-co="' + esc(c) + '">' + esc(c) + '학번 (' + Q.filter(function (q) { return q.cohort === c; }).length + ')</button>'; }).join('') + '<button class="gq-pill" data-pre="1">🎯 3-2 기말 + 22학번 (' + Q.filter(preQ).length + ')</button></div>' : '') +
+      '<div class="gq-row"><span class="gq-co-l">📄 시험지로 보기</span><select class="gq-paper-sel" aria-label="시험 고르기"><option value="">시험 고르기…</option>' + EXK.map(function (k) { return '<option value="' + esc(k) + '">' + esc(exName(k)) + ' (' + EXAMS[k].length + '문항)</option>'; }).join('') + '</select></div>' +
       '<div class="gq-row"><button class="gq-pill tog" data-t="examOnly">🎯 기출만 보기</button><button class="gq-pill tog" data-t="blank">🙈 형광펜 빈칸 암기</button>' +
       (hasBj ? '<button class="gq-pill tog" data-t="bj">📋 변증·증상·치료</button>' : '') +
       (hasPred ? '<button class="gq-pill tog" data-t="hidePred">🔮 예상 숨기기</button>' : '') +
@@ -769,6 +812,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.co != null) { setCo(b.dataset.co); return; }
+      if (b.dataset.pre) { if (PAPER) closePaper(); setPre(); return; }
       if (b.dataset.f) setFilter(b.dataset.f);
       if (b.dataset.t === 'examOnly') setTog('examOnly', 'exam-only-mode', !document.body.classList.contains('exam-only-mode'));
       if (b.dataset.t === 'blank') setTog('blank', 'blank-mode', !document.body.classList.contains('blank-mode'));
@@ -875,7 +919,12 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     });
   }
 
-  function init() { buildBar(); mount(); stats(); applyFilter(); wireSearch(); }
+  function init() {
+    buildBar(); mount();
+    bar.querySelector('.gq-paper-sel').addEventListener('change', function () { if (this.value) openPaper(this.value); else closePaper(); });
+    if (S.ui.paper && EXAMS[S.ui.paper]) openPaper(S.ui.paper);
+    stats(); applyFilter(); wireSearch();
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
