@@ -71,7 +71,7 @@
       }).join('') + '</div>';
     } else {
       h += '<div class="gq-subj"><input type="text" enterkeyhint="done" placeholder="답을 입력하고 Enter"><button type="button" class="gq-btn pri gq-sub">확인</button></div>' +
-        '<div class="gq-self">스스로 채점: <button type="button" class="gq-btn" data-self="1">⭕ 맞음</button><button type="button" class="gq-btn" data-self="0">❌ 틀림</button></div>';
+        '<div class="gq-self"><button type="button" class="gq-btn gq-peek">👀 정답 보기</button><button type="button" class="gq-btn gq-sok" data-self="1">⭕ 맞음</button><button type="button" class="gq-btn gq-sx" data-self="0">❌ 틀림</button><button type="button" class="gq-btn ghost gq-kb">⌨</button></div>';
     }
     var lines = String(q.exp || '').split('\n').filter(function (l) { return l.trim(); });
     var ex = lines.map(expLine).join('');
@@ -132,7 +132,9 @@
         clean(s); save(); paint(c); stats(); return;
       }
       if (t.classList.contains('gq-sub')) { submitSubj(c); return; }
-      if (t.dataset.self != null) { s.r = t.dataset.self === '1'; clean(s); save(); paint(c); stats(); return; }
+      if (t.dataset.self != null) { s.r = t.dataset.self === '1'; clean(s); save(); open(c, true); paint(c); stats(); return; }
+      if (t.classList.contains('gq-peek')) { open(c, !c.classList.contains('open')); return; }
+      if (t.classList.contains('gq-kb')) { c.classList.toggle('kb-on'); if (c.classList.contains('kb-on')) c.querySelector('.gq-subj input').focus(); return; }
       if (t.classList.contains('gq-show')) { open(c, !c.classList.contains('open')); return; }
       if (t.classList.contains('gq-memo-btn')) { c.classList.toggle('memo-open'); if (c.classList.contains('memo-open')) c.querySelector('textarea').focus(); return; }
       if (t.classList.contains('gq-retry')) { delete s.sel; delete s.r; delete s.txt; clean(s); save(); var inp = c.querySelector('.gq-subj input'); if (inp) inp.value = ''; open(c, false); paint(c); stats(); return; }

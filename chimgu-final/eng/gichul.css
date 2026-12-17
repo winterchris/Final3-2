@@ -329,3 +329,14 @@ body.gq-filtering .theory-block, body.gq-filtering #sec0 { display:none !importa
   .gq-menu { position:static; }
   .gq-menu-pop { right:10px; }
 }
+
+/* 손으로 쓰고 바로 채점 */
+.gq-self { display:flex !important; gap:8px; margin-top:4px; }
+.gq-self { flex-wrap:nowrap !important; }
+.gq-self .gq-btn { font-size:14px; padding:10px 6px; flex:1 1 0; min-width:0; white-space:nowrap; }
+.gq-self .gq-sok { border-color:#16a34a; color:#15803d; }
+.gq-self .gq-sx { border-color:#dc2626; color:#b91c1c; }
+.gq-self .gq-kb { flex:0 0 40px; }
+.gq-subj { display:none; }
+.gq-card.kb-on .gq-subj { display:flex; }
+.gq-card.open .gq-peek { background:#eef2ff; }
