@@ -171,6 +171,11 @@ function renderList(d){
   L.appendChild(r)});
 }
 const timers={};
+function fitAll(){const T=[...document.querySelectorAll("textarea:not([readonly]):not(#mbk-ta)")].filter(t=>t.offsetParent);T.forEach(t=>t.style.height="auto");const H=T.map(t=>t.scrollHeight+2);T.forEach((t,i)=>t.style.height=H[i]+"px")}
+document.addEventListener("input",e=>{const t=e.target;if(t.matches&&t.matches("textarea:not([readonly]):not(#mbk-ta)")){t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"}});
+let fitQ=0;function fitSoon(){if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;fitAll()})}
+new MutationObserver(ms=>{if(ms.some(m=>!(m.target.closest&&m.target.closest(".ms"))&&!(m.target.parentElement&&m.target.parentElement.closest&&m.target.parentElement.closest(".ms"))))fitSoon()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class"]});
+addEventListener("resize",fitSoon);addEventListener("load",fitSoon);
 function bindMemo(ta,ms,k){ta.onfocus=()=>{editing=k};ta.onblur=()=>{editing=null};ta.oninput=()=>{editing=k;ms.textContent="저장 중…";clearTimeout(timers[k]);timers[k]=setTimeout(()=>saveMemo(k,ta.value,ms),700)}}
 async function saveMemo(k,v,ms){memos[k]=v;ls(SUBJ+"-shared-memos",JSON.stringify(memos));
  if(shared){try{await shared.doc(k).set({text:v});ms.textContent="저장됨 (모두에게 보임)"}catch(e){ms.textContent="이 기기에만 저장됨 (공유 저장 실패)"}}else ms.textContent="이 기기에만 저장됨"}
