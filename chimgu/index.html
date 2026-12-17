@@ -167,7 +167,7 @@ function renderList(d){
   r.querySelector(".no button").onclick=e=>{e.stopPropagation();toggleStar(c.k);if(scope.startsWith("★"))render();else e.target.textContent=stars.has(c.k)?"★":"☆"};
   const la=r.querySelector(".la");la.onclick=()=>la.classList.toggle("open");
   const ta=r.querySelector("textarea");ta.value=memos[c.k]||"";blurIt(ta);ta.onclick=e=>e.stopPropagation();bindMemo(ta,r.querySelector(".ms"),c.k);
-  if(mmode==="tap"){const lt=r.querySelector(".lt");lt.hidden=true;const b=document.createElement("button");b.className="reveal";b.textContent="암기법 보기"+(memos[c.k]?" ✎":"");b.onclick=e=>{e.stopPropagation();b.remove();lt.hidden=false};lt.before(b)}
+  if(mmode==="tap"){const lt=r.querySelector(".lt");lt.hidden=true;const b=document.createElement("button");b.className="reveal";b.textContent="암기법 보기"+(memos[c.k]?" ✎":"");b.onclick=e=>{e.stopPropagation();b.hidden=true;lt.hidden=false};lt.before(b);la.onclick=()=>{la.classList.toggle("open");if(!$("hideA").checked)return;const o=la.classList.contains("open");lt.hidden=!o;b.hidden=o}}
   L.appendChild(r)});
 }
 const timers={};
