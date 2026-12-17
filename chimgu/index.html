@@ -48,7 +48,8 @@ ruby{ruby-position:under;-webkit-ruby-position:after}rt{font-size:.5em;font-fami
 .li .no button{display:block;margin:2px auto 0;border:0;background:none;font-size:24px;color:var(--acc);cursor:pointer}
 .lq{font:500 17px/2.1 "Noto Serif KR",serif}
 .la{font:700 18px/2.1 "Noto Serif KR",serif;color:var(--acc);margin:4px 0;border-radius:8px;padding:0 6px;cursor:pointer}
-.hide .la{background:var(--line);color:transparent}.hide .la rt{color:transparent}
+.hide .la{background:var(--line);color:transparent}.hide .la:not(.open),.hide .la:not(.open) *{color:transparent!important;text-shadow:none!important}
+.hide .la:not(.open) img{visibility:hidden}
 .hide .la.open{background:none;color:var(--acc)}.hide .la.open rt{color:inherit}
 .lt textarea{min-height:52px;font-size:15px}
 .empty{padding:50px 10px;text-align:center;color:var(--sub);background:var(--card);border-radius:16px;border:1px solid var(--line)}
