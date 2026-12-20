@@ -2997,27 +2997,35 @@ if(q.yp)meta.push('RC야마 '+q.yp.split(', ').map(function(p){return '<button c
   }
 
   /* ---------- 상단 바: 통계 · 필터 · 보기 설정 · 기록 ---------- */
-  var F = S.ui.filter || 'all';
+  var BASES = { scope: 1, extra: 1, final: 1, mc: 1, short: 1 };
+  var F = S.ui.filter || 'all', B = S.ui.base || 'all';
+  if (BASES[F]) { B = F; F = 'all'; }
   var bar;
+  function baseOK(q) {
+    if (B === 'scope') return q.inRange !== false;
+    if (B === 'extra') return q.inRange === false;
+    if (B === 'final') return q.exam === '본3-2 기말' || /^본4/.test(q.exam || '');
+    if (B === 'mc') return !!isMC(q);
+    if (B === 'short') return !isMC(q);
+    return true;
+  }
   function stats() {
-    var done = 0, ok = 0, star = 0, memo = 0, wrong = 0;
-    Q.forEach(function (q) { var s = S.q[q.uid] || {}; if (s.r === true || s.r === false) { done++; if (s.r) ok++; else wrong++; } if (s.star) star++; if (s.memo) memo++; });
+    var done = 0, ok = 0, star = 0, memo = 0, wrong = 0, n = 0;
+    Q.forEach(function (q) { if (!baseOK(q)) return; n++; var s = S.q[q.uid] || {}; if (s.r === true || s.r === false) { done++; if (s.r) ok++; else wrong++; } if (s.star) star++; if (s.memo) memo++; });
     if (!bar) return;
-    bar.querySelector('.gq-stat').innerHTML = '푼 문항 <b>' + done + '</b>/' + Q.length + ' · 정답률 <b>' + (done ? Math.round(ok / done * 100) : 0) + '%</b>';
+    bar.querySelector('.gq-stat').innerHTML = '푼 문항 <b>' + done + '</b>/' + n + ' · 정답률 <b>' + (done ? Math.round(ok / done * 100) : 0) + '%</b>';
     bar.querySelector('[data-f=star]').textContent = '★ 별표 ' + star;
     bar.querySelector('[data-f=wrong]').textContent = '✗ 틀린 문제 ' + wrong;
     bar.querySelector('[data-f=memo]').textContent = '📝 메모 ' + memo;
-    bar.querySelector('[data-f=todo]').textContent = '○ 안 푼 문제 ' + (Q.length - done);
+    bar.querySelector('[data-f=todo]').textContent = '○ 안 푼 문제 ' + (n - done);
+    var lab = { scope: '범위 안', extra: '참고', final: '본3-2 기말 + 4학년', mc: '객관식', short: '주관식·직접 채점' }, keep = B;
+    Object.keys(lab).forEach(function (k) { B = k; var c = Q.filter(baseOK).length; var b = bar.querySelector('[data-f=' + k + ']'); if (b) b.textContent = lab[k] + ' ' + c; });
+    B = keep;
   }
   function match(q) {
+    if (!baseOK(q)) return false;
     var s = S.q[q.uid] || {};
-if(F==='scope')return q.inRange!==false;
-if(F==='extra')return q.inRange===false;
-if(F==='final')return q.exam==='본3-2 기말';
-if(F==='mc')return !!isMC(q);
-if(F==='short')return !isMC(q);
-if (F === 'star') return !!s.star;
-
+    if (F === 'star') return !!s.star;
     if (F === 'wrong') return s.r === false;
     if (F === 'memo') return !!s.memo;
     if (F === 'todo') return !(s.r === true || s.r === false);
@@ -3033,10 +3041,15 @@ if (F === 'star') return !!s.star;
       sec.classList.toggle('gq-hide', !has);
     });
     var em = document.getElementById('gq-empty');
-    if (em) em.style.display = (F !== 'all' && !any) ? '' : 'none';
-    if (bar) [].forEach.call(bar.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b.dataset.f === F); });
+    if (em) em.style.display = ((F !== 'all' || B !== 'all') && !any) ? '' : 'none';
+    if (bar) [].forEach.call(bar.querySelectorAll('[data-f]'), function (b) { var f = b.dataset.f; b.classList.toggle('on', f === 'all' ? (F === 'all' && B === 'all') : BASES[f] ? f === B : f === F); });
   }
-  function setFilter(f) { F = (F === f && f !== 'all') ? 'all' : f; S.ui.filter = F; save(); applyFilter(); window.scrollTo({ top: 0 }); }
+  function setFilter(f) {
+    if (f === 'all') { F = 'all'; B = 'all'; }
+    else if (BASES[f]) B = (B === f) ? 'all' : f;
+    else F = (F === f) ? 'all' : f;
+    S.ui.filter = F; S.ui.base = B; save(); stats(); applyFilter(); window.scrollTo({ top: 0 });
+  }
   function setTog(name, cls, on) { document.body.classList.toggle(cls, on); S.ui[name] = on; clean(S.ui); save(); var b = bar.querySelector('[data-t=' + name + ']'); if (b) b.classList.toggle('on', on); }
 
   function buildBar() {
@@ -3050,7 +3063,7 @@ if (F === 'star') return !!s.star;
     bar.innerHTML = '<div class="gq-bar-in">' +
       (canStore ? '' : '<div class="gq-warn-store">이 브라우저는 저장을 막고 있어서, 닫으면 푼 기록·별표·메모가 사라집니다.</div>') +
       '<div class="gq-row"><span class="gq-stat"></span>' +
-      '<button class="gq-pill" data-f="all">전체</button><button class="gq-pill" data-f="scope">범위 안 209</button><button class="gq-pill" data-f="final">본3-2 기말</button><button class="gq-pill" data-f="mc">객관식</button><button class="gq-pill" data-f="short">주관식·직접 채점</button><button class="gq-pill" data-f="extra">참고 5</button><button class="gq-pill" data-f="star"></button><button class="gq-pill" data-f="wrong"></button><button class="gq-pill" data-f="memo"></button><button class="gq-pill" data-f="todo"></button></div>' +
+      '<button class="gq-pill" data-f="all">전체</button><button class="gq-pill" data-f="scope">범위 안 209</button><button class="gq-pill" data-f="final">본3-2 기말 + 4학년</button><button class="gq-pill" data-f="mc">객관식</button><button class="gq-pill" data-f="short">주관식·직접 채점</button><button class="gq-pill" data-f="extra">참고 5</button><button class="gq-pill" data-f="star"></button><button class="gq-pill" data-f="wrong"></button><button class="gq-pill" data-f="memo"></button><button class="gq-pill" data-f="todo"></button></div>' +
       '<div class="gq-row"><button class="gq-pill tog" data-t="examOnly">🎯 기출만 보기</button><button class="gq-pill tog" data-t="blank">🙈 형광펜 빈칸 암기</button>' +
       (hasPred ? '<button class="gq-pill tog" data-t="hidePred">🔮 예상 숨기기</button>' : '') +
       '<span class="gq-menu"><button class="gq-pill" data-m="1">⚙ 기록</button><span class="gq-menu-pop">' +
