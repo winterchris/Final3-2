@@ -10,7 +10,7 @@
   var m = location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/);
   if (!m || !START[m[1]]) return;
   var at = Date.parse(START[m[1]] + ':00+09:00'), shown = false;
-  function open() { try { return sessionStorage.getItem(KEY) === HASH; } catch (e) { return false; } }
+  function open() { try { return localStorage.getItem(KEY) === HASH || sessionStorage.getItem(KEY) === HASH; } catch (e) { return false; } }
   function check() {
     if (shown || Date.now() < at || open()) return;
     shown = true;
@@ -34,7 +34,7 @@
       crypto.subtle.digest('SHA-256', new TextEncoder().encode(i.value)).then(function (b) {
         var v = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
         if (v !== HASH) { f.querySelector('[role=alert]').textContent = '비밀번호가 다릅니다.'; i.value = ''; return; }
-        try { sessionStorage.setItem(KEY, HASH); } catch (err) {}
+        try { localStorage.setItem(KEY, HASH); } catch (err) {} try { sessionStorage.setItem(KEY, HASH); } catch (err) {}
         document.documentElement.classList.remove('locked'); f.remove(); st.remove();
       });
     });
