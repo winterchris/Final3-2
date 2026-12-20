@@ -836,5 +836,52 @@ body.exam-only-mode .topic-unit{margin-top:14px}
 
 
 <script defer src="../nav.js"></script>
+<style>
+.pp-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pp-row .pp-lab{font-weight:800;font-size:13px;color:#334155;margin-right:2px}
+.pp-row .gq-pill.on{background:#0f2942;color:#fff;border-color:#0f2942}
+body.paper-mode main > .sec-card:not(#sec-paper), body.paper-mode main > :not(.sec-card):not(#gq-empty){display:none!important}
+#sec-paper .pp-note{font-size:13px;color:#64748b;margin:0 0 10px}
+</style>
+<script>
+(function(){
+  function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,50)}); else setTimeout(fn,50); }
+  ready(function start(){
+    var bar=document.querySelector('.gq-bar-in'), G=window.GICHUL||{questions:[]};
+    if(!bar || !document.querySelector('.gq-card')){ return setTimeout(start,200); }
+    var LSK='paper:'+(G.id||location.pathname), papers=[], seen={};
+    G.questions.forEach(function(q){ var k=q.cohort+'|'+q.exam; if(!seen[k]){ seen[k]=1; papers.push({k:k,c:q.cohort,e:q.exam}); } });
+    papers.sort(function(a,b){ return (a.c+a.e).localeCompare(b.c+b.e); });
+    var row=document.createElement('div'); row.className='gq-row pp-row';
+    row.innerHTML='<span class="pp-lab">📄 시험지</span>'+papers.map(function(p){ var n=G.questions.filter(function(q){return q.cohort+'|'+q.exam===p.k}).length; return '<button class="gq-pill" data-pp="'+p.k+'">'+p.c+'학번 '+p.e+' ('+n+')</button>'; }).join('');
+    var rows=bar.querySelectorAll('.gq-row'); bar.insertBefore(row, rows[rows.length-1].nextSibling);
+    var main=document.querySelector('main')||document.body, moved=[], cur=null;
+    function close(){
+      moved.forEach(function(m){ if(m.next && m.next.parentNode===m.parent) m.parent.insertBefore(m.el,m.next); else m.parent.appendChild(m.el); });
+      moved=[]; var sp=document.getElementById('sec-paper'); if(sp) sp.remove();
+      document.body.classList.remove('paper-mode'); cur=null;
+      [].forEach.call(row.querySelectorAll('[data-pp]'),function(b){b.classList.remove('on')});
+      try{localStorage.removeItem(LSK)}catch(e){}
+    }
+    function openP(k, noScroll){
+      if(cur) close();
+      var p=papers.filter(function(x){return x.k===k})[0]; if(!p) return;
+      var qs=G.questions.filter(function(q){return q.cohort+'|'+q.exam===k}).sort(function(a,b){ var x=parseFloat(a.qnum), y=parseFloat(b.qnum); if(isNaN(x)||isNaN(y)) return String(a.qnum).localeCompare(String(b.qnum)); return x-y; });
+      var sec=document.createElement('section'); sec.className='sec-card'; sec.id='sec-paper';
+      sec.innerHTML='<div class="sec-head"><div class="sec-num">📄</div><div><div class="sec-title">'+p.c+'학번 '+p.e+' 시험지</div><div class="sec-sub">'+qs.length+'문항 · 문제 번호 순서</div></div></div><div class="sec-body"><p class="pp-note">다시 누르면 원래 단원별 보기로 돌아갑니다.</p><div class="gq-list"></div></div>';
+      main.insertBefore(sec, main.firstChild);
+      var list=sec.querySelector('.gq-list');
+      qs.forEach(function(q){ var el=document.getElementById('q-'+q.uid); if(!el) return; moved.push({el:el,parent:el.parentNode,next:el.nextSibling}); list.appendChild(el); });
+      document.body.classList.add('paper-mode'); cur=k;
+      [].forEach.call(row.querySelectorAll('[data-pp]'),function(b){b.classList.toggle('on',b.dataset.pp===k)});
+      try{localStorage.setItem(LSK,k)}catch(e){}
+      if(!noScroll) sec.scrollIntoView({block:'start'});
+    }
+    row.addEventListener('click',function(e){ var b=e.target.closest('[data-pp]'); if(!b) return; if(cur===b.dataset.pp) close(); else openP(b.dataset.pp); });
+    var sv=null; try{sv=localStorage.getItem(LSK)}catch(e){}
+    if(sv) openP(sv,true);
+  });
+})();
+</script>
 </body>
 </html>
