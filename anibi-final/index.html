@@ -882,13 +882,13 @@
   function apply(){cards().forEach(function(c){if(fold)c.classList.remove('memo-open');else if(hasMemo(c))c.classList.add('memo-open');});}
   function label(b){b.textContent=fold?'📝 메모 전체 펴기':'📝 메모 전체 접기';}
   function init(){
-    var mb=document.querySelector('.gq-pill[data-f="memo"]');
+    var mb=document.querySelector('.gq-pill[data-t="hidePred"]')||document.querySelector('.gq-pill[data-f="memo"]');
     if(!mb||!cards().length) return false;
     var b=document.createElement('button');b.type='button';b.className='gq-pill';b.id='memo-fold-btn';
     b.style.cssText='border-color:#7c3aed;color:#6d28d9;font-weight:800';
     label(b);
     b.addEventListener('click',function(e){e.stopPropagation();fold=!fold;try{localStorage.setItem(K,fold?'1':'0');}catch(x){}label(b);apply();});
-    mb.parentNode.appendChild(b);
+    mb.parentNode.insertBefore(b,mb.nextSibling);
     apply();[300,1000,2500].forEach(function(t){setTimeout(function(){if(fold)apply();},t);});
     return true;
   }
