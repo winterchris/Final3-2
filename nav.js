@@ -360,7 +360,7 @@
   bar.style.cssText = ROW;
   function pos(b) { b.style.cssText = base + 'position:static;background:#fff;color:#1e3a8a;'; }
   function findSticky() {
-    var els = document.body.querySelectorAll('*'), n = Math.min(els.length, 400);
+    var els = document.body.querySelectorAll('*'), n = Math.min(els.length, 4000);
     for (var i = 0; i < n; i++) {
       var e = els[i];
       if (e === btn) continue;
