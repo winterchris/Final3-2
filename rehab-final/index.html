@@ -643,6 +643,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     bar.querySelector('[data-f=wrong]').textContent = '✗ 틀린 문제 ' + wrong;
     bar.querySelector('[data-f=memo]').textContent = '📝 메모 ' + memo;
     bar.querySelector('[data-f=todo]').textContent = '○ 안 푼 문제 ' + (Q.length - done);
+    bar.querySelector('[data-f=subj]').textContent = '✍️ 주관식 ' + Q.filter(function (q) { return !isMC(q); }).length;
   }
   function match(q) {
     var s = S.q[q.uid] || {};
@@ -650,6 +651,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     if (F === 'wrong') return s.r === false;
     if (F === 'memo') return !!s.memo;
     if (F === 'todo') return !(s.r === true || s.r === false);
+    if (F === 'subj') return !isMC(q);
     return true;
   }
   function applyFilter() {
@@ -680,7 +682,7 @@ ruby{ruby-position:under}rt{font-size:.55em;color:#6b7280;font-weight:400;letter
     bar.innerHTML = '<div class="gq-bar-in">' +
       (canStore ? '' : '<div class="gq-warn-store">이 브라우저는 저장을 막고 있어서, 닫으면 푼 기록·별표·메모가 사라집니다.</div>') +
       '<div class="gq-row"><span class="gq-stat"></span>' +
-      '<button class="gq-pill" data-f="all">전체</button><button class="gq-pill" data-f="star"></button><button class="gq-pill" data-f="wrong"></button><button class="gq-pill" data-f="memo"></button><button class="gq-pill" data-f="todo"></button></div>' +
+      '<button class="gq-pill" data-f="all">전체</button><button class="gq-pill" data-f="star"></button><button class="gq-pill" data-f="wrong"></button><button class="gq-pill" data-f="memo"></button><button class="gq-pill" data-f="todo"></button><button class="gq-pill" data-f="subj"></button></div>' +
       '<div class="gq-row"><button class="gq-pill tog" data-t="examOnly">🎯 기출만 보기</button><button class="gq-pill tog" data-t="blank">🙈 형광펜 빈칸 암기</button>' +
       (hasBj ? '<button class="gq-pill tog" data-t="bj">📋 변증·증상·치료</button>' : '') +
       (hasPred ? '<button class="gq-pill tog" data-t="hidePred">🔮 예상 숨기기</button>' : '') +
