@@ -897,7 +897,7 @@ ruby{ruby-position:under} rt{font-size:.55em;color:#6b7280;font-weight:400;lette
       <button type="button" data-status="all" class="status-pill active-pill" onclick="setSmartFilter('all')">전체 (220)</button>
       <button type="button" data-status="unsolved" class="status-pill" onclick="setSmartFilter('unsolved')">⬜ 안 푼 문제만</button>
       <button type="button" data-status="wrong" class="status-pill" onclick="setSmartFilter('wrong')">❌ 틀린 문제(오답노트)</button>
-      <button type="button" data-status="bookmarked" class="status-pill" onclick="setSmartFilter('bookmarked')">⭐ 별표(북마크)</button>
+      <button type="button" data-status="bookmarked" class="status-pill" onclick="setSmartFilter('bookmarked')">⭐ 별표(북마크)</button><button type="button" data-status="memo" class="status-pill" onclick="setSmartFilter('memo')">📝 메모한 문제</button>
       <button type="button" data-status="repeat" class="status-pill" onclick="setSmartFilter('repeat')">🔁 반복 출제 (47)</button>
       <button type="button" data-status="warning" class="status-pill" onclick="setSmartFilter('warning')">⚠️ 복기오류·정답미확정 (10)</button>
     </div>
@@ -9342,6 +9342,7 @@ function matchesSmartFilter(q){
   if(state.statusFilter==='unsolved' && done) return false;
   if(state.statusFilter==='wrong' && !(done && !isCorrectChoice(q))) return false;
   if(state.statusFilter==='bookmarked' && !state.bookmarks[q.uid]) return false;
+  if(state.statusFilter==='memo' && !(state.memos[q.uid]||'').trim()) return false;
   if(state.statusFilter==='repeat' && q.times<2) return false;
   if(state.statusFilter==='oxsubj' && q.qType!=='subj') return false;
   if(state.statusFilter==='warning' && !q.warningBadge) return false;
