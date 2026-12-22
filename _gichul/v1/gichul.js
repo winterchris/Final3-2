@@ -218,6 +218,15 @@
   function setFilter(f) { F = (F === f && f !== 'all') ? 'all' : f; S.ui.filter = F; save(); applyFilter(); window.scrollTo({ top: 0 }); }
   function setTog(name, cls, on) { document.body.classList.toggle(cls, on); S.ui[name] = on; clean(S.ui); save(); var b = bar.querySelector('[data-t=' + name + ']'); if (b) b.classList.toggle('on', on); }
 
+  /* 메모 전부 닫기/열기 — 침구의학(이)·사상 */
+  var memoBtn = /\/(chimgu-i-final|sasang-final)\//.test(location.pathname);
+  function setMemos(closed) {
+    cards.forEach(function (c) { c.classList.toggle('memo-open', !closed && !!st(c.dataset.uid).memo); });
+    S.ui.memoClosed = closed; clean(S.ui); save();
+    var b = bar.querySelector('[data-t=memoClosed]');
+    b.classList.toggle('on', closed); b.textContent = closed ? '📖 메모 전부 열기' : '📕 메모 전부 닫기';
+    if (!closed) cards.forEach(function (c) { var t = c.querySelector('.gq-memo textarea'); if (t.offsetParent) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; } });
+  }
   function buildBar() {
     bar = el('div', 'gq-bar');
     var chips = [].map.call(document.querySelectorAll('main .sec-card[id]'), function (sec) {
@@ -232,6 +241,7 @@
       '<button class="gq-pill" data-f="all">전체</button><button class="gq-pill" data-f="star"></button><button class="gq-pill" data-f="wrong"></button><button class="gq-pill" data-f="memo"></button><button class="gq-pill" data-f="todo"></button></div>' +
       '<div class="gq-row"><button class="gq-pill tog" data-t="examOnly">🎯 기출만 보기</button><button class="gq-pill tog" data-t="blank">🙈 형광펜 빈칸 암기</button>' +
       (hasPred ? '<button class="gq-pill tog" data-t="hidePred">🔮 예상 숨기기</button>' : '') +
+      (memoBtn ? '<button class="gq-pill tog" data-t="memoClosed">📕 메모 전부 닫기</button>' : '') +
       '<span class="gq-menu"><button class="gq-pill" data-m="1">⚙ 기록</button><span class="gq-menu-pop">' +
       '<button data-a="export">⬇ 기록 파일로 내보내기</button><button data-a="import">⬆ 기록 파일 불러오기</button><button data-a="reset">↺ 푼 기록 지우기 (별표·메모 유지)</button><button data-a="wipe">🗑 별표·메모까지 모두 지우기</button></span></span></div>' +
       (chips ? '<div class="gq-chips">' + chips + '</div>' : '') + '</div>';
@@ -245,6 +255,7 @@
       if (b.dataset.t === 'examOnly') setTog('examOnly', 'exam-only-mode', !document.body.classList.contains('exam-only-mode'));
       if (b.dataset.t === 'blank') setTog('blank', 'blank-mode', !document.body.classList.contains('blank-mode'));
       if (b.dataset.t === 'hidePred') setTog('hidePred', 'hide-pred', !document.body.classList.contains('hide-pred'));
+      if (b.dataset.t === 'memoClosed') setMemos(!S.ui.memoClosed);
       if (b.dataset.m) { b.parentNode.classList.toggle('open'); return; }
       if (b.dataset.a) { b.closest('.gq-menu').classList.remove('open'); action(b.dataset.a); }
     });
@@ -276,6 +287,6 @@
     if (a === 'wipe' && confirm('이 과목의 푼 기록·별표·메모를 모두 지울까요? 되돌릴 수 없어요.')) { S = { q: {}, ui: {} }; save(); rerender(); }
   }
 
-  function init() { buildBar(); mount(); stats(); applyFilter(); }
+  function init() { buildBar(); mount(); stats(); applyFilter(); if (memoBtn && S.ui.memoClosed) setMemos(true); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

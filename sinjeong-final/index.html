@@ -888,7 +888,7 @@ ruby{ruby-position:under} rt{font-size:.55em;color:#6b7280;font-weight:400;lette
     <button class="t-btn" id="colLayoutBtn" onclick="toggleColLayout()">📄 2단 시험지 뷰</button>
     <button class="t-btn" id="toggleAllExpBtn" onclick="toggleAllSmartExp()">👁️ 해설 전체 펼치기</button>
     <button class="t-btn" onclick="resetCurrentQuizzes()" style="color:#be123c;border-color:#fecdd3;background:#fff1f2;">🔄 풀이 초기화</button>
-    <button class="t-btn" id="theoryBtn" onclick="toggleTheory()">📘 이론 숨기기</button><button class="t-btn" id="blankBtn" onclick="toggleBlank()">🕳️ 형광펜 빈칸 암기</button><button class="t-btn" id="predBtn" onclick="togglePred()">🔮 예상 숨기기</button>
+    <button class="t-btn" id="theoryBtn" onclick="toggleTheory()">📘 이론 숨기기</button><button class="t-btn" id="blankBtn" onclick="toggleBlank()">🕳️ 형광펜 빈칸 암기</button><button class="t-btn" id="predBtn" onclick="togglePred()">🔮 예상 숨기기</button><button class="t-btn" id="memoAllBtn">📕 메모 전부 닫기</button>
     <button class="t-btn" onclick="window.print()">🖨️ PDF/인쇄</button>
   </div>
   <div class="smart-filter-bar">
@@ -9588,6 +9588,20 @@ function togglePred(){document.body.classList.toggle('hide-pred');thSave();thSyn
 (function(){try{var o=JSON.parse(localStorage.getItem(TH_KEY)||'{}');var c=document.body.classList;if(o.t)c.add('hide-theory');if(o.b)c.add('blank-mode');if(o.p)c.add('hide-pred');}catch(e){}thSync();})();
 </script>
 <script defer src="../nav.js"></script>
+<style>body.hide-memo .memo-box{display:none!important}</style>
+<script>
+/* 메모 전부 닫기/열기 (상태는 이 브라우저에 저장) */
+(function(){
+  var b=document.getElementById('memoAllBtn'), K='sinjeong:memoClosed';
+  function set(c){
+    document.body.classList.toggle('hide-memo',c);
+    b.textContent=c?'📖 메모 전부 열기':'📕 메모 전부 닫기';
+    if(!c) document.querySelectorAll('textarea.memo-box').forEach(function(t){ if(t.offsetParent){ t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; } });
+  }
+  b.addEventListener('click',function(){ var c=!document.body.classList.contains('hide-memo'); set(c); try{localStorage.setItem(K,c?'1':'')}catch(e){} });
+  try{ if(localStorage.getItem(K)) set(true); }catch(e){}
+})();
+</script>
 <style id="memo-autogrow-css">.memo-box{max-height:none!important;overflow:hidden!important}.gq-memo textarea{overflow:hidden}</style>
 <script>
 /* 메모 칸: 쓴 만큼 높이가 늘어남 */
