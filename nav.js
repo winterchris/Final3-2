@@ -310,6 +310,14 @@
         p += Q.length;
       }
     });
+    /* 침구의학(이): 메모 칸에 적은 글도 검색 (접어 둔 메모 포함) */
+    if (/\/chimgu-i-final\//.test(location.pathname)) {
+      [].forEach.call(document.querySelectorAll('.gq-card .gq-memo textarea'), function (ta) {
+        if (!ta.closest('.gq-card').getClientRects().length) return;
+        if (ta.value.replace(/\s+/g, '').toLowerCase().indexOf(Q) < 0) return;
+        var r = document.createRange(); r.selectNode(ta); r.memo = ta; out.push(r);
+      });
+    }
     out.sort(function (x, y) { var c = x.compareBoundaryPoints(Range.START_TO_START, y); return c; });
     return out;
   }
@@ -318,6 +326,8 @@
       CSS.highlights.set('navsAll', new Highlight(...hits));
       if (hits[hi]) CSS.highlights.set('navsCur', new Highlight(hits[hi])); else CSS.highlights.delete('navsCur');
     }
+    [].forEach.call(document.querySelectorAll('textarea[data-navs]'), function (t) { t.removeAttribute('data-navs'); t.style.outline = ''; });
+    hits.forEach(function (r, i) { if (r.memo) { r.memo.setAttribute('data-navs', '1'); r.memo.style.outline = '3px solid ' + (i === hi ? '#fb923c' : '#fde047'); } });
     scnt.style.display = sin.value.trim() ? 'block' : 'none';
     sprev.style.display = snext.style.display = hits.length > 1 ? 'block' : 'none';
     scnt.textContent = hits.length ? (hi + 1) + '/' + hits.length : '0';
@@ -341,8 +351,9 @@
       if (lb) { lb.click(); go.tried = 1; setTimeout(function () { lastQ = ''; go(0); go.tried = 0; }, 200); return; }
     }
     var r = hits[hi]; if (!r) return;
-    var el = r.startContainer.parentElement;
-    if (!hasHL) { var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    var el = r.memo || r.startContainer.parentElement;
+    if (r.memo) r.memo.closest('.gq-card').classList.add('memo-open');
+    if (!hasHL && !r.memo) { var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     el.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
   function clearS() { hits = []; hi = -1; lastQ = ''; if (hasHL) { CSS.highlights.delete('navsAll'); CSS.highlights.delete('navsCur'); } paint(); }
