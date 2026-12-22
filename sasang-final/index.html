@@ -797,5 +797,19 @@ f.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(
 function scan(){document.querySelectorAll('.gq-exp:not([data-hj]),.theory-block:not([data-hj])').forEach(function(e){e.setAttribute('data-hj','1');proc(e);});}
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',scan);scan();})();</script>
 <script src="../nav.js" defer></script>
+<style id="memo-autogrow-css">.memo-box{max-height:none!important;overflow:hidden!important}.gq-memo textarea{overflow:hidden}</style>
+<script>
+/* 메모 칸: 쓴 만큼 높이가 늘어남 */
+(function(){
+  var SEL='.gq-memo textarea, textarea.memo-box';
+  function fit(t){ if(!t||!t.offsetParent) return; t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
+  function all(){ document.querySelectorAll(SEL).forEach(fit); }
+  document.addEventListener('input',function(e){ if(e.target.matches&&e.target.matches(SEL)) fit(e.target); },true);
+  document.addEventListener('click',function(){ setTimeout(all,30); },true);
+  window.addEventListener('resize',function(){ clearTimeout(window.__mg); window.__mg=setTimeout(all,150); });
+  var n=0,iv=setInterval(function(){ all(); if(++n>15) clearInterval(iv); },400);
+  try{ new MutationObserver(function(){ clearTimeout(window.__mo); window.__mo=setTimeout(all,80); }).observe(document.body,{attributes:true,attributeFilter:['class','style','hidden'],subtree:true}); }catch(e){}
+})();
+</script>
 </body>
 </html>
