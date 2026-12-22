@@ -118,7 +118,8 @@
 
   /* HTML 내보내기 · 메모 내보내기/불러오기 */
   var folder = (location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/) || [])[1] || 'page';
-  var PREFIX = { sangwa: 'sangwa-', chimgu: 'chimgu9-', buingwa: 'gyn-', pibu: 'pibu_cards_' }[folder] || 'gichul:' + folder + ':';
+  var PREFIX = { sangwa: 'sangwa-', chimgu: 'chimgu9-', buingwa: 'gyn-', pibu: 'pibu_cards_', soa: 'soa-', 'sinjeong-final': 'neuropsych_final_',
+    'buingwa-final': 'gichul:buingwa-final-10-14:', 'chuna-final': 'gichul:chuna-final-5-13:' }[folder] || 'gichul:' + folder + ':';
   var NOTE = 'mynote:' + location.pathname;
   function mine(k) { return k === 'mynote' || k === NOTE || (k.indexOf(PREFIX) === 0 && k.indexOf('seed') < 0); }
   function download(name, text, type) {
